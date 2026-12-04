@@ -4,7 +4,7 @@
 
 From 3.0.0 the `versionCode` is 5 (every earlier build had 4) and it rises by one with each release, so a store or an update checker sees an update. 3.0.0 installs over 2.9.0 and earlier with `adb install -r`; going back to 2.9.0 or older needs an uninstall first, which removes `config.json` from the TV, so copy it before.
 
-## Unreleased
+## 3.2.0 (2026-12-04)
 - **Tile menu: open or uninstall an app from Home.** Long-press OK (or press Menu) on an app tile to open a short list titled with the app name: *Open* (focused first) and *Uninstall*. A short press still launches. *Uninstall* is offered for every app except the launcher itself and system apps that were never updated; it hands over to the system uninstall dialog, which is the only confirmation, and the tiles refresh when the package is removed. Adds the permission `REQUEST_DELETE_PACKAGES`, a normal permission that Android requires for the package-delete intents on API 28 and newer; we keep it so the uninstall confirm dialog from the tile menu is never blocked. The system shows its own confirm dialog, and the launcher never deletes anything itself. Rule in `AppAdapter.canUninstall`, with JVM tests in `TileMenuTest`.
 
 ## 3.1.2 (2026-11-28)
