@@ -2,7 +2,7 @@
 
 [English](TESTED_DEVICES.md) · [العربية](TESTED_DEVICES.ar.md)
 
-What 3.0.0 and 3.1.1 were run on, and what was and was not checked (3.0.0 on 2026-10-31; the Chromecast section also covers 3.0.2 on 2026-11-15 and 3.1.1 on 2026-11-18; the TCL section also covers 3.1.1 on 2026-11-19). Nothing here is a promise for another model: the app is an ordinary Android TV launcher, and the steps that make it the Home screen differ per TV (see [INSTALL.md](INSTALL.md)).
+What 3.0.0, 3.1.1 and 3.1.2 were run on, and what was and was not checked (3.0.0 on 2026-10-31; the Chromecast section also covers 3.0.2 on 2026-11-15 and 3.1.1 on 2026-11-18; the TCL section also covers 3.1.1 on 2026-11-19; the Mi TV Stick section covers 3.1.2 on 2026-11-30). Nothing here is a promise for another model: the app is an ordinary Android TV launcher, and the steps that make it the Home screen differ per TV (see [INSTALL.md](INSTALL.md)).
 
 ## Chromecast with Google TV 4K (Android 14, Google TV)
 
@@ -44,6 +44,15 @@ A second TV, set up from zero with this guide after an old build was removed.
 - **Reboot:** Home came back as tvhome in about two minutes, Wi-Fi reconnected and the cards filled.
 - **Launcher settings** work on Android 11.
 - **Known on this TV:** with the key service on, holding the remote's Volume key changed the volume one step per press. *Launcher settings > Motion > Remote buttons > Off* fixes it (confirmed with the physical remote); On keeps the YouTube button. See [KEY_FILTER.md](KEY_FILTER.md).
+
+## Xiaomi Mi TV Stick (Android 9, MiTV-AESP0, codename aquaman)
+
+- **3.1.2-online (2026-11-30):** installed with `adb install` from the release APK, after its SHA-256 was checked.
+- **Checked on the device:** tvhome resolves as the HOME app; the key service binds, and has to be bound again after a reboot (Android unbinds an accessibility service on reboot or force-stop); the screensaver is set; Wi-Fi validated; the stock launcher package is disabled and a few bundled apps are removed for the user.
+- **Reboot:** Home stayed tvhome (reported by the owner, not measured).
+- **Limit:** a 1 GB RAM device with ZRAM in use, so keep the settings light.
+- **Not confirmed:** that the prayer, weather and football cards displayed correctly on the TV screen.
+- The device is not at hand now, so it was not re-run after this.
 
 ## Not tested
 
