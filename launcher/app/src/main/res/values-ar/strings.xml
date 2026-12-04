@@ -17,6 +17,9 @@
     <string name="offline">غير متصل</string>
     <string name="not_available">غير متاح على هذا التلفاز</string>
     <string name="cant_open">تعذّر فتح %1$s</string>
+    <string name="tile_menu_open">فتح</string>
+    <string name="tile_menu_uninstall">إلغاء التثبيت</string>
+    <string name="tile_menu_uninstall_failed">تعذّر إلغاء تثبيت %1$s</string>
     <string name="date_format">EEEE  d MMMM</string>
     <string name="dream_name">الساعة</string>
     <string name="vpn">VPN</string>

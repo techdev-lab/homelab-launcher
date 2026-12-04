@@ -181,6 +181,7 @@ docs/               install guide, config reference, design notes, the build sto
 |---|---|---|
 | `INTERNET` | online only | Football (ESPN public scoreboard, and TheSportsDB's free API for the Egyptian, UAE, Qatari and Moroccan leagues), weather (Open-Meteo), the RSS feeds you configure, and *Check for updates* in Launcher settings (one HTTPS GET to `api.github.com`, only when you tap it). HTTPS only, short timeouts, capped responses, redirects not followed. Nothing installs by itself. |
 | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | both | The Wi-Fi pill. |
+| `REQUEST_DELETE_PACKAGES` | both | Lets the tile menu ask the system to uninstall an app; the system shows its own confirmation. |
 | `ACCESS_FINE_LOCATION` | both | Android 10 and later only let an app read the Wi-Fi network name with it. No code in the app calls a location API; the city for prayer times and weather is typed into the config. |
 | Accessibility services (`HomeKeyService`, `InputKeyService`) | both, opt-in | Make the remote's Home and Input buttons work after the stock launcher is disabled. They see key events only, not window content, and stay off until you enable them. |
 | Screensaver (`ClockDream`) | both | A daydream you pick in Settings. |
@@ -353,6 +354,7 @@ MIT License, see [LICENSE](LICENSE).
 |---|---|---|
 | `INTERNET` | online فقط | الكورة (مصدر ESPN العام، وTheSportsDB المجاني للدوري المصري والإماراتي والقطري والمغربي) والطقس (Open-Meteo) وخلاصات RSS اللي تضبطها، و«افحص التحديثات» في إعدادات المشغّل (طلب HTTPS GET واحد إلى `api.github.com`، لما تضغطه بس). HTTPS فقط، ومهلات قصيرة، وحجم محدود للردود، وما تُتبع التحويلات. وما يتثبّت شي من تلقاء نفسه. |
 | `ACCESS_NETWORK_STATE` و`ACCESS_WIFI_STATE` | النسختين | شريحة الواي فاي. |
+| `REQUEST_DELETE_PACKAGES` | النسختين | تخلي قائمة البلاطة تطلب من النظام إلغاء تثبيت تطبيق؛ ونافذة النظام هي اللي تعرض التأكيد. |
 | `ACCESS_FINE_LOCATION` | النسختين | أندرويد 10 وما فوق ما يخلي التطبيق يقرأ اسم شبكة الواي فاي إلا بها. التطبيق ما يستدعي أي واجهة موقع؛ المدينة تكتبها في الإعدادات. |
 | خدمات إمكانية الوصول (`HomeKeyService` و`InputKeyService`) | النسختين، اختيارية | تشغّل زرّي Home وInput في الريموت بعد إيقاف اللانشر الأصلي. ترى ضغطات الأزرار فقط، مو محتوى الشاشة، وتبقى مطفية لين تفعّلها. |
 | شاشة التوقف (`ClockDream`) | النسختين | تختارها من الإعدادات. |
