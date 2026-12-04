@@ -1,10 +1,12 @@
 package com.gathin.tvhome;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
@@ -263,6 +265,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
             h.banner.setImageDrawable(null);
             h.icon.setImageDrawable(null);
             h.card.setOnClickListener(null);
+            h.card.setOnLongClickListener(null);
             return;
         }
         h.card.setVisibility(View.VISIBLE);
@@ -287,6 +290,58 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
         if (face.showLabel) h.label.setText(e.label);
         h.label.setVisibility(face.showLabel ? View.VISIBLE : View.GONE);
         h.card.setOnClickListener(v -> launch(e));
+        // Long-press OK/DPAD_CENTER reaches here (View turns it into a long click); a short press still launches.
+        h.card.setOnLongClickListener(v -> showTileMenu(e));
+    }
+
+    /**
+     * True when the user may uninstall a package: not the launcher itself, and not a system app that was never
+     * updated. An updated system app may be uninstalled (the system then falls back to the factory version).
+     */
+    static boolean canUninstall(boolean isSelf, int appFlags) {
+        if (isSelf) return false;
+        boolean system = (appFlags & ApplicationInfo.FLAG_SYSTEM) != 0
+                && (appFlags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0;
+        return !system;
+    }
+
+    private boolean canUninstall(String pkg) {
+        try {
+            int flags = ctx.getPackageManager().getApplicationInfo(pkg, 0).flags;
+            return canUninstall(pkg.equals(ctx.getPackageName()), flags);
+        } catch (PackageManager.NameNotFoundException ex) {
+            return false;
+        }
+    }
+
+    /** Small D-pad list titled with the app name: Open first (the default), then Uninstall when allowed. Back closes it. */
+    boolean showTileMenu(Entry e) {
+        if (e.kind != Entry.APP || !(ctx instanceof Activity)) return false;
+        CharSequence[] labels = canUninstall(e.pkg)
+                ? new CharSequence[]{ctx.getString(R.string.tile_menu_open), ctx.getString(R.string.tile_menu_uninstall)}
+                : new CharSequence[]{ctx.getString(R.string.tile_menu_open)};
+        new AlertDialog.Builder(ctx)
+                .setTitle(e.label)
+                .setItems(labels, (dialog, which) -> {
+                    if (which == 0) launch(e);
+                    else uninstall(e);
+                })
+                .show();
+        return true;
+    }
+
+    boolean showTileMenuAt(int position) {
+        return position >= 0 && position < items.size() && showTileMenu(items.get(position));
+    }
+
+    /** Asks the system to uninstall; its own dialog is the only confirmation. MainActivity's package receiver refreshes the tiles. */
+    private void uninstall(Entry e) {
+        if (!canUninstall(e.pkg)) return;
+        try {
+            ctx.startActivity(new Intent(Intent.ACTION_DELETE, Uri.parse("package:" + e.pkg)));
+        } catch (Exception ex) {
+            Toast.makeText(ctx, ctx.getString(R.string.tile_menu_uninstall_failed, e.label), Toast.LENGTH_SHORT).show();
+        }
     }
 
     /** Opens the tile's activity by explicit component, with no extras. */
@@ -516,6 +571,10 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
 
             card.setOnKeyListener((view, keyCode, event) -> {
                 if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
+                if (keyCode == KeyEvent.KEYCODE_MENU) {
+                    int p = getBindingAdapterPosition();
+                    return event.getRepeatCount() == 0 && p != RecyclerView.NO_POSITION && adapter.showTileMenuAt(p);
+                }
                 if (keyCode != KeyEvent.KEYCODE_DPAD_UP && keyCode != KeyEvent.KEYCODE_DPAD_DOWN
                         && keyCode != KeyEvent.KEYCODE_DPAD_LEFT && keyCode != KeyEvent.KEYCODE_DPAD_RIGHT) return false;
                 int pos = getBindingAdapterPosition();
