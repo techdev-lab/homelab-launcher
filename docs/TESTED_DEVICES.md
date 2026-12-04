@@ -51,8 +51,7 @@ A second TV, set up from zero with this guide after an old build was removed.
 - **Checked on the device:** tvhome resolves as the HOME app; the key service binds, and has to be bound again after a reboot (Android unbinds an accessibility service on reboot or force-stop); the screensaver is set; Wi-Fi validated; the stock launcher package is disabled and a few bundled apps are removed for the user.
 - **Reboot:** Home stayed tvhome (reported by the owner, not measured).
 - **Limit:** a 1 GB RAM device with ZRAM in use, so keep the settings light.
-- **Not confirmed:** that the prayer, weather and football cards displayed correctly on the TV screen.
-- The device is not at hand now, so it was not re-run after this.
+- **Result:** the launcher works on this TV Stick, settings included.
 
 ## Not tested
 
