@@ -50,6 +50,15 @@ It is written for Muslim and Arabic-speaking households first, but it is not tie
 
 A fresh install starts on **Serene**. Got a Google TV for the children? Pick **Kids**, switch off the football cards, and it is ready.
 
+### What's new in 3.1 and 3.2
+
+- **Tile menu (3.2):** long-press OK (or press Menu) on an app tile to open a short list: **Open** or **Uninstall**. A short press still launches the app. Uninstall hands over to Android's own confirm dialog, and the launcher itself and untouched system apps are not offered.
+- **Check for updates (3.1.2):** a new chip in *Launcher settings* asks GitHub for the newest release and tells you if yours is older. Nothing downloads or installs by itself, and the offline build just opens the releases page.
+- **Settings apply when you leave with Home (3.1.1):** apps per row, text size, dock, corners, digits and looks now show at once, not only after Back.
+- **Scenes look (3.1.0, off by default):** a full-screen scene with a large clock, five scenes that rotate (or follow the sun), picked in *Launcher settings > Home look*. There is also a plain black **OLED** look.
+- **Lighter on small TVs (3.1.0):** the APK is much smaller (the wallpapers are WebP now), and a TV with little memory starts with the lively effects off.
+- **Prayer countdown matches the screen (3.1.1):** the card no longer shows one minute more than the two times next to it.
+
 ### What's new in 3.0
 
 The biggest release since the fork. Every new option defaults to the 2.9 look, so an upgrade changes nothing until you pick.
@@ -233,6 +242,15 @@ MIT License, see [LICENSE](LICENSE).
 | **لون سادة** | اللي ما يبي صورة | أسود، كحلي، فيروزي، أخضر، عنابي، رمادي |
 
 التثبيت الجديد يبدأ على **سكينة**. **عندك جوجل تي في للأطفال؟** اختر خلفيات **أطفال**، وأطفئ بطاقات الكورة من الإعدادات، وصار جاهز لهم.
+
+### الجديد في 3.1 و3.2
+
+- **قائمة البلاطة (3.2):** اضغط OK مطولاً (أو زر القائمة) على بلاطة تطبيق تطلع لك قائمة قصيرة: **فتح** أو **إلغاء التثبيت**. والضغطة القصيرة تفتح التطبيق مثل قبل. إلغاء التثبيت يسلّمك لنافذة التأكيد حقت أندرويد نفسه، والمشغّل نفسه وتطبيقات النظام اللي ما تحدّثت ما تظهر لها.
+- **افحص التحديثات (3.1.2):** زر جديد في *إعدادات المشغّل* يسأل GitHub عن أحدث إصدار ويقول لك لو إصدارك أقدم. ما ينزّل ولا يثبّت شي من نفسه، ونسخة بدون إنترنت تفتح لك صفحة الإصدارات بس.
+- **الإعدادات تنطبق لما تطلع بزر Home (3.1.1):** عدد التطبيقات في الصف وحجم النص والرصيف والزوايا والأرقام والمظاهر صارت تظهر على طول، مو بعد زر الرجوع بس.
+- **مظهر مشاهد (3.1.0، مطفي افتراضياً):** مشهد بكامل الشاشة مع ساعة كبيرة، وخمسة مشاهد تتبدّل (أو تتبع الشمس)، تختارها من *إعدادات المشغّل ← مظهر الشاشة الرئيسية*. وفيه كذلك مظهر **OLED** أسود سادة.
+- **أخف على التلفزيونات الصغيرة (3.1.0):** ملف APK أصغر بكثير (الخلفيات صارت WebP)، والتلفزيون قليل الذاكرة يبدأ والتأثيرات الحيوية مطفية.
+- **عدّاد الصلاة يطابق الشاشة (3.1.1):** البطاقة ما عادت تعرض دقيقة زيادة عن الوقتين اللي جنبها.
 
 ### الجديد في 3.0
 
