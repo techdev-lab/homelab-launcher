@@ -63,7 +63,7 @@
         <ImageView
             android:id="@+id/moreMark"
             android:layout_width="match_parent"
-            android:layout_height="16dp"
+            android:layout_height="32dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_more"
             android:visibility="invisible" />

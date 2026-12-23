@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- "More rows" mark under a settings section: a soft glass pill with a rounded chevron, in the panel's lavender tones. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="20dp" android:height="20dp"
-    android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#B3F2EEE6"
-        android:pathData="M7.41,8.59L12,13.17l4.59,-4.58L18,10l-6,6 -6,-6 1.41,-1.41z" />
+    android:width="64dp" android:height="26dp"
+    android:viewportWidth="64" android:viewportHeight="26">
+    <path android:fillColor="#40B9AEFF" android:strokeColor="#99D5D1F2" android:strokeWidth="1"
+        android:pathData="M13,0.5h38a12.5,12.5 0,0 1,0 25h-38a12.5,12.5 0,0 1,0 -25z" />
+    <path android:strokeColor="#FFFFF8F0" android:strokeWidth="2.6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M25,10.5L32,16.5L39,10.5" />
 </vector>

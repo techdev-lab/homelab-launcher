@@ -1163,6 +1163,18 @@ public final class LauncherSettingsActivity extends Activity {
         }
         moreMark.setVisibility(scrolls ? View.VISIBLE : View.INVISIBLE);
         moreMark.setRotation(last < n - 1 ? 0f : 180f);
+        // A slow nudge draws the eye to the mark; it stays still when motion is turned off.
+        if (!scrolls || !animations) {
+            moreMark.clearAnimation();
+        } else if (moreMark.getAnimation() == null) {
+            float step = 2 * getResources().getDisplayMetrics().density;
+            android.view.animation.TranslateAnimation nudge =
+                    new android.view.animation.TranslateAnimation(0, 0, -step, step);
+            nudge.setDuration(700);
+            nudge.setRepeatMode(android.view.animation.Animation.REVERSE);
+            nudge.setRepeatCount(android.view.animation.Animation.INFINITE);
+            moreMark.startAnimation(nudge);
+        }
     }
 
     // ---- building blocks -------------------------------------------------------------------------
