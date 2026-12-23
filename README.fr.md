@@ -19,18 +19,18 @@
 
 - **Horaires de prière et date hégirienne hors ligne**, avec choix de la ville sur la télévision.
 - **16 langues :** anglais, arabe, catalan, allemand, espagnol, français, indonésien, polonais, portugais, russe, serbe (latin), thaï, turc, ourdou, chinois simplifié et chinois traditionnel.
-- **Cartes football** pour vos championnats et clubs favoris (version online).
+- **Cartes football** pour vos championnats et clubs favoris (version online uniquement).
 - **Quatre jeux de fonds d'écran :** HomeLab, Serene, Kids et Islamic.
-- **Sans publicité ni compte**, sans analyse.
+- **Sans publicité ni compte**, sans outil de suivi.
 - **Mise à jour depuis l'application** (version online).
 
-Conçu et testé sur un Chromecast avec Google TV 4K (Android 14), un Xiaomi Mi TV (Android 11), un Xiaomi Mi TV Stick (Android 9) et un TCL Smart TV Pro (Android 14) : [ce qui a été vérifié](docs/TESTED_DEVICES.md). Sans root. Sans compte. Entièrement réversible.
+Conçu et testé sur un Chromecast avec Google TV 4K (Android 14), un Xiaomi Mi TV (Android 11), un Xiaomi Mi TV Stick (Android 9) et un TCL Smart TV Pro (Android 14) : [ce qui a été vérifié](docs/TESTED_DEVICES.md). Ces vérifications ont été faites avec les versions 3.0.0 à 3.1.2. Android 8.0 ou plus récent est requis. Sans root. Sans compte. Les changements peuvent être annulés ; le dernier recours est une réinitialisation d'usine, qui efface la télévision.
 
-[Comment il a été construit](docs/JOURNEY.md) · [Utiliser avec un assistant IA](docs/AI_ASSISTANT_PROMPTS.md)
+[Comment il a été construit](docs/JOURNEY.md) · [Invites pour l'utiliser avec un assistant IA](docs/AI_ASSISTANT_PROMPTS.md)
 
 J'ai construit cette application avec l'aide de l'IA, et je le précise par transparence.
 
-L'écran d'accueil d'origine de Google TV est un mur de publicités et de recommandations, il parle anglais à un foyer arabophone, et il ne connaît rien aux horaires de prière ni aux championnats que suivent les gens d'ici. HomeLab Launcher le remplace par un écran d'accueil calme, au style verre, qui montre **l'essentiel d'un coup d'œil** puis s'efface : vos applications, la prochaine prière, la météo et le prochain match de votre championnat.
+L'écran d'accueil d'origine de Google TV est un mur de publicités et de recommandations, et il ne connaît rien aux horaires de prière ni aux championnats que suivent les gens d'ici. HomeLab Launcher le remplace par un écran d'accueil calme, au style verre, qui montre **l'essentiel d'un coup d'œil** puis s'efface : vos applications, la prochaine prière, la météo et le prochain match de votre championnat.
 
 Il est conçu d'abord pour les foyers musulmans et arabophones, mais il n'est lié à aucun pays : vous choisissez la ville pour les horaires de prière et les championnats pour les cartes football.
 
@@ -39,13 +39,13 @@ Il est conçu d'abord pour les foyers musulmans et arabophones, mais il n'est li
 - **Mise à jour intégrée (version online) :** elle signale une nouvelle version, la télécharge depuis le GitHub du projet quand vous appuyez sur OK, contrôle sa signature, puis Android demande votre confirmation.
 - **16 langues**, avec l'ourdou et l'indonésien.
 - **Prière :** choix de la ville hors ligne (environ 200), méthode de calcul selon le pays et les quatre écoles sunnites pour l'Asr.
-- **Carte Ramadan toute l'année**, nouveaux styles d'écran de veille et cartes en direct de La Mecque et Médine (désactivées par défaut).
+- **Carte Ramadan toute l'année**, nouveaux styles d'économiseur d'écran et cartes en direct de La Mecque et Médine (désactivées par défaut).
 - **Fonds d'écran islamiques**, plus d'images dans les autres séries, paramètres repensés et traitement plus sûr de `config.json`.
 - **4.0.2 :** les paramètres affichent le numéro de version ; des flèches en haut et en bas signalent les lignes masquées ; un écran que le système refuse d'ouvrir affiche un message au lieu de fermer le lanceur.
 - **4.0.2 :** les applications sur un stockage USB adopté reviennent à l'accueil au montage du disque ; avec les chiffres latins, l'horloge garde une largeur fixe.
-- **4.0.1 :** aucun changement fonctionnel ; publiée pour exercer la mise à jour intégrée.
+- **4.0.1 :** aucun changement fonctionnel ; publiée pour tester la mise à jour intégrée.
 
-> **Depuis la 3.x, installez la 4.x à la main une fois.** Après la mise à jour, vérifiez le bouton YouTube de la télécommande : `adb install -r` désactive le service des boutons.
+> **Depuis la 3.x, installez la 4.x à la main une fois.** Après la mise à jour, vérifiez le bouton YouTube de la télécommande : `adb install -r` désactive le service des boutons ; l'effet de la mise à jour intégrée sur celui-ci n'a pas été testé.
 
 Historique complet : [CHANGELOG.md](CHANGELOG.md).
 
@@ -79,13 +79,13 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md).
 | `HomeLab-Launcher-<version>-offline.apk` | La même chose sans aucun accès réseau (ni météo, ni football, ni mise à jour intégrée). Pour une télévision qui doit rester hors ligne. |
 | `SHA256SUMS.txt` | Sommes de contrôle, pour vérifier que le téléchargement est intact. |
 
-À télécharger depuis les [Versions](https://github.com/techdev-lab/homelab-launcher/releases/latest). Installez-le comme n'importe quelle application chargée manuellement : `adb install HomeLab-Launcher-<version>.apk`, ou copiez-le sur la télévision avec une application comme *Send files to TV* ou *Downloader* et ouvrez-le là-bas. Il s'installe **à côté** de l'écran d'accueil d'origine ; en faire l'écran d'accueil est une étape séparée et réversible ([INSTALL.md](docs/INSTALL.md)). Chaque version est compilée et signée par GitHub Actions à partir du code étiqueté ([comment](docs/RELEASING.md)), vous n'avez donc pas à faire confiance à un fichier envoyé par une personne ou par un assistant IA.
+À télécharger depuis les [Versions](https://github.com/techdev-lab/homelab-launcher/releases/latest). Installez-le comme n'importe quelle application chargée manuellement : `adb install HomeLab-Launcher-<version>.apk`, ou copiez-le sur la télévision avec une application comme *Send files to TV* ou *Downloader* et ouvrez-le là-bas. Il s'installe **à côté** de l'écran d'accueil d'origine ; en faire l'écran d'accueil est une étape séparée et réversible ([INSTALL.md](docs/INSTALL.md)). Chaque version est compilée et signée par GitHub Actions à partir du code source du tag ([comment](docs/RELEASING.md)), vous n'avez donc pas à faire confiance à un fichier envoyé par une personne ou par un assistant IA.
 
 ## Ce qui fonctionne sans ordinateur
 
 | Fonction | Après l'installation de l'APK | Comment |
 |---|---|---|
-| Écran d'accueil avec horloge, fonds d'écran, clubs favoris et réglages | Fonctionne | Ouvrez *HomeLab Launcher* depuis vos applications |
+| Écran d'accueil avec horloge, fonds d'écran, clubs favoris (version online) et réglages | Fonctionne | Ouvrez *HomeLab Launcher* depuis vos applications |
 | Horaires de prière et météo de votre ville | Fonctionne | *Paramètres du lanceur > Prière et Ramadan > Ville* ; aucun fichier de configuration (météo : version online) |
 | Cartes de championnats, date hégirienne dans l'en-tête (nécessite `"hijri_date": true` dans config.json), choix des applications de la barre, actualités | Demande un ordinateur une fois | Envoyez un fichier de configuration ([CONFIG.md](docs/CONFIG.md), exemples dans `config/examples`) |
 | L'ouvrir avec le bouton Home (remplacer l'écran d'accueil de Google) | Demande un ordinateur une fois | `scripts/Set-TvhomeAsHome.ps1` ([INSTALL.md](docs/INSTALL.md) étape 5) |
@@ -95,6 +95,9 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md).
 ## Démarrage rapide
 
 Il vous faut un ordinateur Windows, macOS ou Linux sur le même Wi-Fi que la télévision, et environ 30 minutes.
+
+> [!WARNING]
+> **Notez d'abord le mot de passe de votre Wi-Fi.** Faire de tvhome l'écran d'accueil peut faire oublier à la télévision un réseau enregistré.
 
 1. **Lisez [docs/INSTALL.md](docs/INSTALL.md) une fois, d'un bout à l'autre.** Il indique l'ordre exact et le seul piège qui peut faire entrer la télévision dans une boucle de démarrage.
 2. Installez les [platform-tools Android](https://developer.android.com/tools/releases/platform-tools) officiels (adb).
@@ -111,7 +114,13 @@ Il vous faut un ordinateur Windows, macOS ou Linux sur le même Wi-Fi que la té
    ```bash
    adb push config.json /sdcard/Android/data/com.gathin.tvhome/files/config.json
    ```
-6. Faites-en l'écran d'accueil avec `scripts/Set-TvhomeAsHome.ps1` (essai à blanc d'abord). Ensuite activez le bouton YouTube et l'économiseur d'écran. Voir [INSTALL.md](docs/INSTALL.md).
+6. Faites-en l'écran d'accueil avec `scripts/Set-TvhomeAsHome.ps1` (essai à blanc d'abord). Ensuite activez le bouton YouTube et l'économiseur d'écran. Voir [INSTALL.md](docs/INSTALL.md). Cette étape de l'écran d'accueil demande PowerShell : le script utilise des variables d'environnement Windows et l'étape n'a pas été vérifiée sur macOS ni sur Linux. Gardez la commande de retour arrière sous la main (le minuteur de sécurité sur la télévision peut ne pas s'exécuter si la liaison adb tombe) :
+   ```powershell
+   .\scripts\Set-TvhomeAsHome.ps1 -Alias livingroom -Rollback -ConfirmText "CONFIRM ROLLBACK livingroom"
+   ```
+7. Quand vous avez terminé, désactivez le **débogage sans fil** sur la télévision.
+
+Pour le retirer, suivez [UNINSTALL.md](docs/UNINSTALL.md). **Ne désinstallez pas tvhome tant qu'il est la seule application d'accueil :** rendez d'abord l'accueil au lanceur d'origine.
 
 > [!WARNING]
 > **Ne désactivez jamais le lanceur d'origine (`launcherx`) tant que `setupwraith` est encore activé.** Google TV affiche alors son assistant de configuration comme écran d'accueil et peut tourner en boucle au démarrage. Le script procède dans le bon ordre ; si vous le faites à la main, suivez [INSTALL.md](docs/INSTALL.md) à la lettre. Récupération, si cela arrive : [réinitialisation d'usine avec le bouton à l'arrière](docs/INSTALL.md#rescue).
@@ -126,17 +135,17 @@ Il vous faut un ordinateur Windows, macOS ou Linux sur le même Wi-Fi que la té
 
 **Football et météo (version online)**
 - Une carte par groupe de championnats ; un match en direct d'abord, sinon le prochain dans les 7 jours.
-- Jusqu'à 10 clubs favoris choisis avec la télécommande, avec une étoile dorée sur leurs matchs.
+- Jusqu'à 10 clubs favoris (version online uniquement) choisis avec la télécommande, avec une étoile dorée sur leurs matchs.
 - Météo de la même ville (Open-Meteo, sans clé).
 
-**Apparence et écran de veille**
+**Apparence et économiseur d'écran**
 - Quatre jeux de fonds d'écran qui changent toutes les quelques minutes, ou six couleurs unies. Une installation neuve démarre sur **Serene** ; choisissez **Kids** pour la télévision des enfants.
 - Accueil classique, Scenes ou OLED ; barre en bas ou sur le côté ; taille du texte, coins, horloge et chiffres.
-- Écrans de veille : horloge glissante classique, grand numérique, analogique, nuit du Haram, lanternes de Ramadan.
+- Économiseurs d'écran : horloge glissante classique, grand numérique, analogique, nuit du Haram, lanternes de Ramadan.
 
 | Jeu | Images | Contenu |
 |---|---|---|
-| **HomeLab** | 12 | Baies de serveurs, une constellation de grappe, un terminal, des circuits, une allée de centre de données, des anneaux réseau, une puce, des fibres optiques |
+| **HomeLab** | 12 | Baies de serveurs, une constellation de serveurs, un terminal, des circuits, une allée de centre de données, des anneaux réseau, une puce, des fibres optiques |
 | **Serene** | 16 | Seize scènes calmes : crépuscule, crêtes dans la brume, eau calme, dunes, ciel étoilé, aurore boréale, mer à l'aube... rien de personnel |
 | **Kids** | 12 | Une fusée dans l'espace, sous la mer, un château arc-en-ciel, des dinosaures sympathiques, des ballons, un jardin de nuit, un train jouet, des cerfs-volants, des papillons, des montgolfières, un village enneigé, une forêt de champignons |
 | **Islamic** | 6 | La Grande Mosquée et la Kaaba, la mosquée du Prophète, une nuit de Ramadan avec des lanternes, des carreaux étoilés, un croissant dans le désert, une arche illuminée. Sans personnes et sans écriture |
@@ -146,13 +155,13 @@ Il vous faut un ordinateur Windows, macOS ou Linux sur le même Wi-Fi que la té
 - Appui long sur OK sur une tuile pour ouvrir ou désinstaller une application.
 - Le bouton YouTube de la télécommande Chromecast continue de fonctionner sans le lanceur d'origine.
 - Une capsule VPN verte ou rouge pour l'application VPN indiquée dans la configuration.
-- En arabe, tout l'écran va de droite à gauche, avec les noms d'applications, de championnats et d'équipes connues ; dans les autres langues que l'anglais, ces noms restent en anglais.
+- L'arabe et l'ourdou s'écrivent de droite à gauche. En arabe, les noms d'applications, de championnats et d'équipes connues sont aussi en arabe ; dans les autres langues que l'anglais, ces noms restent en anglais.
 
 ## Autorisations et confidentialité
 
 | Autorisation ou composant | Version | À quoi elle sert |
 |---|---|---|
-| `INTERNET` | online uniquement | Football (tableau public d'ESPN, et l'API gratuite de TheSportsDB pour les championnats égyptien, émirien, qatari et marocain), météo (Open-Meteo), les flux RSS que vous configurez, la vérification des mises à jour (`api.github.com` : à la demande et au plus une fois par jour) et le téléchargement d'une mise à jour demandée (`github.com`, `*.githubusercontent.com`). HTTPS uniquement, délais courts, taille limitée. Rien ne s'installe tout seul. |
+| `INTERNET` | online uniquement | Football (tableau des scores public d'ESPN, et l'API gratuite de TheSportsDB pour les championnats égyptien, émirien, qatari et marocain), météo (Open-Meteo, qui reçoit les coordonnées de la ville), les flux RSS que vous configurez, la vérification des mises à jour (`api.github.com` : à la demande, et au plus une fois par jour, activée par défaut) et le téléchargement d'une mise à jour demandée (`github.com`, `*.githubusercontent.com`). HTTPS uniquement, délais courts, taille limitée. Rien ne s'installe tout seul. |
 | `REQUEST_INSTALL_PACKAGES` | online uniquement | Remet la mise à jour du lanceur à l'installateur Android, qui demande confirmation à chaque fois. |
 | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | les deux | La pastille Wi-Fi. |
 | `REQUEST_DELETE_PACKAGES` | les deux | Permet au menu des tuiles de demander au système de désinstaller une application ; c'est le système qui affiche sa propre confirmation. |
@@ -160,7 +169,7 @@ Il vous faut un ordinateur Windows, macOS ou Linux sur le même Wi-Fi que la té
 | Services d'accessibilité (`HomeKeyService`, `InputKeyService`) | les deux, sur option | Font fonctionner les boutons Home et Input de la télécommande après la désactivation du lanceur d'origine. Ils ne voient que les événements de touches, pas le contenu des fenêtres, et restent désactivés tant que vous ne les activez pas. |
 | Économiseur d'écran (`ClockDream`) | les deux | Un daydream que vous choisissez dans les Paramètres. |
 
-Pas d'analyse, pas de comptes, pas de rapport de plantage, pas de configuration à distance. La liste complète de ce que l'application et l'installation font à la télévision se trouve dans [SECURITY.md](SECURITY.md).
+Pas d'outil de suivi, pas de comptes, pas de rapport de plantage, pas de configuration à distance. La liste complète de ce que l'application et l'installation font à la télévision se trouve dans [SECURITY.md](SECURITY.md).
 
 ## Limites
 
@@ -188,7 +197,7 @@ launcher/           application Android (Java), tests dans app/src/test
 config/             config.example.json et exemples prêts pour quelques villes
 scripts/            utilitaires PowerShell : inventaire, make-Home, kit one-shot, avec une suite de tests sur une fausse télévision
 wallpapers/         fonds d'écran générés et intégrés à l'APK : homelab/ (12), serene/ (16), kids/ (12), islamic/ (6), avec leurs générateurs
-docs/               guide d'installation, référence de configuration, notes de conception, l'histoire de la compilation, assistants IA, captures d'écran
+docs/               guide d'installation, référence de configuration, notes de conception, l'histoire du projet, invites pour l'IA, captures d'écran
 ```
 
 ## Contribuer
@@ -199,6 +208,6 @@ docs/               guide d'installation, référence de configuration, notes de
 
 ## Crédits et licence
 
-HomeLab Launcher est une bifurcation du lanceur `tvhome` de [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) (MIT), c'est pourquoi le paquet Android reste `com.gathin.tvhome`. Polices : Outfit et IBM Plex Sans Arabic, toutes deux sous SIL Open Font License 1.1. Données : tableau public d'ESPN, Open-Meteo. Les options de barre en verre et d'horloge en verre s'inspirent de [tvOS Launcher](https://github.com/techgenius1/tvOS-Launcher) de techgenius (Apache-2.0) ; merci. Détails dans [NOTICE.md](NOTICE.md). Le style d'accueil *Scenes* s'inspire de l'écran d'accueil de [couch-tv](https://github.com/Seagey/couch-tv) de Seagey (MIT) ; ses cinq images de scène sont utilisées avec mention, aucun code n'a été repris.
+HomeLab Launcher est une bifurcation du lanceur `tvhome` de [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) (MIT), c'est pourquoi le paquet Android reste `com.gathin.tvhome`. Polices : Outfit et IBM Plex Sans Arabic, toutes deux sous SIL Open Font License 1.1. Données : tableau des scores public d'ESPN, [TheSportsDB](https://www.thesportsdb.com), Open-Meteo. Les options de barre en verre et d'horloge en verre s'inspirent de [tvOS Launcher](https://github.com/techgenius1/tvOS-Launcher) de techgenius (Apache-2.0) ; merci. Détails dans [NOTICE.md](NOTICE.md). Le style d'accueil *Scenes* s'inspire de l'écran d'accueil de [couch-tv](https://github.com/Seagey/couch-tv) de Seagey (MIT) ; ses cinq images de scène sont utilisées avec mention, aucun code n'a été repris.
 
 Licence MIT, voir [LICENSE](LICENSE).

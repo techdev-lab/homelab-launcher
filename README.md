@@ -19,12 +19,12 @@
 
 - **Offline prayer times and Hijri date**, with a city picker on the TV.
 - **16 languages:** English, Arabic, Catalan, German, Spanish, French, Indonesian, Polish, Portuguese, Russian, Serbian (Latin), Thai, Turkish, Urdu, Chinese (Simplified) and Chinese (Traditional).
-- **Football cards** for your leagues and favourite clubs (online build).
+- **Football cards** for your leagues and favourite clubs (online build only).
 - **Four wallpaper sets:** HomeLab, Serene, Kids and Islamic.
 - **No ads, no accounts**, no analytics.
 - **In-app update** (online build).
 
-Built and tested on a Chromecast with Google TV 4K (Android 14), a Xiaomi Mi TV (Android 11), a Xiaomi Mi TV Stick (Android 9) and a TCL Smart TV Pro (Android 14): [what was checked](docs/TESTED_DEVICES.md). No root. Fully reversible.
+Built and tested on a Chromecast with Google TV 4K (Android 14), a Xiaomi Mi TV (Android 11), a Xiaomi Mi TV Stick (Android 9) and a TCL Smart TV Pro (Android 14): [what was checked](docs/TESTED_DEVICES.md). Those device checks were made with versions 3.0.0 to 3.1.2. Needs Android 8.0 or later. No root. The changes can be undone; the last rescue is a factory reset, which wipes the TV.
 
 [How it was built](docs/JOURNEY.md) · [Use it with an AI assistant](docs/AI_ASSISTANT_PROMPTS.md)
 
@@ -43,7 +43,7 @@ The stock Google TV home screen is a wall of ads and recommendations and knows n
 - **4.0.2:** apps on adopted USB storage return to Home when the drive mounts; with Latin digits the clock keeps a steady width.
 - **4.0.1:** no functional change; published to exercise the in-app update.
 
-> **Coming from 3.x, install 4.x by hand once.** After updating, check the remote's YouTube button: `adb install -r` turns the button service off.
+> **Coming from 3.x, install 4.x by hand once.** After updating, check the remote's YouTube button: `adb install -r` turns the button service off; the effect of the in-app update on it has not been tested.
 
 Full history: [CHANGELOG.md](CHANGELOG.md).
 
@@ -83,7 +83,7 @@ Get them from [Releases](https://github.com/techdev-lab/homelab-launcher/release
 
 | Feature | After installing the APK | How |
 |---|---|---|
-| Home screen with clock, wallpapers, favourite clubs and settings | Works | Open *HomeLab Launcher* from your apps |
+| Home screen with clock, wallpapers, favourite clubs (online build) and settings | Works | Open *HomeLab Launcher* from your apps |
 | Prayer times and weather for your city | Works | *Launcher settings > Prayer and Ramadan > City*; no config file needed (weather: online build) |
 | League cards, Hijri date in the header (needs `"hijri_date": true` in config.json), your choice of dock apps, news | Needs a computer once | Push a config file ([CONFIG.md](docs/CONFIG.md), examples in `config/examples`) |
 | Open it with the Home button | Needs a computer once | `scripts/Set-TvhomeAsHome.ps1` ([INSTALL.md](docs/INSTALL.md) step 5) |
@@ -93,6 +93,9 @@ Get them from [Releases](https://github.com/techdev-lab/homelab-launcher/release
 ## Quick start
 
 You need a Windows, macOS or Linux computer on the same Wi-Fi as the TV, and about 30 minutes.
+
+> [!WARNING]
+> **Write down your Wi-Fi password first.** Making tvhome the Home screen can make the TV forget a saved network.
 
 1. **Read [docs/INSTALL.md](docs/INSTALL.md) once, end to end.** It has the exact order and the one trap that can put the TV in a boot loop.
 2. Install the official [Android platform-tools](https://developer.android.com/tools/releases/platform-tools) (adb).
@@ -109,7 +112,13 @@ You need a Windows, macOS or Linux computer on the same Wi-Fi as the TV, and abo
    ```bash
    adb push config.json /sdcard/Android/data/com.gathin.tvhome/files/config.json
    ```
-6. Make it the Home screen with `scripts/Set-TvhomeAsHome.ps1` (dry run first). Then turn on the YouTube button and the screensaver. See [INSTALL.md](docs/INSTALL.md).
+6. Make it the Home screen with `scripts/Set-TvhomeAsHome.ps1` (dry run first). Then turn on the YouTube button and the screensaver. See [INSTALL.md](docs/INSTALL.md). This Home step needs PowerShell: the script uses Windows environment variables, and the step has not been verified on macOS or Linux. Keep the rollback command ready (the safety timer on the TV may not run if the adb link drops):
+   ```powershell
+   .\scripts\Set-TvhomeAsHome.ps1 -Alias livingroom -Rollback -ConfirmText "CONFIRM ROLLBACK livingroom"
+   ```
+7. When you are done, turn **Wireless debugging** off on the TV.
+
+To remove it, follow [UNINSTALL.md](docs/UNINSTALL.md). **Do not uninstall tvhome while it is the only Home app:** give Home back to the stock launcher first.
 
 > [!WARNING]
 > **Never disable the stock launcher (`launcherx`) while `setupwraith` is still enabled.** Google TV then falls back to its setup wizard as the Home screen and can loop on boot. The script does it in the safe order; if you do it by hand, follow [INSTALL.md](docs/INSTALL.md) exactly. Rescue, if it happens: [factory reset with the button on the back](docs/INSTALL.md#rescue).
@@ -124,7 +133,7 @@ You need a Windows, macOS or Linux computer on the same Wi-Fi as the TV, and abo
 
 **Football and weather (online build)**
 - One card per league group; a live match first, otherwise the next kick-off within 7 days.
-- Up to 10 favourite clubs, picked with the remote, with a gold star on their matches.
+- Up to 10 favourite clubs (online build only), picked with the remote, with a gold star on their matches.
 - Weather for the same city (Open-Meteo, no key).
 
 **Looks and screensaver**
@@ -144,13 +153,13 @@ You need a Windows, macOS or Linux computer on the same Wi-Fi as the TV, and abo
 - Long-press OK on a tile to open or uninstall an app.
 - The YouTube button on the Chromecast remote keeps working after the stock launcher is gone.
 - A green or red VPN capsule for the VPN app you set in the config.
-- Arabic is right to left across the whole screen, including app, league and known team names; in the other non-English languages those names stay in English.
+- Arabic and Urdu are right to left. In Arabic, app, league and known team names are in Arabic too; in the other non-English languages those names stay in English.
 
 ## Permissions and privacy
 
 | Permission or component | Build | What it is for |
 |---|---|---|
-| `INTERNET` | online only | Football (ESPN public scoreboard, and TheSportsDB's free API for the Egyptian, UAE, Qatari and Moroccan leagues), weather (Open-Meteo), the RSS feeds you configure, the update check (`api.github.com`: on tap and at most once a day) and the download of an update you asked for (`github.com`, `*.githubusercontent.com`). HTTPS only, short timeouts, capped responses. Nothing installs by itself. |
+| `INTERNET` | online only | Football (ESPN public scoreboard, and TheSportsDB's free API for the Egyptian, UAE, Qatari and Moroccan leagues), weather (Open-Meteo, which receives the city's coordinates), the RSS feeds you configure, the update check (`api.github.com`: on tap, and once a day at most, on by default) and the download of an update you asked for (`github.com`, `*.githubusercontent.com`). HTTPS only, short timeouts, capped responses. Nothing installs by itself. |
 | `REQUEST_INSTALL_PACKAGES` | online only | Hands the launcher's own downloaded update to the Android installer, which asks you every time. |
 | `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | both | The Wi-Fi pill. |
 | `REQUEST_DELETE_PACKAGES` | both | Lets the tile menu ask the system to uninstall an app; the system shows its own confirmation. |
@@ -195,6 +204,6 @@ docs/               install guide, config reference, design notes, the build sto
 
 ## Credits
 
-HomeLab Launcher is a fork of the `tvhome` launcher from [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) (MIT), which is why the Android package is still `com.gathin.tvhome`. Fonts: Outfit and IBM Plex Sans Arabic, both SIL Open Font License 1.1. Data: ESPN public scoreboard, Open-Meteo. The glass dock and glass clock options were inspired by [tvOS Launcher](https://github.com/techgenius1/tvOS-Launcher) by techgenius (Apache-2.0); thank you. Details in [NOTICE.md](NOTICE.md). The *Scenes* home look is inspired by the home screen of [couch-tv](https://github.com/Seagey/couch-tv) by Seagey (MIT); its five scene pictures are used with credit, no code is taken.
+HomeLab Launcher is a fork of the `tvhome` launcher from [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) (MIT), which is why the Android package is still `com.gathin.tvhome`. Fonts: Outfit and IBM Plex Sans Arabic, both SIL Open Font License 1.1. Data: ESPN public scoreboard, [TheSportsDB](https://www.thesportsdb.com), Open-Meteo. The glass dock and glass clock options were inspired by [tvOS Launcher](https://github.com/techgenius1/tvOS-Launcher) by techgenius (Apache-2.0); thank you. Details in [NOTICE.md](NOTICE.md). The *Scenes* home look is inspired by the home screen of [couch-tv](https://github.com/Seagey/couch-tv) by Seagey (MIT); its five scene pictures are used with credit, no code is taken.
 
 MIT License, see [LICENSE](LICENSE).

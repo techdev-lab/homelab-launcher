@@ -70,7 +70,7 @@ Going back to an older tvhome release instead of removing it is a different path
 |---|---|
 | Google Play services, Play Store, TV Settings, the remote service, the keyboard, Cast, the screensaver host and the remote firmware updater | INSTALL.md lists them under "Never disable". Turning them off breaks sign-in, updates, the remote or Cast. |
 | Every package not named in the install steps | The scripts disable only `setupwraith` and `launcherx`; the "quieter TV" packages are an optional list you do by hand and can reverse. |
-| The key service while you use the remote's YouTube button | It only filters keys (`capabilities=8`) and cannot read the screen. *Launcher settings > Motion > Remote buttons* can set it to the Home screen only, or off. |
+| The key service while you use the remote's YouTube button | It only filters keys (`capabilities=8`) and cannot read the screen. *Launcher settings > System > Remote buttons* can set it to the Home screen only, or off. |
 | Wireless debugging, after the install | The install guide asks you to turn it off yourself (step 7); nothing turns it off for you. |
 | Your own wallpapers and `config.json` on the TV | They are your files. Uninstalling the app removes them. |
 
