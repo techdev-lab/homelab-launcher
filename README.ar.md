@@ -65,6 +65,14 @@
 |---|---|
 | ![الإعدادات بالعربي](docs/screenshots/settings-glass-arabic.png) | ![الإعدادات بالإنجليزي](docs/screenshots/settings-glass-english.png) |
 
+| منتقي المدينة بالإنجليزي | إعدادات الخلفيات بالإنجليزي |
+|---|---|
+| ![منتقي المدينة بالإنجليزي](docs/screenshots/city-picker-english.png) | ![إعدادات الخلفيات بالإنجليزي](docs/screenshots/settings-wallpapers-english.png) |
+
+| إعدادات الخلفيات بالعربي | إعدادات الصلاة بالعربي |
+|---|---|
+| ![إعدادات الخلفيات بالعربي](docs/screenshots/settings-wallpapers-arabic.png) | ![إعدادات الصلاة بالعربي](docs/screenshots/settings-prayer-arabic.png) |
+
 ## التنزيل
 
 | الملف | وش هو |

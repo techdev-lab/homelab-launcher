@@ -63,6 +63,14 @@ Historial completo: [CHANGELOG.md](CHANGELOG.md).
 |---|---|
 | ![Configuración de cristal en inglés](docs/screenshots/settings-glass-english.png) | ![Configuración de cristal en árabe](docs/screenshots/settings-glass-arabic.png) |
 
+| Selector de ciudad, inglés | Fondos de configuración, inglés |
+|---|---|
+| ![Selector de ciudad en inglés](docs/screenshots/city-picker-english.png) | ![Fondos de configuración en inglés](docs/screenshots/settings-wallpapers-english.png) |
+
+| Fondos de configuración, árabe | Configuración de oración, árabe |
+|---|---|
+| ![Fondos de configuración en árabe](docs/screenshots/settings-wallpapers-arabic.png) | ![Configuración de oración en árabe](docs/screenshots/settings-prayer-arabic.png) |
+
 ## Descarga
 
 | Archivo | Qué es |

@@ -61,6 +61,14 @@ Full history: [CHANGELOG.md](CHANGELOG.md).
 |---|---|
 | ![Settings in English](docs/screenshots/settings-glass-english.png) | ![Settings in Arabic](docs/screenshots/settings-glass-arabic.png) |
 
+| City picker, English | Wallpaper settings, English |
+|---|---|
+| ![City picker in English](docs/screenshots/city-picker-english.png) | ![Wallpaper settings in English](docs/screenshots/settings-wallpapers-english.png) |
+
+| Wallpaper settings, Arabic | Prayer settings, Arabic |
+|---|---|
+| ![Wallpaper settings in Arabic](docs/screenshots/settings-wallpapers-arabic.png) | ![Prayer settings in Arabic](docs/screenshots/settings-prayer-arabic.png) |
+
 ## Download
 
 | File | What it is |
