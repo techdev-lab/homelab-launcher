@@ -4,6 +4,10 @@
 
 From 3.0.0 the `versionCode` is 5 (every earlier build had 4) and it rises by one with each release, so a store or an update checker sees an update. 3.0.0 installs over 2.9.0 and earlier with `adb install -r`; going back to 2.9.0 or older needs an uninstall first, which removes `config.json` from the TV, so copy it before.
 
+## 4.0.1 (2026-12-23)
+
+- No functional change from 4.0.0. Published to exercise the in-app update on a real TV (`versionCode` 14).
+
 ## 4.0.0 (2026-12-23)
 
 - **After updating, check the remote's YouTube button.** `adb install -r` turns the button service off; the in-app update's effect on it has not been tested.
