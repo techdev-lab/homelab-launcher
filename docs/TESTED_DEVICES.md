@@ -32,7 +32,7 @@ A family TV set up with the launcher as Home (2026-11-01), with a Bluetooth remo
 - **Remote app buttons:** YouTube (key code 190), Netflix (4062) and Prime Video (4099) arrive as vendor key codes and work through `app_keys` with the key service on. TCL maps them itself with a fixed system overlay, which cannot be changed without root.
 - **Netflix button set to Shahid (owner-reported, 2026-11-19):** the device profile maps key code 4062 to `net.mbc.shahidTV` (Shahid) through `app_keys`, and the owner reports that the button opens Shahid. Map a button only to an app that is installed on the TV.
 - **3.1.1 (2026-11-19):** installed over the 3.0.0 candidate build (versionCode 5) with `adb install -r`, now 3.1.1 (versionCode 9). An install cannot go back to versionCode 5; the only way is an uninstall, and an uninstall clears the TV's choices. The key service was bound again by hand after the install. The owner reports that the remote buttons and volume work. The maintainer did not measure this on 3.1.1.
-- **Known on this TV (measured on the 3.0.0 candidate build):** with the key service on, holding Volume changed the volume by one step (3 s and 8 s holds, measured with `logcat`). The service never receives the Volume key (a test build logged every key it got), so it cannot repeat Volume itself. *Launcher settings > Motion > Remote buttons > Home screen only* made a held Volume key repeat inside other apps while the buttons kept working on the home screen. See [KEY_FILTER.md](KEY_FILTER.md).
+- **Known on this TV (measured on the 3.0.0 candidate build):** with the key service on, holding Volume changed the volume by one step (3 s and 8 s holds, measured with `logcat`). The service never receives the Volume key (a test build logged every key it got), so it cannot repeat Volume itself. *Launcher settings > System > Remote buttons > Home screen only* made a held Volume key repeat inside other apps while the buttons kept working on the home screen. See [KEY_FILTER.md](KEY_FILTER.md).
 - **A config push resets the TV's choices:** a config push resets columns, motion, effects, wallpaper mode and background colour. Set them again on the TV after each push.
 
 ## Xiaomi Mi TV MOOR2 (Android 11, Google TV with `launcherx` and `setupwraith`)
@@ -43,7 +43,7 @@ A second TV, set up from zero with this guide after an old build was removed.
 - **Two script bugs found here and fixed in 3.0.0:** the HOME-key check looked for a `dumpsys` line that Android 11 does not print, and a rescue timer left by a failed run could undo the next, successful run. Each has a test that failed before the fix.
 - **Reboot:** Home came back as tvhome in about two minutes, Wi-Fi reconnected and the cards filled.
 - **Launcher settings** work on Android 11.
-- **Known on this TV:** with the key service on, holding the remote's Volume key changed the volume one step per press. *Launcher settings > Motion > Remote buttons > Off* fixes it (confirmed with the physical remote); On keeps the YouTube button. See [KEY_FILTER.md](KEY_FILTER.md).
+- **Known on this TV:** with the key service on, holding the remote's Volume key changed the volume one step per press. *Launcher settings > System > Remote buttons > Off* fixes it (confirmed with the physical remote); On keeps the YouTube button. See [KEY_FILTER.md](KEY_FILTER.md).
 
 ## Xiaomi Mi TV Stick (Android 9, MiTV-AESP0, codename aquaman)
 

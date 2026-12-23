@@ -46,7 +46,7 @@ It prints the model, Android version, the current Home and your installed apps (
 ## 3. Install the launcher as a normal app
 
 ```bash
-adb install tvhome-online.apk
+adb install HomeLab-Launcher-<version>.apk
 adb shell am start -n com.gathin.tvhome/.MainActivity
 ```
 
@@ -114,7 +114,7 @@ adb shell settings put secure accessibility_enabled 1
 adb shell settings put secure screensaver_components com.gathin.tvhome/.ClockDream
 ```
 
-**Caution: held keys.** Android's key filtering can stop a held key from repeating on some TVs. On a Xiaomi Mi TV (MOOR2, Android 11) holding Volume up changed the volume by one step per press while this service was filtering, and repeated normally without it. If you see that, change the filtering and keep the service: **Launcher settings > Motion > Remote buttons > Home screen only** keeps the buttons on the home screen and lets a held Volume key repeat inside other apps; **Off** (or `"key_filter": "off"` in `config.json`) is for everywhere. This was also seen on a TCL Smart TV Pro (Android 14), where the service never receives the Volume key, so the service cannot repeat it itself. The service stays enabled but filters nothing, so every key reaches the TV untouched, and the YouTube button, any `app_keys` or Settings button and a Home that sends `KEYCODE_ALL_APPS` stop working (test the remote's Home button too). Switching back to *On* restores them at once. If you also enabled the optional Input button service (`InputKeyService`), Android keeps filtering keys whatever you choose here, so leave that service off on a TV that shows this problem. Details: [KEY_FILTER.md](KEY_FILTER.md). Turning the service off in Android's settings has the same effect on the volume, and the same cost, but you do it with the two commands below:
+**Caution: held keys.** Android's key filtering can stop a held key from repeating on some TVs. On a Xiaomi Mi TV (MOOR2, Android 11) holding Volume up changed the volume by one step per press while this service was filtering, and repeated normally without it. If you see that, change the filtering and keep the service: **Launcher settings > System > Remote buttons > Home screen only** keeps the buttons on the home screen and lets a held Volume key repeat inside other apps; **Off** (or `"key_filter": "off"` in `config.json`) is for everywhere. This was also seen on a TCL Smart TV Pro (Android 14), where the service never receives the Volume key, so the service cannot repeat it itself. The service stays enabled but filters nothing, so every key reaches the TV untouched, and the YouTube button, any `app_keys` or Settings button and a Home that sends `KEYCODE_ALL_APPS` stop working (test the remote's Home button too). Switching back to *On* restores them at once. If you also enabled the optional Input button service (`InputKeyService`), Android keeps filtering keys whatever you choose here, so leave that service off on a TV that shows this problem. Details: [KEY_FILTER.md](KEY_FILTER.md). Turning the service off in Android's settings has the same effect on the volume, and the same cost, but you do it with the two commands below:
 
 ```bash
 adb shell settings delete secure enabled_accessibility_services
@@ -138,7 +138,7 @@ The face, colours, rotation and a preview are in *Launcher settings > Screensave
 
 ## Updating later (one shot)
 
-For a TV that already runs tvhome as Home, `scripts/Apply-TvhomeKit.ps1` installs a new APK, pushes the config and wallpapers, re-enables the YouTube service and the screensaver, and backs everything up first. Put the files next to it like this:
+For a TV that already runs tvhome as Home, `scripts/Apply-TvhomeKit.ps1` installs a new APK, pushes the config and wallpapers, re-enables the YouTube service and the screensaver, and backs everything up first. Put the files next to it like this (the script expects the name `tvhome-online.apk`: rename the downloaded release APK, or pass `-ApkName`):
 
 ```
 kit/
