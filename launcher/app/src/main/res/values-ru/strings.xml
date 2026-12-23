@@ -323,7 +323,7 @@
     <string name="ramadan_days_title">До Рамадана</string>
     <string name="ramadan_expected_on">Ожидается %1$s</string>
     <string name="eid_greeting">С праздником Ураза-байрам</string>
-    <plurals name="ramadan_days_unit">
+    <plurals name="ramadan_days_unit" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
         <item quantity="one">день</item>
         <item quantity="few">дня</item>
         <item quantity="many">дней</item>

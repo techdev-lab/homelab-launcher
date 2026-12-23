@@ -319,7 +319,7 @@
     <string name="ramadan_days_title">Jours avant le Ramadan</string>
     <string name="ramadan_expected_on">Prévu le %1$s</string>
     <string name="eid_greeting">Bon Aïd al-Fitr</string>
-    <plurals name="ramadan_days_unit">
+    <plurals name="ramadan_days_unit" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
         <item quantity="one">jour</item>
         <item quantity="other">jours</item>
     </plurals>

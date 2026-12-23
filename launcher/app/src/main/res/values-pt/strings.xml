@@ -319,7 +319,7 @@
     <string name="ramadan_days_title">Dias para o Ramadão</string>
     <string name="ramadan_expected_on">Previsto %1$s</string>
     <string name="eid_greeting">Feliz Eid al-Fitr</string>
-    <plurals name="ramadan_days_unit">
+    <plurals name="ramadan_days_unit" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
         <item quantity="one">dia</item>
         <item quantity="other">dias</item>
     </plurals>

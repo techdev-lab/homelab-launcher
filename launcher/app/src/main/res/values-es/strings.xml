@@ -182,7 +182,7 @@
     <string name="digits_hint">Los números del inicio y del salvapantallas: reloj, fechas, horarios de oración, marcadores y temperaturas. En español el reloj usa Outfit, que no tiene cifras arábigas orientales, así que las aporta la fuente del televisor.</string>
     <string name="wallpaper_dim_label">Atenuación del fondo</string>
     <string name="wallpaper_dim_percent">%1$d%%</string>
-    <string name="wallpaper_dim_hint">La oscuridad del velo sobre la imagen de fondo. 35% es el valor predeterminado. Menos muestra más la imagen; más es más calmado. No afecta a un color liso.</string>
+    <string name="wallpaper_dim_hint" formatted="false">La oscuridad del velo sobre la imagen de fondo. 35% es el valor predeterminado. Menos muestra más la imagen; más es más calmado. No afecta a un color liso.</string>
     <string name="prayer_method_unknown">Método de oración desconocido: %1$s</string>
     <string name="prayer_method_label">Horarios de oración</string>
     <string name="asr_hanafi">Hanafí</string>

@@ -25,13 +25,13 @@ final class ContentFilter {
             + "|" + strip("[והבלמשכ]{0,3}(?:ישראל\\p{L}*|תל[\\s-]אביב)|ביתר ירושלים|מכבי חיפה|הפועל באר שבע") + ")");
 
     /** Arabic and Urdu: the same, after the joined particles (and, with, to, the). */
-    private static final Pattern ARABIC = Pattern.compile("(?<![\\p{L}\\p{N}])[" + strip("وفبكل") + "]{0,3}(?:"
-            + strip("ال") + ")?(?:" + strip("إسرائيل\\p{L}*|(?:تل[\\s-]?أبيب|هبوعيل|هابوعيل|هابويل|بيتار القدس"
-            + "|(?:مكابي|ماكابي) (?:تل أبيب|حيفا|نتانيا))(?!\\p{L})") + ")");
+    private static final Pattern ARABIC = Pattern.compile("(?<![\\p{L}\\p{N}])[" + strip("\u0648\u0641\u0628\u0643\u0644") + "]{0,3}(?:"
+            + strip("\u0627\u0644") + ")?(?:" + strip("\u0625\u0633\u0631\u0627\u0626\u064a\u0644\\p{L}*|(?:\u062a\u0644[\\s-]?\u0623\u0628\u064a\u0628|\u0647\u0628\u0648\u0639\u064a\u0644|\u0647\u0627\u0628\u0648\u0639\u064a\u0644|\u0647\u0627\u0628\u0648\u064a\u0644|\u0628\u064a\u062a\u0627\u0631 \u0627\u0644\u0642\u062f\u0633"
+            + "|(?:\u0645\u0643\u0627\u0628\u064a|\u0645\u0627\u0643\u0627\u0628\u064a) (?:\u062a\u0644 \u0623\u0628\u064a\u0628|\u062d\u064a\u0641\u0627|\u0646\u062a\u0627\u0646\u064a\u0627))(?!\\p{L})") + ")");
 
     /** Eilat takes no article, and no "fa" prefix: with it the word is "files". */
-    private static final Pattern EILAT = Pattern.compile("(?<![\\p{L}\\p{N}])[" + strip("وبكل") + "]{0,3}"
-            + strip("إيلات") + "(?!\\p{L})");
+    private static final Pattern EILAT = Pattern.compile("(?<![\\p{L}\\p{N}])[" + strip("\u0648\u0628\u0643\u0644") + "]{0,3}"
+            + strip("\u0625\u064a\u0644\u0627\u062a") + "(?!\\p{L})");
 
     /** Chinese and Thai are written without spaces, so these match anywhere. */
     private static final Pattern ANYWHERE = Pattern.compile(strip("以色列|特拉维夫|特拉維夫|อิสราเอล|เทลอาวีฟ"));

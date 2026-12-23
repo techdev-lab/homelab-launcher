@@ -321,7 +321,7 @@
     <string name="ramadan_days_title">Do Ramazana</string>
     <string name="ramadan_expected_on">Očekuje se %1$s</string>
     <string name="eid_greeting">Srećan Bajram</string>
-    <plurals name="ramadan_days_unit">
+    <plurals name="ramadan_days_unit" xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
         <item quantity="one">dan</item>
         <item quantity="few">dana</item>
         <item quantity="other">dana</item>
