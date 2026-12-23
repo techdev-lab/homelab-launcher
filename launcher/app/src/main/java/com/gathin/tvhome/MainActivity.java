@@ -292,6 +292,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             reloadApps(false);
         }
     };
+    /** Apps on adopted USB storage appear and disappear with the drive; these broadcasts carry no package: data. */
+    private final IntentFilter storageFilter = new IntentFilter();
+    private final BroadcastReceiver storageReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            reloadApps(false);
+        }
+    };
     private final Runnable minuteTick = new Runnable() {
         @Override
         public void run() {
@@ -610,6 +618,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         packageFilter.addAction(Intent.ACTION_PACKAGE_REMOVED);
         packageFilter.addAction(Intent.ACTION_PACKAGE_CHANGED);
         packageFilter.addDataScheme("package");
+        storageFilter.addAction(Intent.ACTION_EXTERNAL_APPLICATIONS_AVAILABLE);
+        storageFilter.addAction(Intent.ACTION_EXTERNAL_APPLICATIONS_UNAVAILABLE);
 
         ConnectivityManager cm = connectivity();
         TvInputManager tim = tvInputs();
@@ -782,8 +792,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         super.onStart();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(packageReceiver, packageFilter, Context.RECEIVER_NOT_EXPORTED);
+            registerReceiver(storageReceiver, storageFilter, Context.RECEIVER_NOT_EXPORTED);
         } else {
             registerReceiver(packageReceiver, packageFilter);
+            registerReceiver(storageReceiver, storageFilter);
         }
     }
 
@@ -1010,6 +1022,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     protected void onStop() {
         super.onStop();
         unregisterReceiver(packageReceiver);
+        unregisterReceiver(storageReceiver);
         if (sceneView != null) sceneView.releaseBitmaps();   // nothing of ours holds a scene while another app is in front
         rebuildOnResume = true;
     }
@@ -2652,7 +2665,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (i.resolveActivity(getPackageManager()) != null) return i;
         i = new Intent().setComponent(new ComponentName(
                 "com.xiaomi.mitv.settings", "com.xiaomi.mitv.settings.entry.MainActivity"));
-        if (i.resolveActivity(getPackageManager()) != null) return i;
+        android.content.pm.ResolveInfo vendor = getPackageManager().resolveActivity(i, 0);
+        if (vendor != null && vendor.activityInfo.exported) return i;
         return new Intent(standardAction);   // nothing found: let open() show the can't-open toast
     }
 
@@ -2696,7 +2710,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             startActivity(i);
-        } catch (ActivityNotFoundException e) {
+        } catch (ActivityNotFoundException | SecurityException e) {
             Toast.makeText(this, R.string.not_available, Toast.LENGTH_SHORT).show();
         }
     }
@@ -2711,7 +2725,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         try {
             startActivity(view);
             return;
-        } catch (ActivityNotFoundException e) {
+        } catch (ActivityNotFoundException | SecurityException e) {
             if (inputAction.isEmpty()) {
                 Toast.makeText(this, R.string.not_available, Toast.LENGTH_SHORT).show();
                 return;

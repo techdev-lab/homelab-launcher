@@ -1,0 +1,4 @@
+- Settings shows the installed version number.
+- A screen the system refuses to open (Settings, Wi-Fi, an input) now shows a message instead of closing the launcher.
+- Apps on adopted USB storage return to Home when the drive mounts.
+- With Latin digits, the clock keeps a fixed digit width, so the date beside it no longer shifts.

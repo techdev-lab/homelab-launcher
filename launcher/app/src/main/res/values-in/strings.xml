@@ -243,6 +243,7 @@
     <string name="plain_colour_hint">Warna gelap polos sebagai pengganti gambar wallpaper.</string>
     <string name="asr_label">Asar</string>
     <string name="tv_settings_hint">Membuka pengaturan TV itu sendiri.</string>
+    <string name="version_label">Versi %1$s</string>
     <string name="check_updates">Periksa pembaruan</string>
     <string name="check_updates_hint">Versi daring meminta rilis baru ke GitHub dan bisa memasangnya setelah Anda konfirmasi; versi luring membuka halaman rilis di browser.</string>
     <string name="update_checking">Memeriksa…</string>

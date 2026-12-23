@@ -595,7 +595,9 @@ public final class LauncherSettingsActivity extends Activity {
                 () -> open(new Intent(Settings.ACTION_SETTINGS)));
         // Check for updates: the online build asks GitHub off the main thread (ReleaseCheck); the offline build has no
         // network, so the tile only tells where the releases live. Same answer shape on both builds.
-        Tile update = action(SYSTEM, 3, null, getString(R.string.check_updates_hint), null, this::checkUpdates);
+        Tile update = action(SYSTEM, 3,
+                getString(R.string.version_label, UpdateRules.displayVersion(UpdatePrefs.installedName(this))),
+                getString(R.string.check_updates_hint), null, this::checkUpdates);
         updateChoice = update.value;
         updateChoice.setText(R.string.check_updates);
         if (ReleaseCheck.available()) {

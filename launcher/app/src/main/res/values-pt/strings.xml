@@ -234,6 +234,7 @@
     <string name="plain_colour_hint">Uma cor escura lisa em vez de uma imagem de fundo.</string>
     <string name="asr_label">Asr</string>
     <string name="tv_settings_hint">Abre as configurações da própria TV.</string>
+    <string name="version_label">Versão %1$s</string>
     <string name="check_updates">Verificar atualizações</string>
     <string name="check_updates_hint">A versão online pede ao GitHub uma versão mais nova e pode instalá-la depois da sua confirmação; a offline abre a página de versões no navegador.</string>
     <string name="update_checking">Verificando…</string>

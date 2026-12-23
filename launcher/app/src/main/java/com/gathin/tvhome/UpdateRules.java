@@ -23,6 +23,13 @@ final class UpdateRules {
         return tag != null && TAG.matcher(tag).matches();
     }
 
+    /** The installed versionName as Settings shows it: without the flavor suffix; "?" when unknown. */
+    static String displayVersion(String installedName) {
+        if (installedName == null || installedName.isEmpty()) return "?";
+        int dash = installedName.indexOf('-');
+        return dash < 0 ? installedName : installedName.substring(0, dash);
+    }
+
     /** True when {@code tag} is valid and newer than the installed versionName ("4.0.0-online"). */
     static boolean isNewer(String tag, String installedName) {
         if (!validTag(tag) || installedName == null) return false;

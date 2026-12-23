@@ -4,6 +4,14 @@
 
 From 3.0.0 the `versionCode` is 5 (every earlier build had 4) and it rises by one with each release, so a store or an update checker sees an update. 3.0.0 installs over 2.9.0 and earlier with `adb install -r`; going back to 2.9.0 or older needs an uninstall first, which removes `config.json` from the TV, so copy it before.
 
+## 4.0.2 (2026-12-23)
+
+- Settings shows the installed version number.
+- A screen the system refuses to open (Settings, Wi-Fi, an input) now shows a message instead of closing the launcher.
+- Apps on adopted USB storage return to Home when the drive mounts.
+- With Latin digits, the clock keeps a fixed digit width, so the date beside it no longer shifts.
+- These fixes follow ideas from later CleanYourTV releases; the code is written for this project (`versionCode` 15).
+
 ## 4.0.1 (2026-12-23)
 
 - No functional change from 4.0.0. Published to exercise the in-app update on a real TV (`versionCode` 14).

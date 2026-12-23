@@ -234,6 +234,7 @@
     <string name="plain_colour_hint">以纯色深色代替壁纸图片。</string>
     <string name="asr_label">晡礼</string>
     <string name="tv_settings_hint">打开电视本身的设置。</string>
+    <string name="version_label">版本 %1$s</string>
     <string name="check_updates">检查更新</string>
     <string name="check_updates_hint">在线版会向 GitHub 查询更新版本，您确认后可安装；离线版会在浏览器中打开发布页面。</string>
     <string name="update_checking">正在检查…</string>

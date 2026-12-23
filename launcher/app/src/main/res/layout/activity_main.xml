@@ -87,6 +87,7 @@
                         android:textSize="52sp"
                         android:fontFamily="@font/outfit_light"
                         android:letterSpacing="-0.04"
+                        android:fontFeatureSettings="tnum"
                         android:includeFontPadding="false" />
 
                     <TextClock

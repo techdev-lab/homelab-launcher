@@ -250,6 +250,7 @@
     <string name="plain_colour_hint">A plain dark colour instead of a wallpaper picture.</string>
     <string name="asr_label">Asr</string>
     <string name="tv_settings_hint">Opens the settings of the TV itself.</string>
+    <string name="version_label">Version %1$s</string>
     <string name="check_updates">Check for updates</string>
     <string name="check_updates_hint">The online build asks GitHub for a newer release and can install it after you confirm; the offline one opens the releases page in the browser.</string>
     <string name="update_checking">Checking…</string>
