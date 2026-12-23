@@ -63,6 +63,14 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md).
 |---|---|
 | ![Paramètres en verre en anglais](docs/screenshots/settings-glass-english.png) | ![Paramètres en verre en arabe](docs/screenshots/settings-glass-arabic.png) |
 
+| Sélecteur de ville, anglais | Réglages des fonds, anglais |
+|---|---|
+| ![Sélecteur de ville en anglais](docs/screenshots/city-picker-english.png) | ![Réglages des fonds en anglais](docs/screenshots/settings-wallpapers-english.png) |
+
+| Réglages des fonds, arabe | Réglages de prière, arabe |
+|---|---|
+| ![Réglages des fonds en arabe](docs/screenshots/settings-wallpapers-arabic.png) | ![Réglages de prière en arabe](docs/screenshots/settings-prayer-arabic.png) |
+
 ## Téléchargement
 
 | Fichier | Ce que c'est |
