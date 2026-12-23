@@ -234,6 +234,7 @@
     <string name="plain_colour_hint">Un color fosc pla en lloc d\'una imatge de fons.</string>
     <string name="asr_label">Asr</string>
     <string name="tv_settings_hint">Obre la configuració del mateix televisor.</string>
+    <string name="version_label">Versió %1$s</string>
     <string name="check_updates">Cerca actualitzacions</string>
     <string name="check_updates_hint">La versió en línia demana a GitHub una versió més nova i la pot instal·lar quan confirmes; la versió sense xarxa obre la pàgina de versions al navegador.</string>
     <string name="update_checking">Comprovant…</string>

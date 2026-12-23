@@ -233,6 +233,7 @@
     <string name="plain_colour_hint">Tamna jednobojna boja umesto slike pozadine.</string>
     <string name="asr_label">Ikindija</string>
     <string name="tv_settings_hint">Otvara podešavanja samog televizora.</string>
+    <string name="version_label">Verzija %1$s</string>
     <string name="check_updates">Proveri ažuriranja</string>
     <string name="check_updates_hint">Onlajn verzija traži novije izdanje na GitHubu i može ga instalirati posle potvrde; offline verzija otvara stranicu izdanja u pregledaču.</string>
     <string name="update_checking">Proveravam…</string>

@@ -233,6 +233,7 @@
     <string name="plain_colour_hint">Ciemny jednolity kolor zamiast zdjęcia tła.</string>
     <string name="asr_label">Asr</string>
     <string name="tv_settings_hint">Otwiera ustawienia samego telewizora.</string>
+    <string name="version_label">Wersja %1$s</string>
     <string name="check_updates">Sprawdź aktualizacje</string>
     <string name="check_updates_hint">Wersja online pyta GitHub o nowsze wydanie i może je zainstalować po potwierdzeniu; wersja offline otwiera stronę wydań w przeglądarce.</string>
     <string name="update_checking">Sprawdzanie…</string>

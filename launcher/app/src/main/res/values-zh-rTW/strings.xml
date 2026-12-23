@@ -234,6 +234,7 @@
     <string name="plain_colour_hint">以深色純色取代桌布圖片。</string>
     <string name="asr_label">晡禮</string>
     <string name="tv_settings_hint">開啟電視本身的設定。</string>
+    <string name="version_label">版本 %1$s</string>
     <string name="check_updates">檢查更新</string>
     <string name="check_updates_hint">線上版會向 GitHub 查詢較新的版本，確認後可安裝；離線版會在瀏覽器開啟發行頁面。</string>
     <string name="update_checking">檢查中…</string>

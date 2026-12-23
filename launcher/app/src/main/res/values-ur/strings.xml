@@ -243,6 +243,7 @@
     <string name="plain_colour_hint">وال پیپر تصویر کی جگہ ایک سادہ گہرا رنگ۔</string>
     <string name="asr_label">عصر</string>
     <string name="tv_settings_hint">خود ٹی وی کی ترتیبات کھولتا ہے۔</string>
+    <string name="version_label">ورژن %1$s</string>
     <string name="check_updates">اپ ڈیٹ چیک کریں</string>
     <string name="check_updates_hint">آن لائن ورژن GitHub سے نیا ریلیز پوچھتا ہے اور آپ کی تصدیق پر انسٹال کر سکتا ہے؛ آف لائن ورژن براؤزر میں ریلیز کا صفحہ کھولتا ہے۔</string>
     <string name="update_checking">چیک ہو رہا ہے…</string>

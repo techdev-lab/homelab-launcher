@@ -9,7 +9,7 @@ their keys and what they save are unchanged.
 
 - **Rail** at the start side (the right on the Arabic screen): one item per section, each with an icon on a coloured tile.
 - **Content**: the section title, one explanation line that follows focus, and a grid six columns wide. One tile holds one
-  setting. A section that is taller than the screen scrolls by whole rows, with a small arrow under it.
+  setting. A section that is taller than the screen scrolls by whole rows, with an arrow above or below it for the rows hidden on that side.
 - A still background (an indigo base with three soft glows), translucent tiles with rounded corners, no blur and no scaling.
   The focused tile or rail item turns cream with dark text at once.
 

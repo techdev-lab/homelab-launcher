@@ -147,7 +147,7 @@ public final class LauncherSettingsActivity extends Activity {
     private int preview;
     private boolean okDown;
     private ScrollView sectionScroll;
-    private ImageView moreMark;
+    private ImageView moreAbove, moreMark;
     /** The first row of the visible section that is on screen; the sections scroll by whole rows (RowWindow). */
     private int topRow;
     private FrameLayout sectionHost;
@@ -213,6 +213,7 @@ public final class LauncherSettingsActivity extends Activity {
         saverRotate = choices.getBoolean(Config.SAVER_ROTATE_KEY, false);
 
         sectionScroll = findViewById(R.id.sectionScroll);
+        moreAbove = findViewById(R.id.moreAbove);
         moreMark = findViewById(R.id.moreMark);
         explainLine = findViewById(R.id.explainLine);
         sectionTitle = findViewById(R.id.sectionTitle);
@@ -595,7 +596,9 @@ public final class LauncherSettingsActivity extends Activity {
                 () -> open(new Intent(Settings.ACTION_SETTINGS)));
         // Check for updates: the online build asks GitHub off the main thread (ReleaseCheck); the offline build has no
         // network, so the tile only tells where the releases live. Same answer shape on both builds.
-        Tile update = action(SYSTEM, 3, null, getString(R.string.check_updates_hint), null, this::checkUpdates);
+        Tile update = action(SYSTEM, 3,
+                getString(R.string.version_label, UpdateRules.displayVersion(UpdatePrefs.installedName(this))),
+                getString(R.string.check_updates_hint), null, this::checkUpdates);
         updateChoice = update.value;
         updateChoice.setText(R.string.check_updates);
         if (ReleaseCheck.available()) {
@@ -1120,7 +1123,7 @@ public final class LauncherSettingsActivity extends Activity {
 
     /**
      * Scrolls the visible section by whole rows: the focused row decides the first row shown, the scroll area is cut right
-     * under the last row that fits whole, and the arrow under the card says whether there are more rows (RowWindow).
+     * under the last row that fits whole, and the arrows above and under the card say on which side there are more rows (RowWindow).
      */
     private void alignRows(View focus) {
         if (activeSection < 0) return;
@@ -1159,8 +1162,25 @@ public final class LauncherSettingsActivity extends Activity {
             if (animations) sectionScroll.smoothScrollTo(0, target);
             else sectionScroll.scrollTo(0, target);
         }
-        moreMark.setVisibility(scrolls ? View.VISIBLE : View.INVISIBLE);
-        moreMark.setRotation(last < n - 1 ? 0f : 180f);
+        // One mark for rows hidden above, one for rows hidden below.
+        showMore(moreAbove, scrolls && topRow > 0);
+        showMore(moreMark, scrolls && last < n - 1);
+    }
+
+    /** Shows or hides a "more rows" mark. A slow nudge draws the eye to it; it stays still when motion is turned off. */
+    private void showMore(ImageView mark, boolean more) {
+        mark.setVisibility(more ? View.VISIBLE : View.INVISIBLE);
+        if (!more || !animations) {
+            mark.clearAnimation();
+        } else if (mark.getAnimation() == null) {
+            float step = 2 * getResources().getDisplayMetrics().density;
+            android.view.animation.TranslateAnimation nudge =
+                    new android.view.animation.TranslateAnimation(0, 0, -step, step);
+            nudge.setDuration(700);
+            nudge.setRepeatMode(android.view.animation.Animation.REVERSE);
+            nudge.setRepeatCount(android.view.animation.Animation.INFINITE);
+            mark.startAnimation(nudge);
+        }
     }
 
     // ---- building blocks -------------------------------------------------------------------------
@@ -1379,6 +1399,7 @@ public final class LauncherSettingsActivity extends Activity {
         SettingsRevision.bump(choices);
         setResult(RESULT_OK);
         refresh();
+        alignRows(getCurrentFocus());   // turning motion off stops the arrows' nudge at once
     }
 
     /** Draws every tile from the values in force. */

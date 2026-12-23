@@ -234,6 +234,7 @@
     <string name="plain_colour_hint">สีเข้มเรียบแทนภาพพื้นหลัง</string>
     <string name="asr_label">อัศร์</string>
     <string name="tv_settings_hint">เปิดการตั้งค่าของทีวีเอง</string>
+    <string name="version_label">เวอร์ชัน %1$s</string>
     <string name="check_updates">ตรวจสอบการอัปเดต</string>
     <string name="check_updates_hint">รุ่นออนไลน์จะขอรุ่นใหม่จาก GitHub และติดตั้งได้หลังคุณยืนยัน รุ่นออฟไลน์จะเปิดหน้ารุ่นในเบราว์เซอร์</string>
     <string name="update_checking">กำลังตรวจสอบ…</string>

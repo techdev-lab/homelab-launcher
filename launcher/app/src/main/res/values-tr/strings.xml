@@ -234,6 +234,7 @@
     <string name="plain_colour_hint">Duvar kağıdı resmi yerine koyu düz bir renk.</string>
     <string name="asr_label">İkindi</string>
     <string name="tv_settings_hint">TV’nin kendi ayarlarını açar.</string>
+    <string name="version_label">Sürüm %1$s</string>
     <string name="check_updates">Güncellemeleri denetle</string>
     <string name="check_updates_hint">Çevrimiçi sürüm GitHub’dan daha yeni bir sürüm ister ve onayınızdan sonra kurabilir; çevrimdışı sürüm tarayıcıda sürüm sayfasını açar.</string>
     <string name="update_checking">Denetleniyor…</string>

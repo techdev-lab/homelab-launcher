@@ -233,6 +233,7 @@
     <string name="plain_colour_hint">Тёмный однотонный цвет вместо фото обоев.</string>
     <string name="asr_label">Аср</string>
     <string name="tv_settings_hint">Открывает настройки самого телевизора.</string>
+    <string name="version_label">Версия %1$s</string>
     <string name="check_updates">Проверить обновления</string>
     <string name="check_updates_hint">Онлайн-версия запрашивает у GitHub новый релиз и может установить его после подтверждения; офлайн-версия открывает страницу релизов в браузере.</string>
     <string name="update_checking">Проверка…</string>
