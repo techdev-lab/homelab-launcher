@@ -21,7 +21,7 @@ from PIL import Image, features
 HERE = Path(__file__).resolve().parent
 
 # WebP quality per folder, 0 to 100. 80 is the starting point; raise a folder that shows banding on a TV.
-QUALITY = {"homelab": 80, "kids": 80, "serene": 80}
+QUALITY = {"homelab": 80, "islamic": 80, "kids": 80, "serene": 80}
 
 
 def masters(folder):

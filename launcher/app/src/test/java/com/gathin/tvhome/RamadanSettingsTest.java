@@ -44,10 +44,10 @@ public class RamadanSettingsTest {
     }
 
     @Test
-    public void theRamadanCardNeedsThePrayerCardToBeAvailable() {
+    public void theRamadanCardFollowsItsOwnSwitchWhateverThePrayerPlace() {
         assertTrue(withPlace().wantsRamadan());
         assertFalse("switched off", withPlace().withCalendar(0, 10, false).wantsRamadan());
-        assertFalse("prayer card off", withPlace().withCards(false, true, true, true).wantsRamadan());
-        assertFalse("no place", Interests.Settings.NONE.wantsRamadan());
+        assertTrue("prayer card off", withPlace().withCards(false, true, true, true).wantsRamadan());
+        assertTrue("no place", Interests.Settings.NONE.wantsRamadan());
     }
 }

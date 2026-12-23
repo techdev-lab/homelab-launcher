@@ -31,9 +31,18 @@ jobs:
       # APK carries any other certificate. See docs/RELEASING.md.
       EXPECTED_SIGNER_SHA256: 14849bdb3ed13523f75eede24e6b8cc36270d3a6f8f4bcb86f454311c616affe
     steps:
+      # A manual run must start from the tag it releases ("Use workflow from"), never from a branch.
+      - name: Require a version tag
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [[ "$REF" != refs/tags/v* || "$REF" != "refs/tags/$TAG" ]]; then
+            echo "::error::Run this workflow from a v* tag, and give the same tag as the input (see docs/RELEASING.md)."
+            exit 1
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ env.TAG }}
+          ref: refs/tags/${{ env.TAG }}
           persist-credentials: false
       - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
         with:
@@ -68,6 +77,17 @@ jobs:
           mkdir dist
           cp launcher/app/build/outputs/apk/online/release/app-online-release.apk "dist/HomeLab-Launcher-$version.apk"
           cp launcher/app/build/outputs/apk/offline/release/app-offline-release.apk "dist/HomeLab-Launcher-$version-offline.apk"
+          # Fixed names too, so the app's updater and a short download link never depend on the version.
+          cp "dist/HomeLab-Launcher-$version.apk" dist/HomeLab-Launcher.apk
+          cp "dist/HomeLab-Launcher-$version-offline.apk" dist/HomeLab-Launcher-offline.apk
+          aapt="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)/aapt2"
+          for apk in dist/*offline.apk; do
+            permissions="$("$aapt" dump permissions "$apk")"
+            if echo "$permissions" | grep -E "android\.permission\.(INTERNET|REQUEST_INSTALL_PACKAGES)"; then
+              echo "::error::$apk is the offline build and must not have this permission"
+              exit 1
+            fi
+          done
           cd dist
           sha256sum *.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt

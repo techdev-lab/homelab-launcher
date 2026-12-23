@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="52dp"
+    android:paddingLeft="18dp"
+    android:paddingRight="18dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:drawablePadding="12dp"
+    android:gravity="center_vertical"
+    android:background="@drawable/dialog_row_bg"
+    android:textColor="@color/row_text"
+    android:textSize="18sp" />

@@ -13,6 +13,8 @@ notes for that version from `CHANGELOG.md`.
 |---|---|
 | `HomeLab-Launcher-<version>.apk` | `online`: everything, including weather, football and favourite clubs |
 | `HomeLab-Launcher-<version>-offline.apk` | `offline`: no INTERNET permission at all |
+| `HomeLab-Launcher.apk` | the `online` APK again under a fixed name: the app's updater and `releases/latest/download/HomeLab-Launcher.apk` use it |
+| `HomeLab-Launcher-offline.apk` | the `offline` APK under a fixed name |
 | `SHA256SUMS.txt` | SHA-256 of both APKs |
 
 Both carry the same `versionCode` (5 from 3.0.0), and it rises by one with each release because a store needs it: see
@@ -71,7 +73,26 @@ with `adb install -r`, and the other way round.
    ```
 4. Watch *Actions > Release APK*. When it is green the release is public.
 
-To re-run for an existing tag: *Actions > Release APK > Run workflow*, and type the tag.
+To re-run for an existing tag: *Actions > Release APK > Run workflow*, pick the tag under *Use workflow from*, and type the same tag. A run started from a branch stops.
+
+## If a release is bad
+
+1. Mark it as a pre-release: `gh release edit v<bad> --prerelease`. TVs are not offered pre-releases.
+2. Check that `releases/latest` now returns the previous tag.
+3. Ship a fix with **both** a higher version name (tag) and a higher `versionCode`; the app checks them separately.
+
+A TV that already installed the bad build stays on it until the fix. A TV that had already seen the tag may still download it (not verified).
+
+## Testing the self-update on a LAN
+
+Debug builds only; release builds ignore these properties and always read GitHub.
+
+```
+./gradlew assembleOnlineDebug -PupdateTestUrl=http://<lan-host>:<port>
+./gradlew assembleOnlineDebug -PupdateTestUrl=http://<lan-host>:<port> -PtestVersionCode=13 -PtestVersionName=4.0.1
+```
+
+Copy the first APK aside and install it. Serve a folder holding the second APK as `HomeLab-Launcher.apk` and a `latest.json` with `{"tag_name":"v4.0.1"}`. Both builds must be signed by the same debug key.
 
 ## Checking a download
 

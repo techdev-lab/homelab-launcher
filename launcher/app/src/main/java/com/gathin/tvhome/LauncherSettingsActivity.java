@@ -3,6 +3,8 @@ package com.gathin.tvhome;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.util.Log;
+import java.util.Scanner;
 import android.app.LocaleManager;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -13,9 +15,10 @@ import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Outline;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -25,7 +28,6 @@ import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.KeyEvent;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
@@ -38,24 +40,26 @@ import android.widget.Toast;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.function.Consumer;
+import java.util.function.IntConsumer;
+import java.util.function.IntFunction;
+import java.util.function.IntSupplier;
+import java.util.function.Supplier;
 
 /**
- * Remote-friendly settings owned by the launcher; system settings stay one row away. Four glass section cards with one
- * showing at a time, a strip of section tabs, one explanation line that follows focus and a footer of system buttons
- * (docs/SETTINGS_GLASS.md). Arrow keys are decided by {@link SettingsNav}; every chip saves what it always saved.
+ * Remote-friendly settings owned by the launcher; system settings stay one press away. A rail of sections and a grid of tiles,
+ * one setting to a tile (docs/SETTINGS_GLASS.md). A switch flips on OK. A tile with several values opens on OK, Left and
+ * Right preview, OK saves and Back cancels, so nothing changes just by moving. Places and keys are decided by
+ * {@link SettingsNav}; every tile saves what it always saved.
  */
-// The supportsRtl flag is off, so the screen mirrors itself by hand for Arabic and Hebrew (the rtl field): the gravities are explicit.
+// The supportsRtl flag is off, so the screen mirrors itself by hand for Arabic and Urdu (the rtl field): the gravities are explicit.
 @SuppressLint("RtlHardcoded")
 public final class LauncherSettingsActivity extends Activity {
     private SharedPreferences choices;
-    private TextView followThemeChoice;
-    private TextView clubsChoice;
-    private TextView hiddenAppsChoice;
     private static final int CLUBS_REQUEST = 1, HIDDEN_APPS_REQUEST = 2;
     private int columns;
     private boolean animations;
@@ -69,9 +73,9 @@ public final class LauncherSettingsActivity extends Activity {
     private String textSize;
     /** Look options (docs/LOOK_OPTIONS.md): the plate behind the dock, the tile corners and the header clock. */
     private String dockStyle, tileCorners, clockStyle;
-    private String prayerMethod;
-    private int asrFactor;
+    private String madhhab;
     private int hijriShift, prayerAlertMinutes, clubSeconds;
+    private boolean live;
     /** Layout options (docs/LAYOUT_OPTIONS.md): the digits and the veil over a wallpaper picture in percent. */
     private String digits, dockPosition;
     /** Whether the key service filters the remote's keys (docs/KEY_FILTER.md): on or off. */
@@ -82,75 +86,76 @@ public final class LauncherSettingsActivity extends Activity {
     private int sceneSeconds;
     private boolean sceneSun;
     private int wallpaperDim;
-    private TextView prayerMethodChoice;
+    private String saverFace, saverPalette;
+    private boolean saverRotate;
     private float density;
     private boolean rtl;
-
-    /** One row of choices: the views in reading order and the value each one stands for. */
-    private final List<View> columnViews = new ArrayList<>(), languageViews = new ArrayList<>(),
-            wallViews = new ArrayList<>(), colourViews = new ArrayList<>(), cardViews = new ArrayList<>(),
-            motionViews = new ArrayList<>(), textSizeViews = new ArrayList<>(), asrViews = new ArrayList<>(),
-            dockStyleViews = new ArrayList<>(), tileCornersViews = new ArrayList<>(), clockStyleViews = new ArrayList<>(),
-            hijriShiftViews = new ArrayList<>(), alertViews = new ArrayList<>(), digitsViews = new ArrayList<>(),
-            dimViews = new ArrayList<>(), dockPositionViews = new ArrayList<>(), keyFilterViews = new ArrayList<>(),
-            homeLookViews = new ArrayList<>(), sceneViews = new ArrayList<>(), sceneSecondsViews = new ArrayList<>(),
-            sceneSunViews = new ArrayList<>(), sceneScrimViews = new ArrayList<>(),
-            footerViews = new ArrayList<>();
 
     /** The chips for the prayer alert: minutes, 0 is off. Any other value in config.json still works, it just has no chip. */
     private static final int[] ALERT_CHOICES = {0, 5, 10, 15};
 
-    private static final String[] LANGUAGES = {"system", "ar", "en"};
-    private static final String[] WALL_SETS = {Wallpapers.HOMELAB, Wallpapers.SERENE, Wallpapers.KIDS};
+    private static final String[] WALL_SETS = {Wallpapers.HOMELAB, Wallpapers.SERENE, Wallpapers.KIDS,
+            Wallpapers.ISLAMIC};
     private static final String MOTION_CALM = "calm", MOTION_LIVELY = "lively", MOTION_OFF = "off";
     private static final String[] MOTIONS = {MOTION_CALM, MOTION_LIVELY, MOTION_OFF};
 
-    private static final int LOOK = 0, DOCK = 1, PRAYER = 2, MOTION = 3, SECTIONS = 4;
-    private static final int LABEL_DP = 150, CHIP_GAP_DP = 10, ROW_GAP_DP = 10;
-    private static final int THUMB_W_DP = 112, THUMB_H_DP = 63;
-    /** Room above and below the whole rows of a scrolling section, and how far a focused chip may grow past its row. */
-    private static final int ROW_MARGIN_DP = 4, GROW_DP = 5;
-    private static final long BUMP_WINDOW_MS = 1500;
+    private static final int LOOK = 0, DOCK = 1, PRAYER = 2, MOTION = 3, SAVER = 4, SYSTEM = 5, SECTIONS = 6;
+    private static final int GAP_DP = 10, TILE_DP = 92, TALL_DP = 120;
+    private static final int THUMB_W_DP = 192, THUMB_H_DP = 64;
+    private static final int ROW_MARGIN_DP = 4;
+    private static final int INK = 0xFF1B1A3F, CREAM = 0xFFFFF1CF, PAPER = 0xFFFFF8F0, SOFT = 0xFFD5D1F2;
+    /** One colour per section, in order; a further section starts over. */
+    private static final int[] RAIL_COLOURS = {0xFFFF8A75, 0xFFFFC94D, 0xFF5FD9B0, 0xFF6EC5FF, 0xFFF29BD0, 0xFFC9B6FF};
+    private static final String STATE_SECTION = "settings_section", STATE_TILES = "settings_tiles",
+            STATE_ON_RAIL = "settings_on_rail";
+    /** The wallpaper pictures of the sets, decoded once for the life of the process: small bitmaps. */
+    private static final Bitmap[] THUMBS = new Bitmap[WALL_SETS.length];
 
-    /** A row of a section: its chips (some may be hidden in this build), the hint that follows focus, its container. */
-    private static final class Row {
-        final int section;
-        final String hint;
-        final List<? extends View> chips;
-        final View container;
+    /** One setting on screen. A picker has {@code count} values; a switch or an action has none and answers OK by itself. */
+    private static final class Tile {
+        final int span;
+        final LinearLayout view;
+        TextView name, value;
+        /** Shown only while the tile has the focus: what OK does here. */
+        TextView cue;
+        /** OK opens a list in a dialog. */
+        boolean list;
+        String hint;
+        int count;
+        IntSupplier current;
+        IntConsumer save;
+        /** Draws value {@code index}: the saved one, or the one being previewed. */
+        IntConsumer show;
+        Runnable bind;
 
-        Row(int section, String hint, List<? extends View> chips, View container) {
-            this.section = section;
-            this.hint = hint;
-            this.chips = chips;
-            this.container = container;
+        Tile(int span, LinearLayout view) {
+            this.span = span;
+            this.view = view;
         }
     }
 
-    private final List<Row> rows = new ArrayList<>();
+    private final List<List<Tile>> sections = new ArrayList<>();
     private final List<LinearLayout> sectionViews = new ArrayList<>();
-    private final List<TextView> tabs = new ArrayList<>();
-    private final List<String> sectionHints = new ArrayList<>();
-    private final List<ImageView> thumbViews = new ArrayList<>();
-    /** What a view stands for: its place in the navigation model and the line that explains it. */
-    private final Map<View, SettingsNav.Spot> spots = new HashMap<>();
-    private final Map<View, String> hints = new HashMap<>();
-    private View[][][] grid;
+    private final List<LinearLayout> railItems = new ArrayList<>();
+    private final String[] sectionTitles = new String[SECTIONS], sectionHints = new String[SECTIONS];
     private SettingsNav nav;
     private int activeSection = -1;
-    private boolean switching;
+    /** The open picker, the value it previews, and whether OK went down while it was open. */
+    private Tile open;
+    /** The configuration as of the last {@link #refresh}. */
+    private Config loaded;
+    private int preview;
+    private boolean okDown;
     private ScrollView sectionScroll;
     private ImageView moreMark;
     /** The first row of the visible section that is on screen; the sections scroll by whole rows (RowWindow). */
     private int topRow;
-    private final EdgeBump bump = new EdgeBump(BUMP_WINDOW_MS);
-    private final List<String> sectionTitles = new ArrayList<>();
-    /** Puts the explanation of the focused view back after "press again" has shown for a moment. */
-    private final Runnable restoreHint = this::putHintBack;
     private FrameLayout sectionHost;
-    private TextView explainLine;
-    /** The "Check for updates" chip (online build only) and the state of its running check. */
+    private TextView explainLine, sectionTitle;
+    private Typeface plain, medium;
+    /** The value of the "Check for updates" tile and the state of its running check. */
     private TextView updateChoice;
+    private final List<ImageView> thumbViews = new ArrayList<>();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean updateChecking;
     private long updateStartedAt;
@@ -167,8 +172,11 @@ public final class LauncherSettingsActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_launcher_settings);
+        getWindow().setBackgroundDrawable(null);   // the screen paints its own ground; one full layer less
         density = getResources().getDisplayMetrics().density;
         rtl = getResources().getBoolean(R.bool.rtl_app_grid);
+        plain = rtl ? getResources().getFont(R.font.plex_arabic) : Typeface.DEFAULT;
+        medium = rtl ? getResources().getFont(R.font.plex_arabic_medium) : Typeface.create("sans-serif-medium", Typeface.NORMAL);
         choices = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE);
         Config config = Config.load(this);
         columns = config.columns;
@@ -177,11 +185,12 @@ public final class LauncherSettingsActivity extends Activity {
         memoryLine = getString(R.string.memory_line, SmallMemory.describe(config.smallMemory, config.totalMemBytes));
         // The language in force: the TV choice or config.json, else the app language Android keeps for the launcher.
         String inForce = Language.pick(Config.language(this), Language.appLocaleTag(this));
-        language = "ar".equals(inForce) || "en".equals(inForce) ? inForce : "system";
+        language = Language.choice(inForce);
         wallMode = config.wallpaperMode;
         backgroundColor = config.backgroundColor;
         Interests.Settings s = config.interests;
         cards = new boolean[]{s.showPrayer, s.showWeather, s.showSports, s.showClubs, s.showRamadan};
+        live = s.showLive;
         hijriShift = s.hijriShift;
         prayerAlertMinutes = s.prayerAlertMinutes;
         clubSeconds = s.clubRotateSeconds;
@@ -198,201 +207,198 @@ public final class LauncherSettingsActivity extends Activity {
         sceneSeconds = config.sceneSeconds;
         sceneSun = config.sceneFollowSun;
         sceneScrim = config.sceneScrim;
-        prayerMethod = s.prayerMethodKey;
-        asrFactor = s.asrFactor;
+        madhhab = s.madhhab;
+        saverFace = Saver.face(choices.getString(Config.SAVER_FACE_KEY, ""));
+        saverPalette = Saver.palette(choices.getString(Config.SAVER_PALETTE_KEY, ""));
+        saverRotate = choices.getBoolean(Config.SAVER_ROTATE_KEY, false);
 
         sectionScroll = findViewById(R.id.sectionScroll);
         moreMark = findViewById(R.id.moreMark);
         explainLine = findViewById(R.id.explainLine);
-        explainLine.setGravity((rtl ? Gravity.RIGHT : Gravity.LEFT) | Gravity.TOP);
-        ((TextView) findViewById(R.id.settingsTitle)).setGravity((rtl ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
+        sectionTitle = findViewById(R.id.sectionTitle);
+        for (TextView t : new TextView[]{explainLine, sectionTitle}) t.setGravity(side() | Gravity.TOP);
+        explainLine.setTypeface(plain);
+        sectionTitle.setTypeface(medium);
         sectionHost = findViewById(R.id.sectionHost);
         // Room for the rows to be scrolled to the top whatever is below them (the scroll is set by alignRows, not by focus).
-        sectionHost.setPadding(dp(8), dp(ROW_MARGIN_DP), dp(8), getResources().getDisplayMetrics().heightPixels);
+        sectionHost.setPadding(0, dp(ROW_MARGIN_DP), 0, getResources().getDisplayMetrics().heightPixels);
         sectionHost.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignRows(getCurrentFocus()));
         sectionScroll.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> alignRows(getCurrentFocus()));
-        for (int i = 0; i < SECTIONS; i++) {
-            LinearLayout section = new LinearLayout(this);
-            section.setOrientation(LinearLayout.VERTICAL);
-            section.setClipChildren(false);   // the focused chip grows a little beyond its row
-            sectionViews.add(section);
+        if (rtl) {
+            // The rail is at the right edge on the mirrored screen.
+            LinearLayout root = findViewById(R.id.settingsRoot);
+            View rail = findViewById(R.id.rail), content = findViewById(R.id.content);
+            LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) content.getLayoutParams();
+            p.leftMargin = 0;
+            p.rightMargin = dp(18);
+            root.removeView(rail);
+            root.addView(rail);
         }
-        buildTabs();
+        for (int i = 0; i < SECTIONS; i++) sections.add(new ArrayList<>());
+        buildRail();
         buildLook();
         buildDock();
         buildPrayer();
         buildMotion();
-        buildFooter();
-        buildNav();
+        buildSaver();
+        buildSystem();
+        buildGrid();
         findViewById(R.id.settingsRoot).getViewTreeObserver()
-                .addOnGlobalFocusChangeListener((oldFocus, newFocus) -> focusMoved(oldFocus, newFocus));
-        showSection(LOOK);
+                .addOnGlobalFocusChangeListener((oldFocus, newFocus) -> focusMoved(newFocus));
+        nav.remember(LOOK, 1);   // the screen opens on the language
+        int section = LOOK;
+        boolean onRail = false;
+        if (state != null) {
+            int[] tiles = state.getIntArray(STATE_TILES);
+            if (tiles != null) for (int i = 0; i < Math.min(tiles.length, SECTIONS); i++) nav.remember(i, tiles[i]);
+            section = Math.max(0, Math.min(state.getInt(STATE_SECTION), SECTIONS - 1));
+            onRail = state.getBoolean(STATE_ON_RAIL);
+        }
+        showSection(section);
         refresh();
-        View start = languageViews.get(indexOf(LANGUAGES, language));
-        start.requestFocus();
-        focusMoved(null, start);
+        focus(new SettingsNav.Spot(section, onRail ? SettingsNav.RAIL : nav.last(section)));
         loadThumbnails();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        int[] tiles = new int[SECTIONS];
+        for (int i = 0; i < SECTIONS; i++) tiles[i] = nav.last(i);
+        out.putIntArray(STATE_TILES, tiles);
+        out.putInt(STATE_SECTION, activeSection);
+        out.putBoolean(STATE_ON_RAIL, railItems.contains(getCurrentFocus()));
     }
 
     // ---- the sections ----------------------------------------------------------------------------
 
-    private void buildTabs() {
+    private void buildRail() {
         int[] titles = {R.string.settings_section_look, R.string.settings_section_dock, R.string.settings_section_prayer,
-                R.string.settings_section_motion};
+                R.string.settings_section_motion, R.string.settings_section_saver,
+                R.string.settings_section_system};
         int[] hintTexts = {R.string.settings_section_look_hint, R.string.settings_section_dock_hint,
-                R.string.settings_section_prayer_hint, R.string.settings_section_motion_hint};
-        int[] icons = {R.drawable.ic_picture, R.drawable.ic_apps, R.drawable.ic_section_prayer, R.drawable.ic_section_motion};
-        int sand = getColor(R.color.theme_sand);
+                R.string.settings_section_prayer_hint, R.string.settings_section_motion_hint,
+                R.string.settings_section_saver_hint, R.string.settings_section_system_hint};
+        int[] icons = {R.drawable.ic_rail_look, R.drawable.ic_rail_dock, R.drawable.ic_rail_prayer,
+                R.drawable.ic_rail_motion, R.drawable.ic_rail_saver,
+                R.drawable.ic_rail_system};
+        LinearLayout rail = findViewById(R.id.rail);
+        TextView title = text(20, medium, PAPER);
+        title.setText(R.string.launcher_settings);
+        title.setPadding(dp(6), 0, dp(6), dp(12));
+        rail.addView(title, match(ViewGroup.LayoutParams.WRAP_CONTENT));
         for (int i = 0; i < SECTIONS; i++) {
+            sectionTitles[i] = getString(titles[i]);
+            sectionHints[i] = getString(hintTexts[i]);
+            LinearLayout item = new LinearLayout(this);
+            item.setGravity(Gravity.CENTER_VERTICAL);
+            item.setPadding(dp(8), dp(6), dp(8), dp(6));
+            item.setBackgroundResource(R.drawable.settings_rail_item_bg);
+            focusable(item);
+            ImageView icon = new ImageView(this);
+            icon.setImageResource(icons[i]);
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            icon.setPadding(dp(7), dp(7), dp(7), dp(7));   // 18dp glyph in a 32dp tile
+            icon.setBackground(rounded(RAIL_COLOURS[i % RAIL_COLOURS.length], 0, 0, 10));
+            TextView label = text(18, plain, SOFT);
+            label.setText(sectionTitles[i]);
+            label.setMaxLines(2);
+            label.setTextColor(onFocus(SOFT));
+            label.setDuplicateParentStateEnabled(true);
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(dp(32), dp(32));
+            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            labelParams.leftMargin = labelParams.rightMargin = dp(8);
+            if (rtl) {
+                item.addView(label, labelParams);
+                item.addView(icon, iconParams);
+            } else {
+                item.addView(icon, iconParams);
+                item.addView(label, labelParams);
+            }
             final int section = i;
-            TextView tab = new TextView(this);
-            tab.setText(titles[i]);
-            tab.setTextSize(15);
-            tab.setTextColor(sand);
-            tab.setSingleLine(true);
-            tab.setGravity(Gravity.CENTER);
-            tab.setMinHeight(dp(40));
-            tab.setPadding(dp(14), 0, dp(16), 0);
-            tab.setBackgroundResource(R.drawable.settings_tab_bg);
-            Drawable icon = getDrawable(icons[i]);
-            tab.setCompoundDrawablesWithIntrinsicBounds(rtl ? null : icon, null, rtl ? icon : null, null);
-            tab.setCompoundDrawablePadding(dp(8));
-            tab.setCompoundDrawableTintList(ColorStateList.valueOf(sand));
-            tab.setFocusable(true);
-            tab.setClickable(true);
-            // OK on a tab goes into its section, like Down.
-            tab.setOnClickListener(v -> {
-                SettingsNav.Spot to = nav.move(SettingsNav.tab(section), SettingsNav.DOWN);
-                View target = viewAt(to);
-                if (target != null) target.requestFocus();
+            item.setOnClickListener(v -> {
+                showSection(section);
+                focus(new SettingsNav.Spot(section, nav.last(section)));
             });
-            tab.setOnKeyListener(keys);
-            tabs.add(tab);
-            sectionHints.add(getString(hintTexts[i]));
-            sectionTitles.add(getString(titles[i]));
-        }
-        LinearLayout strip = findViewById(R.id.tabStrip);
-        fill(strip, tabs, ViewGroup.LayoutParams.WRAP_CONTENT, 8);
-        if (rtl) {
-            // The title is at the right edge on the mirrored screen, the tabs at the left.
-            LinearLayout header = findViewById(R.id.headerRow);
-            View title = findViewById(R.id.settingsTitle);
-            header.removeView(title);
-            header.addView(title, 0);
-            header.removeView(strip);
-            header.addView(strip, 0);
+            LinearLayout.LayoutParams p = match(ViewGroup.LayoutParams.WRAP_CONTENT);
+            p.bottomMargin = dp(4);
+            rail.addView(item, p);
+            railItems.add(item);
         }
     }
 
     private void buildLook() {
-        int[] languageNames = {R.string.language_system, R.string.language_arabic, R.string.language_english};
-        for (int i = 0; i < LANGUAGES.length; i++) {
-            final String tag = LANGUAGES[i];
-            languageViews.add(chip(getString(languageNames[i]), v -> setLanguage(tag)));
-        }
-        addRow(LOOK, R.string.language_label, getString(R.string.language_hint), languageViews);
-
-        // Each set shows its first picture, decoded from the APK's own assets (loadThumbnails).
-        int[] wallNames = {R.string.wallpapers_homelab, R.string.wallpapers_serene, R.string.wallpapers_kids};
-        for (int i = 0; i < WALL_SETS.length; i++) {
-            final String mode = WALL_SETS[i];
-            ImageView thumb = new ImageView(this);
-            thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            thumb.setBackgroundColor(0x22FFFFFF);
-            thumb.setOutlineProvider(new ViewOutlineProvider() {
-                @Override
-                public void getOutline(View view, Outline outline) {
-                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), 8 * density);
-                }
-            });
-            thumbViews.add(thumb);
-            wallViews.add(previewChip(thumb, THUMB_W_DP, THUMB_H_DP, getString(wallNames[i]), v -> {
-                wallMode = mode;
-                choices.edit().putString(Config.WALLPAPER_MODE_KEY, mode).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.wallpapers_label, getString(R.string.wallpapers_hint), wallViews);
-
-        String[] colourNames = getResources().getStringArray(R.array.plain_colour_names);
-        for (int i = 0; i < Wallpapers.PLAIN_COLOURS.length; i++) {
-            final int colour = Wallpapers.PLAIN_COLOURS[i];
-            TextView c = chip(colourNames[i], v -> {
-                wallMode = Wallpapers.PLAIN;
-                backgroundColor = colour;
-                choices.edit().putString(Config.WALLPAPER_MODE_KEY, Wallpapers.PLAIN)
-                        .putInt(Config.BACKGROUND_COLOR_KEY, colour).apply();
-                changed();
-            });
-            c.setBackground(swatch(colour));
-            c.setTextSize(14);
-            colourViews.add(c);
-        }
-        addRow(LOOK, R.string.plain_colour_label, getString(R.string.plain_colour_hint), colourViews);
-
-        for (int percent : WallpaperDim.CHOICES) {
-            dimViews.add(chip(getString(R.string.wallpaper_dim_percent, percent), v -> {
-                if (percent == wallpaperDim) return;
-                wallpaperDim = percent;
-                choices.edit().putInt(Config.WALLPAPER_DIM_KEY, percent).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.wallpaper_dim_label, getString(R.string.wallpaper_dim_hint), dimViews);
-
+        wallpaperTile();
+        languageTile();
+        colourTile();
+        // A list, not an in-place picker: OK shows every look, as for the city and the prayer method.
+        String[] looks = names(R.string.home_look_classic, R.string.home_look_scenes, R.string.home_look_oled);
+        action(LOOK, 2, getString(R.string.home_look_label),
+                getString(R.string.home_look_hint) + " " + getString(R.string.scenes_credit),
+                () -> looks[Math.max(0, indexIn(HomeLook.ALL, homeLook))], () -> chooseHomeLook(looks)).list = true;
+        picker(LOOK, 2, R.string.clock_style_label, getString(R.string.clock_style_hint),
+                names(R.string.clock_style_plain, R.string.clock_style_glass),
+                () -> indexIn(ClockStyle.ALL, clockStyle), i -> {
+                    clockStyle = ClockStyle.ALL[i];
+                    put(Config.CLOCK_STYLE_KEY, clockStyle);
+                });
+        picker(LOOK, 2, R.string.text_size_label, getString(R.string.text_size_hint),
+                names(R.string.text_size_small, R.string.text_size_medium, R.string.text_size_large),
+                () -> indexIn(StripSize.ALL, textSize), i -> {
+                    textSize = StripSize.ALL[i];
+                    // The viewer's choice, like the clubs: a theme push does not clear it.
+                    put(Config.TEXT_SIZE_KEY, textSize);
+                });
+        picker(LOOK, 2, R.string.tile_corners_label, getString(R.string.tile_corners_hint),
+                names(R.string.tile_corners_normal, R.string.tile_corners_soft),
+                () -> indexIn(TileShape.ALL, tileCorners), i -> {
+                    tileCorners = TileShape.ALL[i];
+                    put(Config.TILE_CORNERS_KEY, tileCorners);
+                });
+        picker(LOOK, 2, R.string.wallpaper_dim_label, getString(R.string.wallpaper_dim_hint),
+                WallpaperDim.CHOICES.length, i -> getString(R.string.wallpaper_dim_percent, WallpaperDim.CHOICES[i]),
+                () -> indexIn(WallpaperDim.CHOICES, wallpaperDim),
+                () -> getString(R.string.wallpaper_dim_percent, wallpaperDim), i -> {
+                    wallpaperDim = WallpaperDim.CHOICES[i];
+                    choices.edit().putInt(Config.WALLPAPER_DIM_KEY, wallpaperDim).apply();
+                });
         // Digits show a sample of what they draw.
-        int[] digitNames = {R.string.digits_latin, R.string.digits_arabic};
-        for (int i = 0; i < DigitStyle.ALL.length; i++) {
-            final String style = DigitStyle.ALL[i];
-            TextView sample = new TextView(this);
-            sample.setText(DigitStyle.ARABIC.equals(style) ? Hijri.arabicDigits("123") : "123");
-            sample.setTextSize(22);
-            sample.setTextColor(0xFFFFFFFF);
-            sample.setGravity(Gravity.CENTER);
-            digitsViews.add(previewChip(sample, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                    getString(digitNames[i]), v -> {
-                if (style.equals(digits)) return;
-                digits = style;
-                choices.edit().putString(Config.DIGITS_KEY, style).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.digits_label, getString(R.string.digits_hint), digitsViews);
-
-        int[] clockNames = {R.string.clock_style_plain, R.string.clock_style_glass};
-        for (int i = 0; i < ClockStyle.ALL.length; i++) {
-            final String style = ClockStyle.ALL[i];
-            clockStyleViews.add(chip(getString(clockNames[i]), v -> {
-                if (style.equals(clockStyle)) return;
-                clockStyle = style;
-                choices.edit().putString(Config.CLOCK_STYLE_KEY, style).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.clock_style_label, getString(R.string.clock_style_hint), clockStyleViews);
+        picker(LOOK, 2, R.string.digits_label, getString(R.string.digits_hint), DigitStyle.ALL.length,
+                i -> (DigitStyle.ARABIC.equals(DigitStyle.ALL[i]) ? Hijri.arabicDigits("123") : "123") + "  "
+                        + getString(DigitStyle.ARABIC.equals(DigitStyle.ALL[i]) ? R.string.digits_arabic : R.string.digits_latin),
+                () -> indexIn(DigitStyle.ALL, digits), null, i -> {
+                    digits = DigitStyle.ALL[i];
+                    put(Config.DIGITS_KEY, digits);
+                });
         buildScenes();
     }
 
-    /** The Scenes look (docs/BATCH_S_SCENES.md): the home look, which scenes, how long each, the sun and the top scrim. */
+    /** The Scenes look (docs/BATCH_S_SCENES.md): which scenes, how long each, the sun and the top scrim. */
     private void buildScenes() {
-        int[] lookNames = {R.string.home_look_classic, R.string.home_look_scenes, R.string.home_look_oled};
-        for (int i = 0; i < HomeLook.ALL.length; i++) {
-            final String look = HomeLook.ALL[i];
-            homeLookViews.add(chip(getString(lookNames[i]), v -> {
-                if (look.equals(homeLook)) return;
-                homeLook = look;
-                choices.edit().putString(Config.HOME_LOOK_KEY, look).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.home_look_label, getString(R.string.home_look_hint) + " " + getString(R.string.scenes_credit),
-                homeLookViews);
-
+        picker(LOOK, 2, R.string.scene_seconds_label, getString(R.string.scene_seconds_hint), SceneRotation.CHOICES.length,
+                i -> getString(R.string.scene_seconds_value, SceneRotation.CHOICES[i]),
+                () -> indexIn(SceneRotation.CHOICES, sceneSeconds),
+                () -> getString(R.string.scene_seconds_value, sceneSeconds), i -> {
+                    sceneSeconds = SceneRotation.CHOICES[i];
+                    choices.edit().putInt(Config.SCENE_SECONDS_KEY, sceneSeconds).apply();
+                });
+        toggle(LOOK, 2, getString(R.string.scene_sun_label), getString(R.string.scene_sun_hint), () -> sceneSun, () -> {
+            sceneSun = !sceneSun;
+            choices.edit().putBoolean(Config.SCENE_FOLLOW_SUN_KEY, sceneSun).apply();
+            changed();
+        });
+        picker(LOOK, 2, R.string.scene_scrim_label, getString(R.string.scene_scrim_hint),
+                names(R.string.scrim_off, R.string.scrim_auto, R.string.scrim_on),
+                () -> indexIn(SceneScrim.ALL, sceneScrim), i -> {
+                    sceneScrim = SceneScrim.ALL[i];
+                    put(Config.SCENE_SCRIM_KEY, sceneScrim);
+                });
         int[] sceneNames = {R.string.scene_night, R.string.scene_fog, R.string.scene_golden, R.string.scene_dawn,
                 R.string.scene_water};
         for (int i = 0; i < SceneList.ALL.length; i++) {
             final String id = SceneList.ALL[i];
-            sceneViews.add(chip(getString(sceneNames[i]), v -> {
+            toggle(LOOK, 2, getString(R.string.scenes_label) + " · " + getString(sceneNames[i]),
+                    getString(R.string.scenes_hint), () -> scenesOn.contains(id), () -> {
                 List<String> next = new ArrayList<>(scenesOn);
                 if (next.contains(id)) {
                     if (next.size() == 1) return;   // one scene always stays on
@@ -401,202 +407,175 @@ public final class LauncherSettingsActivity extends Activity {
                     next.add(id);
                 }
                 scenesOn = SceneList.enabled(next);
-                choices.edit().putString(Config.SCENES_KEY, SceneList.toCsv(scenesOn)).apply();
+                put(Config.SCENES_KEY, SceneList.toCsv(scenesOn));
                 changed();
-            }));
+            });
         }
-        addRow(LOOK, R.string.scenes_label, getString(R.string.scenes_hint), sceneViews);
-
-        for (int seconds : SceneRotation.CHOICES) {
-            sceneSecondsViews.add(chip(getString(R.string.scene_seconds_value, seconds), v -> {
-                if (seconds == sceneSeconds) return;
-                sceneSeconds = seconds;
-                choices.edit().putInt(Config.SCENE_SECONDS_KEY, seconds).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.scene_seconds_label, getString(R.string.scene_seconds_hint), sceneSecondsViews);
-
-        for (int i = 0; i < 2; i++) {
-            final boolean on = i == 1;
-            sceneSunViews.add(chip(getString(on ? R.string.on : R.string.off), v -> {
-                if (on == sceneSun) return;
-                sceneSun = on;
-                choices.edit().putBoolean(Config.SCENE_FOLLOW_SUN_KEY, on).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.scene_sun_label, getString(R.string.scene_sun_hint), sceneSunViews);
-
-        int[] scrimNames = {R.string.scrim_off, R.string.scrim_auto, R.string.scrim_on};
-        for (int i = 0; i < SceneScrim.ALL.length; i++) {
-            final String setting = SceneScrim.ALL[i];
-            sceneScrimViews.add(chip(getString(scrimNames[i]), v -> {
-                if (setting.equals(sceneScrim)) return;
-                sceneScrim = setting;
-                choices.edit().putString(Config.SCENE_SCRIM_KEY, setting).apply();
-                changed();
-            }));
-        }
-        addRow(LOOK, R.string.scene_scrim_label, getString(R.string.scene_scrim_hint), sceneScrimViews);
     }
 
     private void buildDock() {
         // The dock position shows a little drawing of the screen, mirrored on the Arabic one like the real screen.
-        int[] positionNames = {R.string.dock_position_bottom, R.string.dock_position_side};
-        for (int i = 0; i < DockPosition.ALL.length; i++) {
-            final String position = DockPosition.ALL[i];
-            dockPositionViews.add(previewChip(new DockPreview(this, position, rtl), 80, 45, getString(positionNames[i]), v -> {
-                if (position.equals(dockPosition)) return;
-                dockPosition = position;
-                choices.edit().putString(Config.DOCK_POSITION_KEY, position).apply();
-                changed();
-            }));
+        Tile position = picker(DOCK, 3, R.string.dock_position_label, getString(R.string.dock_position_hint),
+                names(R.string.dock_position_bottom, R.string.dock_position_side),
+                () -> indexIn(DockPosition.ALL, dockPosition), i -> {
+                    dockPosition = DockPosition.ALL[i];
+                    put(Config.DOCK_POSITION_KEY, dockPosition);
+                });
+        DockPreview[] drawings = new DockPreview[DockPosition.ALL.length];
+        for (int i = 0; i < drawings.length; i++) {
+            drawings[i] = new DockPreview(this, DockPosition.ALL[i], rtl);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(80), dp(45));
+            p.gravity = side();
+            p.topMargin = dp(6);
+            position.view.addView(drawings[i], p);
         }
-        addRow(DOCK, R.string.dock_position_label, getString(R.string.dock_position_hint), dockPositionViews);
-
+        IntConsumer words = position.show;
+        position.show = i -> {
+            words.accept(i);
+            for (int k = 0; k < drawings.length; k++) drawings[k].setVisibility(k == Math.max(0, i) ? View.VISIBLE : View.GONE);
+        };
         // The look options: the viewer's choices, like the text size, so a theme push does not clear them.
-        int[] dockNames = {R.string.dock_style_band, R.string.dock_style_floating};
-        for (int i = 0; i < DockStyle.ALL.length; i++) {
-            final String style = DockStyle.ALL[i];
-            dockStyleViews.add(chip(getString(dockNames[i]), v -> {
-                if (style.equals(dockStyle)) return;
-                dockStyle = style;
-                choices.edit().putString(Config.DOCK_STYLE_KEY, style).apply();
-                changed();
-            }));
+        picker(DOCK, 3, R.string.dock_style_label, getString(R.string.dock_style_hint),
+                names(R.string.dock_style_band, R.string.dock_style_floating),
+                () -> indexIn(DockStyle.ALL, dockStyle), i -> {
+                    dockStyle = DockStyle.ALL[i];
+                    put(Config.DOCK_STYLE_KEY, dockStyle);
+                });
+        picker(DOCK, 2, R.string.columns_label, getString(R.string.columns_hint), 4, i -> String.valueOf(i + 4),
+                () -> columns >= 4 && columns <= 7 ? columns - 4 : -1, () -> String.valueOf(columns), i -> {
+                    columns = i + 4;
+                    choices.edit().putInt("columns", columns).apply();
+                });
+        // Matches need the network: the offline build has no INTERNET, so the tile would promise nothing.
+        if (Feeds.AVAILABLE) {
+            action(DOCK, 2, null, getString(R.string.favorite_clubs_hint, Interests.MAX_CLUBS, clubSeconds),
+                    () -> getString(R.string.favorite_clubs_state, loaded.interests.favoriteTeams.size(),
+                            Interests.MAX_CLUBS),
+                    () -> startActivityForResult(new Intent(this, ClubsActivity.class), CLUBS_REQUEST));
         }
-        addRow(DOCK, R.string.dock_style_label, getString(R.string.dock_style_hint), dockStyleViews);
-
-        int[] cornerNames = {R.string.tile_corners_normal, R.string.tile_corners_soft};
-        for (int i = 0; i < TileShape.ALL.length; i++) {
-            final String shape = TileShape.ALL[i];
-            tileCornersViews.add(chip(getString(cornerNames[i]), v -> {
-                if (shape.equals(tileCorners)) return;
-                tileCorners = shape;
-                choices.edit().putString(Config.TILE_CORNERS_KEY, shape).apply();
-                changed();
-            }));
-        }
-        addRow(DOCK, R.string.tile_corners_label, getString(R.string.tile_corners_hint), tileCornersViews);
-
-        for (int i = 0; i < 4; i++) {
-            final int value = i + 4;
-            columnViews.add(chip(String.valueOf(value), v -> {
-                if (columns == value) return;
-                columns = value;
-                choices.edit().putInt("columns", value).apply();
-                changed();
-            }));
-        }
-        addRow(DOCK, R.string.columns_label, getString(R.string.columns_hint), columnViews);
-
-        int[] sizeNames = {R.string.text_size_small, R.string.text_size_medium, R.string.text_size_large};
-        for (int i = 0; i < StripSize.ALL.length; i++) {
-            final String size = StripSize.ALL[i];
-            textSizeViews.add(chip(getString(sizeNames[i]), v -> {
-                if (size.equals(textSize)) return;
-                textSize = size;
-                // The viewer's choice, like the clubs: a theme push does not clear it.
-                choices.edit().putString(Config.TEXT_SIZE_KEY, size).apply();
-                changed();
-            }));
-        }
-        addRow(DOCK, R.string.text_size_label, getString(R.string.text_size_hint), textSizeViews);
-
+        action(DOCK, 2, null, getString(R.string.hidden_apps_hint),
+                () -> getString(R.string.hidden_apps_state, loaded.hiddenApps.size()),
+                () -> startActivityForResult(new Intent(this, HiddenAppsActivity.class), HIDDEN_APPS_REQUEST));
         int[] cardNames = {R.string.card_prayer, R.string.card_weather, R.string.card_football, R.string.card_clubs,
                 R.string.card_ramadan};
         for (int i = 0; i < Config.CARD_KEYS.length; i++) {
             final int index = i;
-            TextView c = chip(getString(cardNames[i]), v -> {
+            // Weather, football and clubs come from the network: the offline build has none of them.
+            if (i > 0 && i < 4 && !Feeds.AVAILABLE) continue;
+            toggle(DOCK, 2, getString(cardNames[i]), getString(R.string.cards_hint), () -> cards[index], () -> {
                 cards[index] = !cards[index];
                 choices.edit().putBoolean(Config.CARD_KEYS[index], cards[index]).apply();
                 changed();
             });
-            // Weather, football and clubs come from the network: the offline build has none of them.
-            if (i > 0 && i < 4 && !Feeds.AVAILABLE) c.setVisibility(View.GONE);
-            cardViews.add(c);
         }
-        addRow(DOCK, R.string.cards_label, getString(R.string.cards_hint), cardViews);
-
-        clubsChoice = chip("", v -> startActivityForResult(new Intent(this, ClubsActivity.class), CLUBS_REQUEST));
-        // Matches need the network: the offline build has no INTERNET, so the row would promise nothing.
-        if (Feeds.AVAILABLE) {
-            addRow(DOCK, 0, getString(R.string.favorite_clubs_hint, Interests.MAX_CLUBS, clubSeconds), single(clubsChoice));
-        }
-        hiddenAppsChoice = chip("", v -> startActivityForResult(new Intent(this, HiddenAppsActivity.class),
-                HIDDEN_APPS_REQUEST));
-        addRow(DOCK, 0, getString(R.string.hidden_apps_hint), single(hiddenAppsChoice));
+        toggle(DOCK, 2, getString(R.string.card_live), getString(R.string.cards_hint), () -> live, () -> {
+            live = !live;
+            choices.edit().putBoolean(Config.CARD_LIVE_KEY, live).apply();
+            changed();
+        });
     }
 
     private void buildPrayer() {
-        prayerMethodChoice = chip("", v -> choosePrayerMethod());
-        addRow(PRAYER, R.string.prayer_method_label, getString(R.string.prayer_method_hint), single(prayerMethodChoice));
-
-        int[] asrNames = {R.string.asr_standard, R.string.asr_hanafi};
-        int[] asrValues = {Prayer.ASR_STANDARD, Prayer.ASR_HANAFI};
-        for (int i = 0; i < asrNames.length; i++) {
-            final int factor = asrValues[i];
-            asrViews.add(chip(getString(asrNames[i]), v -> {
-                if (factor == asrFactor) return;
-                asrFactor = factor;
-                // Like the clubs: the viewer's choice, kept when a theme is pushed.
-                choices.edit().putString(Config.ASR_KEY, factor == Prayer.ASR_HANAFI ? "hanafi" : "standard").apply();
-                changed();
-            }));
-        }
-        addRow(PRAYER, R.string.asr_label, getString(R.string.prayer_method_hint), asrViews);
-
+        action(PRAYER, SettingsNav.COLUMNS, getString(R.string.city_label), getString(R.string.city_hint),
+                this::cityLabel, this::chooseRegion);
+        action(PRAYER, 3, getString(R.string.prayer_method_label), getString(R.string.prayer_method_hint), () -> {
+            Interests.Settings s = loaded.interests;
+            int m = methodIndex(s.prayerMethodKey);
+            String name = m >= 0 ? getResources().getStringArray(R.array.prayer_method_names)[m] : s.prayerMethodKey;
+            return s.methodAuto ? getString(R.string.prayer_method_auto_value, name) : name;
+        }, this::choosePrayerMethod);
+        // A list, like the method: four names side by side do not fit a Left/Right card.
+        String[] madhhabs = names(R.string.asr_hanafi, R.string.asr_maliki, R.string.asr_shafii, R.string.asr_hanbali);
+        action(PRAYER, 3, getString(R.string.asr_label), getString(R.string.prayer_method_hint),
+                () -> madhhabs[indexIn(Prayer.MADHHABS, loaded.interests.madhhab)],
+                () -> new AlertDialog.Builder(this)
+                        .setTitle(R.string.asr_label)
+                        .setSingleChoiceItems(DialogRows.of(this, madhhabs, true),
+                                indexIn(Prayer.MADHHABS, loaded.interests.madhhab), (dialog, which) -> {
+                                    madhhab = Prayer.MADHHABS[which];
+                                    // Like the clubs: the viewer's choice, kept when a theme is pushed.
+                                    put(Config.ASR_KEY, madhhab);
+                                    dialog.dismiss();
+                                    changed();
+                                })
+                        .show()).list = true;
         // Prayer alert and Hijri date shift: the viewer's choices, kept when a theme is pushed, like the Asr convention.
-        for (int minutes : ALERT_CHOICES) {
-            alertViews.add(chip(minutes == 0 ? getString(R.string.prayer_alert_off)
-                    : getString(R.string.prayer_alert_minutes, minutes), v -> {
-                if (minutes == prayerAlertMinutes) return;
-                prayerAlertMinutes = minutes;
-                choices.edit().putInt(Config.PRAYER_ALERT_KEY, minutes).apply();
-                changed();
-            }));
-        }
-        addRow(PRAYER, R.string.prayer_alert_label, getString(R.string.prayer_alert_hint), alertViews);
-
-        for (int d = HijriShift.MIN; d <= HijriShift.MAX; d++) {
-            final int days = d;
-            hijriShiftViews.add(chip(d > 0 ? "+" + d : String.valueOf(d), v -> {
-                if (days == hijriShift) return;
-                hijriShift = days;
-                choices.edit().putInt(Config.HIJRI_SHIFT_KEY, days).apply();
-                changed();
-            }));
-        }
-        addRow(PRAYER, R.string.hijri_shift_label, getString(R.string.hijri_shift_hint), hijriShiftViews);
+        picker(PRAYER, 2, R.string.prayer_alert_label, getString(R.string.prayer_alert_hint), ALERT_CHOICES.length,
+                i -> alertLabel(ALERT_CHOICES[i]), () -> indexIn(ALERT_CHOICES, prayerAlertMinutes),
+                () -> alertLabel(prayerAlertMinutes), i -> {
+                    prayerAlertMinutes = ALERT_CHOICES[i];
+                    choices.edit().putInt(Config.PRAYER_ALERT_KEY, prayerAlertMinutes).apply();
+                });
+        picker(PRAYER, 2, R.string.hijri_shift_label, getString(R.string.hijri_shift_hint),
+                HijriShift.MAX - HijriShift.MIN + 1, i -> signed(HijriShift.MIN + i),
+                () -> hijriShift - HijriShift.MIN, () -> signed(hijriShift), i -> {
+                    hijriShift = HijriShift.MIN + i;
+                    choices.edit().putInt(Config.HIJRI_SHIFT_KEY, hijriShift).apply();
+                });
+        action(PRAYER, 2, getString(R.string.ramadan_start_label), getString(R.string.ramadan_start_hint),
+                this::ramadanLabel, this::chooseRamadanStart);
     }
 
     private void buildMotion() {
-        int[] motionNames = {R.string.motion_calm, R.string.motion_lively, R.string.motion_off};
-        for (int i = 0; i < MOTIONS.length; i++) {
-            final String motion = MOTIONS[i];
-            motionViews.add(chip(getString(motionNames[i]), v -> setMotion(motion)));
-        }
-        addRow(MOTION, R.string.motion_label, getString(R.string.motion_hint) + "\n"
-                + memoryLine, motionViews);
-
-        int[] keyFilterNames = {R.string.key_filter_on, R.string.key_filter_home, R.string.key_filter_off};
-        for (int i = 0; i < KeyFilter.ALL.length; i++) {
-            final String choice = KeyFilter.ALL[i];
-            keyFilterViews.add(chip(getString(keyFilterNames[i]), v -> {
-                if (choice.equals(keyFilter)) return;
-                keyFilter = choice;
-                // The viewer's choice, like the text size: a theme push does not clear it. The key service listens.
-                choices.edit().putString(Config.KEY_FILTER_KEY, choice).apply();
-                changed();
-            }));
-        }
-        addRow(MOTION, R.string.key_filter_label, getString(R.string.key_filter_hint), keyFilterViews);
+        Tile motion = picker(MOTION, 6, R.string.motion_label, getString(R.string.motion_hint) + " " + memoryLine,
+                names(R.string.motion_calm, R.string.motion_lively, R.string.motion_off),
+                () -> indexIn(MOTIONS, motion()), i -> { });
+        // "Lively" asks first, so this tile saves through setMotion, which refreshes by itself.
+        motion.save = i -> setMotion(MOTIONS[i]);
     }
 
-    /** The three buttons that are not preferences, under the card and reachable from every section. */
-    private void buildFooter() {
-        followThemeChoice = chip(getString(R.string.follow_theme), v -> {
+    /** The screensaver: what it looks like, and a full screen preview. The TV still has to be told to use it. */
+    private void buildSaver() {
+        // Lists, not Left/Right tiles: the two cards sit side by side, so an arrow on a closed card moves to the other one.
+        saverList(R.string.saver_face_label, R.string.saver_face_hint, Saver.FACES,
+                names(R.string.saver_face_classic, R.string.saver_face_digital, R.string.saver_face_analog,
+                        R.string.saver_face_makkah, R.string.saver_face_madinah, R.string.saver_face_lanterns),
+                () -> saverFace, chosen -> {
+                    saverFace = chosen;
+                    put(Config.SAVER_FACE_KEY, saverFace);
+                });
+        saverList(R.string.saver_palette_label, R.string.saver_palette_hint, Saver.PALETTES,
+                names(R.string.saver_palette_night, R.string.saver_palette_emerald, R.string.saver_palette_cream),
+                () -> saverPalette, chosen -> {
+                    saverPalette = chosen;
+                    put(Config.SAVER_PALETTE_KEY, saverPalette);
+                });
+        toggle(SAVER, 3, getString(R.string.saver_rotate_label), getString(R.string.saver_rotate_hint),
+                () -> saverRotate, () -> {
+            saverRotate = !saverRotate;
+            choices.edit().putBoolean(Config.SAVER_ROTATE_KEY, saverRotate).apply();
+            changed();
+        });
+        action(SAVER, 3, null, getString(R.string.saver_preview_hint), () -> getString(R.string.saver_preview),
+                () -> startActivity(new Intent(this, SaverPreviewActivity.class)));
+    }
+
+    /** A screensaver card: OK opens the list, OK on a row saves and closes it; focus stays on the card. */
+    private void saverList(int nameRes, int hintRes, String[] values, String[] labels, Supplier<String> current,
+                           Consumer<String> save) {
+        action(SAVER, 3, getString(nameRes), getString(hintRes), () -> labels[indexIn(values, current.get())],
+                () -> new AlertDialog.Builder(this)
+                        .setTitle(nameRes)
+                        .setSingleChoiceItems(DialogRows.of(this, labels, true), indexIn(values, current.get()),
+                                (dialog, which) -> {
+                                    save.accept(values[which]);
+                                    dialog.dismiss();
+                                    changed();
+                                })
+                        .show()).list = true;
+    }
+
+    /** The remote's keys and the buttons that are not preferences. */
+    private void buildSystem() {
+        picker(SYSTEM, 6, R.string.key_filter_label, getString(R.string.key_filter_hint),
+                names(R.string.key_filter_on, R.string.key_filter_home, R.string.key_filter_off),
+                () -> indexIn(KeyFilter.ALL, keyFilter), i -> {
+                    keyFilter = KeyFilter.ALL[i];
+                    // The viewer's choice, like the text size: a theme push does not clear it. The key service listens.
+                    put(Config.KEY_FILTER_KEY, keyFilter);
+                });
+        toggle(SYSTEM, 3, getString(R.string.follow_theme), getString(R.string.follow_theme_hint),
+                () -> !hasOnTvChoices(), () -> {
             if (!hasOnTvChoices()) return;
             choices.edit().remove("columns").remove("animations").remove("advanced_effects")
                     .remove(Config.WALLPAPER_MODE_KEY).remove(Config.BACKGROUND_COLOR_KEY).apply();
@@ -608,28 +587,330 @@ public final class LauncherSettingsActivity extends Activity {
             backgroundColor = current.backgroundColor;
             changed();
         });
-        TextView defaultHome = chip(getString(R.string.home_settings), v -> {
+        action(SYSTEM, 3, null, getString(R.string.home_settings_help), () -> getString(R.string.home_settings), () -> {
             Toast.makeText(this, R.string.home_settings_help, Toast.LENGTH_LONG).show();
             open(new Intent(Settings.ACTION_HOME_SETTINGS));
         });
-        TextView tvSettings = chip(getString(R.string.tv_settings), v -> open(new Intent(Settings.ACTION_SETTINGS)));
+        action(SYSTEM, 3, null, getString(R.string.tv_settings_hint), () -> getString(R.string.tv_settings),
+                () -> open(new Intent(Settings.ACTION_SETTINGS)));
         // Check for updates: the online build asks GitHub off the main thread (ReleaseCheck); the offline build has no
-        // network, so the chip only tells where the releases live. Same answer shape on both builds.
-        updateChoice = chip(getString(R.string.check_updates), v -> checkUpdates());
-        for (TextView b : new TextView[]{followThemeChoice, defaultHome, tvSettings, updateChoice}) {
-            b.setTextSize(14);
-            b.setMaxLines(2);
-            footerViews.add(b);
+        // network, so the tile only tells where the releases live. Same answer shape on both builds.
+        Tile update = action(SYSTEM, 3, null, getString(R.string.check_updates_hint), null, this::checkUpdates);
+        updateChoice = update.value;
+        updateChoice.setText(R.string.check_updates);
+        if (ReleaseCheck.available()) {
+            SharedPreferences prefs = UpdatePrefs.of(this);
+            toggle(SYSTEM, 3, getString(R.string.update_auto), getString(R.string.update_auto_hint),
+                    () -> prefs.getBoolean(UpdatePrefs.AUTO, true), () -> {
+                prefs.edit().putBoolean(UpdatePrefs.AUTO, !prefs.getBoolean(UpdatePrefs.AUTO, true)).apply();
+                changed();
+            });
         }
-        hints.put(followThemeChoice, getString(R.string.follow_theme_hint));
-        hints.put(defaultHome, getString(R.string.home_settings_help));
-        hints.put(tvSettings, getString(R.string.tv_settings_hint));
-        hints.put(updateChoice, getString(R.string.check_updates_hint));
-        fill((LinearLayout) findViewById(R.id.footerRow), footerViews, ViewGroup.LayoutParams.WRAP_CONTENT, CHIP_GAP_DP);
+        action(SYSTEM, 3, null, getString(R.string.licenses_hint), () -> getString(R.string.licenses), this::showLicenses);
+    }
+
+    /** The licence texts shipped in assets/licenses, in one page the arrows scroll. */
+    private void showLicenses() {
+        StringBuilder all = new StringBuilder();
+        String[] files = {"NOTICE.md", "LICENSE", "FONT-LICENSE-OFL.txt", "FONT-LICENSE-IBMPLEXSANSARABIC-OFL.txt",
+                "FONT-LICENSE-ANTONIO-OFL.txt", "LICENSE-APACHE-2.0.txt"};
+        for (String name : files) {
+            try (InputStream in = getAssets().open("licenses/" + name);
+                    Scanner text = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
+                all.append("———— ").append(name).append(" ————\n\n").append(text.next()).append("\n\n");
+            } catch (IOException e) {
+                Log.w("tvhome", "licence text missing: " + name, e);
+            }
+        }
+        TextView body = new TextView(this);
+        body.setText(all);
+        body.setTextSize(13);
+        body.setTextDirection(View.TEXT_DIRECTION_LTR);
+        body.setPadding(dp(24), dp(12), dp(24), dp(12));
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(body);
+        scroll.setFocusable(true);
+        new AlertDialog.Builder(this).setTitle(R.string.licenses).setView(scroll)
+                .setPositiveButton(android.R.string.ok, null).show();
+        scroll.requestFocus();
+    }
+
+    // ---- tiles -----------------------------------------------------------------------------------
+
+    private Tile tile(int section, int span, String name, String hint, int heightDp) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(14), dp(10), dp(14), dp(10));
+        box.setMinimumHeight(dp(heightDp));
+        box.setBackgroundResource(R.drawable.settings_tile_bg);
+        focusable(box);
+        Tile t = new Tile(span, box);
+        t.hint = hint;
+        if (name != null) {
+            t.name = text(18, plain, SOFT);
+            t.name.setText(name);
+            t.name.setTextColor(onFocus(SOFT));
+            t.name.setDuplicateParentStateEnabled(true);
+            box.addView(t.name, match(ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        box.setOnClickListener(v -> {
+            if (t.count == 0) return;
+            if (open == t) commit();
+            else openPicker(t);
+        });
+        sections.get(section).add(t);
+        return t;
+    }
+
+    private TextView valueLine() {
+        TextView v = text(19, medium, PAPER);
+        v.setTextColor(onFocus(PAPER));
+        v.setDuplicateParentStateEnabled(true);
+        return v;
+    }
+
+    private Tile picker(int section, int span, int nameRes, String hint, String[] labels, IntSupplier current, IntConsumer save) {
+        return picker(section, span, nameRes, hint, labels.length, i -> labels[i], current, null, save);
+    }
+
+    /** {@code other} words a saved value that is none of the listed ones (it can come from config.json). */
+    private Tile picker(int section, int span, int nameRes, String hint, int count, IntFunction<String> label,
+                        IntSupplier current, Supplier<String> other, IntConsumer save) {
+        Tile t = tile(section, span, getString(nameRes), hint, TILE_DP);
+        t.value = valueLine();
+        t.view.addView(t.value, match(ViewGroup.LayoutParams.WRAP_CONTENT));
+        t.count = count;
+        t.current = current;
+        t.save = i -> {
+            save.accept(i);
+            changed();
+        };
+        t.show = i -> {
+            String words = i >= 0 ? label.apply(i) : other != null ? other.get() : "";
+            t.value.setText(open == t ? "‹  " + words + "  ›" : words);
+        };
+        return t;
+    }
+
+    private Tile action(int section, int span, String name, String hint, Supplier<String> value, Runnable click) {
+        Tile t = tile(section, span, name, hint, TILE_DP);
+        t.value = valueLine();
+        t.view.addView(t.value, match(ViewGroup.LayoutParams.WRAP_CONTENT));
+        t.view.setOnClickListener(v -> click.run());
+        if (value != null) t.bind = () -> t.value.setText(value.get());
+        return t;
+    }
+
+    private void toggle(int section, int span, String name, String hint, Supplier<Boolean> on, Runnable flip) {
+        Tile t = tile(section, span, name, hint, TILE_DP);
+        TextView word = valueLine();
+        SwitchMark mark = new SwitchMark(this, rtl);
+        mark.setDuplicateParentStateEnabled(true);
+        LinearLayout line = new LinearLayout(this);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setDuplicateParentStateEnabled(true);
+        line.setAddStatesFromChildren(false);
+        LinearLayout.LayoutParams wordParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        LinearLayout.LayoutParams markParams = new LinearLayout.LayoutParams(dp(46), dp(26));
+        if (rtl) {
+            line.addView(mark, markParams);
+            line.addView(word, wordParams);
+        } else {
+            line.addView(word, wordParams);
+            line.addView(mark, markParams);
+        }
+        t.view.addView(line, match(ViewGroup.LayoutParams.WRAP_CONTENT));
+        t.view.setOnClickListener(v -> flip.run());
+        t.bind = () -> {
+            word.setText(on.get() ? R.string.on : R.string.off);
+            mark.set(on.get());
+        };
+    }
+
+    /** The wallpaper sets as pictures, on a full row; the chosen (or previewed) one has a cream edge and a tick. */
+    private void wallpaperTile() {
+        Tile t = tile(LOOK, SettingsNav.COLUMNS, getString(R.string.wallpapers_label), getString(R.string.wallpapers_hint), TALL_DP);
+        int[] wallNames = {R.string.wallpapers_homelab, R.string.wallpapers_serene, R.string.wallpapers_kids,
+                R.string.wallpapers_islamic};
+        FrameLayout[] frames = new FrameLayout[WALL_SETS.length];
+        TextView[] ticks = new TextView[WALL_SETS.length];
+        LinearLayout line = new LinearLayout(this);
+        line.setDuplicateParentStateEnabled(true);
+        for (int i = 0; i < WALL_SETS.length; i++) {
+            FrameLayout frame = new FrameLayout(this);
+            ImageView thumb = new ImageView(this);
+            thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            thumb.setBackgroundColor(0x33FFFFFF);
+            frame.addView(thumb, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT));
+            thumbViews.add(thumb);
+            TextView name = text(14, medium, 0xFFFFFFFF);
+            name.setText(wallNames[i]);
+            name.setShadowLayer(6f, 0f, 1f, 0xFF000000);
+            name.setPadding(dp(8), dp(16), dp(8), dp(4));
+            // A dark foot under the label, so it reads over pale pictures.
+            name.setBackground(new GradientDrawable(
+                    GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0xD9000000, 0x00000000}));
+            frame.addView(name, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
+            TextView tick = text(14, medium, INK);
+            tick.setText("✓");
+            tick.setGravity(Gravity.CENTER);
+            tick.setBackground(rounded(CREAM, 0, 0, 12));
+            FrameLayout.LayoutParams tickParams = new FrameLayout.LayoutParams(dp(24), dp(24),
+                    Gravity.TOP | (rtl ? Gravity.LEFT : Gravity.RIGHT));
+            tickParams.setMargins(dp(8), dp(8), dp(8), 0);
+            frame.addView(tick, tickParams);
+            frame.setClipToOutline(true);
+            frame.setOutlineProvider(new ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, Outline outline) {
+                    outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), 14 * density);
+                }
+            });
+            frames[i] = frame;
+            ticks[i] = tick;
+        }
+        for (int i = 0; i < frames.length; i++) {
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(THUMB_H_DP), 1f);
+            p.leftMargin = p.rightMargin = dp(4);
+            line.addView(frames[rtl ? frames.length - 1 - i : i], p);
+        }
+        LinearLayout.LayoutParams lineParams = match(ViewGroup.LayoutParams.WRAP_CONTENT);
+        lineParams.topMargin = dp(6);
+        t.view.addView(line, lineParams);
+        t.count = WALL_SETS.length;
+        t.current = () -> indexIn(WALL_SETS, wallMode);
+        t.save = i -> {
+            wallMode = WALL_SETS[i];
+            put(Config.WALLPAPER_MODE_KEY, wallMode);
+            changed();
+        };
+        t.show = i -> {
+            for (int k = 0; k < frames.length; k++) {
+                // Ink around cream, so the edge is seen on the cream of a focused tile too.
+                frames[k].setForeground(k == i ? new android.graphics.drawable.LayerDrawable(
+                        new android.graphics.drawable.Drawable[]{rounded(0, INK, 5, 14), rounded(0, CREAM, 3, 14)}) : null);
+                ticks[k].setVisibility(k == i ? View.VISIBLE : View.GONE);
+            }
+        };
+    }
+
+    /** A list, not a row: every translated language by its own name; the dialog scrolls. */
+    private void languageTile() {
+        action(LOOK, 3, getString(R.string.language_label), getString(R.string.language_hint),
+                () -> languageName(language), this::chooseLanguage).list = true;
+    }
+
+    /** The row of the language list: "system" first, then {@link Language#CODES} in the same order. */
+    private static final int[] LANGUAGE_NAMES = {R.string.language_arabic, R.string.language_english,
+            R.string.language_catalan, R.string.language_german, R.string.language_spanish, R.string.language_french,
+            R.string.language_indonesian, R.string.language_polish, R.string.language_portuguese,
+            R.string.language_russian, R.string.language_serbian, R.string.language_thai, R.string.language_turkish,
+            R.string.language_urdu, R.string.language_chinese_simplified, R.string.language_chinese_traditional};
+
+    private String languageName(String code) {
+        int i = indexIn(Language.CODES, code);
+        return getString(i < 0 ? R.string.language_system : LANGUAGE_NAMES[i]);
+    }
+
+    private void chooseLanguage() {
+        String[] rows = new String[Language.CODES.length + 1];
+        rows[0] = getString(R.string.language_system);
+        for (int i = 0; i < Language.CODES.length; i++) rows[i + 1] = getString(LANGUAGE_NAMES[i]);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.language_label)
+                .setSingleChoiceItems(DialogRows.of(this, rows, true), indexIn(Language.CODES, language) + 1, (dialog, which) -> {
+                    dialog.dismiss();
+                    setLanguage(which == 0 ? "system" : Language.CODES[which - 1]);
+                    refresh();
+                })
+                .show();
+    }
+
+    private void colourTile() {
+        Tile t = tile(LOOK, 3, getString(R.string.plain_colour_label), getString(R.string.plain_colour_hint), TILE_DP);
+        String[] colourNames = getResources().getStringArray(R.array.plain_colour_names);
+        View[] dots = new View[Wallpapers.PLAIN_COLOURS.length];
+        LinearLayout line = new LinearLayout(this);
+        for (int i = 0; i < dots.length; i++) dots[i] = new View(this);
+        for (int i = 0; i < dots.length; i++) {
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(32), dp(32));
+            p.leftMargin = p.rightMargin = dp(4);
+            line.addView(dots[rtl ? dots.length - 1 - i : i], p);
+        }
+        line.setGravity(side());
+        LinearLayout.LayoutParams lineParams = match(ViewGroup.LayoutParams.WRAP_CONTENT);
+        lineParams.topMargin = dp(10);
+        t.view.addView(line, lineParams);
+        t.count = dots.length;
+        t.current = () -> {
+            if (!Wallpapers.PLAIN.equals(wallMode)) return -1;
+            for (int i = 0; i < dots.length; i++) {
+                if ((Wallpapers.PLAIN_COLOURS[i] & 0xFFFFFF) == (backgroundColor & 0xFFFFFF)) return i;
+            }
+            return -1;
+        };
+        t.save = i -> {
+            wallMode = Wallpapers.PLAIN;
+            backgroundColor = Wallpapers.PLAIN_COLOURS[i];
+            choices.edit().putString(Config.WALLPAPER_MODE_KEY, Wallpapers.PLAIN)
+                    .putInt(Config.BACKGROUND_COLOR_KEY, backgroundColor).apply();
+            changed();
+        };
+        t.show = i -> {
+            for (int k = 0; k < dots.length; k++) {
+                GradientDrawable ring = rounded(Wallpapers.PLAIN_COLOURS[k], k == i ? 0xFF5FD9B0 : 0x80FFFFFF, k == i ? 5 : 1, 16);
+                dots[k].setBackground(ring);
+                dots[k].setContentDescription(colourNames[k]);
+            }
+        };
+    }
+
+    /** Puts the tiles of each section into rows of six columns and builds the navigation model from the same spans. */
+    private void buildGrid() {
+        int[][] spans = new int[SECTIONS][];
+        for (int s = 0; s < SECTIONS; s++) {
+            spans[s] = new int[sections.get(s).size()];
+            for (int i = 0; i < spans[s].length; i++) spans[s][i] = sections.get(s).get(i).span;
+        }
+        nav = new SettingsNav(spans, rtl);
+        addCues();
+        for (int s = 0; s < SECTIONS; s++) {
+            LinearLayout section = new LinearLayout(this);
+            section.setOrientation(LinearLayout.VERTICAL);
+            for (int[] row : nav.rows(s)) {
+                LinearLayout line = new LinearLayout(this);
+                line.setBaselineAligned(false);
+                int used = 0;
+                for (int i = 0; i < row.length; i++) used += spans[s][row[i]];
+                List<View> views = new ArrayList<>();
+                List<Integer> widths = new ArrayList<>();
+                for (int index : row) {
+                    views.add(sections.get(s).get(index).view);
+                    widths.add(spans[s][index]);
+                }
+                if (used < SettingsNav.COLUMNS) {
+                    views.add(new View(this));
+                    widths.add(SettingsNav.COLUMNS - used);
+                }
+                for (int i = 0; i < views.size(); i++) {
+                    int k = rtl ? views.size() - 1 - i : i;
+                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT,
+                            widths.get(k));
+                    p.leftMargin = p.rightMargin = dp(GAP_DP) / 2;
+                    line.addView(views.get(k), p);
+                }
+                LinearLayout.LayoutParams lineParams = match(ViewGroup.LayoutParams.WRAP_CONTENT);
+                lineParams.bottomMargin = dp(GAP_DP);
+                section.addView(line, lineParams);
+            }
+            sectionViews.add(section);
+        }
     }
 
     /**
-     * The footer's update check. Reads GitHub on a worker thread and answers back on the main one; a check that takes
+     * The update tile's check. Reads GitHub on a worker thread and answers back on the main one; a check that takes
      * about 15 s is dropped as timed out, so a TV without the network never sits on "Checking" forever. Only one check
      * runs at a time; tapping again while it runs does nothing.
      */
@@ -644,7 +925,7 @@ public final class LauncherSettingsActivity extends Activity {
         final int request = ++updateRequest;
         updateStartedAt = SystemClock.uptimeMillis();
         updateChoice.setText(R.string.update_checking);
-        final String current = BuildConfig.VERSION_NAME;
+        final String current = UpdatePrefs.installedName(this);
         new Thread(() -> {
             final String tag = ReleaseCheck.latestTag();
             mainHandler.post(() -> {
@@ -655,11 +936,9 @@ public final class LauncherSettingsActivity extends Activity {
                     Toast.makeText(this, R.string.update_none, Toast.LENGTH_LONG).show();
                     return;
                 }
-                if (ReleaseInfo.isNewer(tag, current)) {
+                if (UpdateRules.isNewer(tag, current)) {
                     updateChoice.setText(getString(R.string.update_found, tag));
-                    Toast.makeText(this, getString(R.string.update_found_toast, tag), Toast.LENGTH_LONG).show();
-                    open(new Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://github.com/techdev-lab/homelab-launcher/releases/latest")));
+                    Updater.open(this);
                 } else {
                     updateChoice.setText(R.string.check_updates);
                     Toast.makeText(this, R.string.update_current, Toast.LENGTH_LONG).show();
@@ -699,65 +978,44 @@ public final class LauncherSettingsActivity extends Activity {
 
     // ---- navigation ------------------------------------------------------------------------------
 
-    /** Hands the model the chips that exist in this build and maps every view to its place. */
-    private void buildNav() {
-        int[][] counts = new int[SECTIONS][];
-        grid = new View[SECTIONS][][];
-        for (int s = 0; s < SECTIONS; s++) {
-            List<View[]> shown = new ArrayList<>();
-            for (Row row : rows) {
-                if (row.section != s) continue;
-                List<View> visible = new ArrayList<>();
-                for (View chip : row.chips) if (chip.getVisibility() == View.VISIBLE) visible.add(chip);
-                if (visible.isEmpty()) {
-                    row.container.setVisibility(View.GONE);
-                    continue;
+    /** Every arrow is answered by the model; an open tile takes the keys until OK or Back. */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        int code = event.getKeyCode(), dir = direction(code);
+        boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+        if (open != null) {
+            if (dir >= 0) {
+                if (down) {
+                    // Up and Down step through the values as well.
+                    int as = dir == SettingsNav.UP ? (rtl ? SettingsNav.RIGHT : SettingsNav.LEFT)
+                            : dir == SettingsNav.DOWN ? (rtl ? SettingsNav.LEFT : SettingsNav.RIGHT) : dir;
+                    preview = SettingsNav.step(preview, open.count, as, rtl);
+                    open.show.accept(preview);
                 }
-                int r = shown.size();
-                for (int c = 0; c < visible.size(); c++) {
-                    spots.put(visible.get(c), new SettingsNav.Spot(s, r, c));
-                    hints.put(visible.get(c), row.hint);
-                }
-                shown.add(visible.toArray(new View[0]));
-            }
-            grid[s] = shown.toArray(new View[0][]);
-            counts[s] = new int[shown.size()];
-            for (int r = 0; r < shown.size(); r++) counts[s][r] = shown.get(r).length;
-        }
-        nav = new SettingsNav(counts, footerViews.size(), rtl);
-        for (int i = 0; i < tabs.size(); i++) hints.put(tabs.get(i), sectionHints.get(i));
-    }
-
-    /** The four arrow keys, answered by the model; anything it cannot place falls through to Android's focus search. */
-    private final View.OnKeyListener keys = (v, keyCode, event) -> {
-        int dir = direction(keyCode);
-        if (dir < 0 || nav == null) return false;
-        SettingsNav.Spot from = spotOf(v);
-        if (from == null) return false;
-        if (event.getAction() != KeyEvent.ACTION_DOWN) return true;
-        SettingsNav.Spot to = nav.move(from, dir);
-        if (to.equals(nav.clamp(from))) {   // an edge: stay, never wrap
-            bump.reset();
-            return true;
-        }
-        if (nav.crossesSection(from, dir)) {
-            // Leaving a row for another section takes a second press, and never a key that is held down.
-            if (event.getRepeatCount() > 0) return true;
-            if (!bump.pass(dir, SystemClock.uptimeMillis())) {
-                explainLine.setText(getString(R.string.settings_press_again, sectionTitles.get(to.section)));
-                explainLine.removeCallbacks(restoreHint);
-                explainLine.postDelayed(restoreHint, BUMP_WINDOW_MS);
                 return true;
             }
-        } else {
-            bump.reset();
+            if (code == KeyEvent.KEYCODE_BACK || code == KeyEvent.KEYCODE_ESCAPE) {
+                if (!down) closePicker();
+                return true;
+            }
+            if (code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER
+                    || code == KeyEvent.KEYCODE_NUMPAD_ENTER) {
+                if (down) {
+                    if (event.getRepeatCount() == 0) okDown = true;
+                } else if (okDown) {
+                    commit();
+                }
+                return true;
+            }
+        } else if (dir >= 0) {
+            SettingsNav.Spot from = spotOf(getCurrentFocus());
+            if (from != null) {
+                if (down) focus(nav.move(from, dir));
+                return true;
+            }
         }
-        View target = viewAt(to);
-        if (target == null) return false;
-        if (to.row != SettingsNav.FOOTER && to.section != activeSection) showSection(to.section);
-        target.requestFocus();
-        return true;
-    };
+        return super.dispatchKeyEvent(event);
+    }
 
     private static int direction(int keyCode) {
         switch (keyCode) {
@@ -770,60 +1028,92 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     private SettingsNav.Spot spotOf(View v) {
-        int tab = tabs.indexOf(v);
-        if (tab >= 0) return SettingsNav.tab(tab);
-        int footer = footerViews.indexOf(v);
-        if (footer >= 0) return new SettingsNav.Spot(Math.max(0, activeSection), SettingsNav.FOOTER, footer);
-        return spots.get(v);
+        int rail = railItems.indexOf(v);
+        if (rail >= 0) return new SettingsNav.Spot(rail, SettingsNav.RAIL);
+        if (activeSection < 0) return null;
+        List<Tile> tiles = sections.get(activeSection);
+        for (int i = 0; i < tiles.size(); i++) {
+            if (tiles.get(i).view == v) return new SettingsNav.Spot(activeSection, i);
+        }
+        return null;
     }
 
-    private View viewAt(SettingsNav.Spot spot) {
-        if (spot.row == SettingsNav.TABS) return spot.chip < tabs.size() ? tabs.get(spot.chip) : null;
-        if (spot.row == SettingsNav.FOOTER) return spot.chip < footerViews.size() ? footerViews.get(spot.chip) : null;
-        if (spot.section >= grid.length || spot.row >= grid[spot.section].length
-                || spot.chip >= grid[spot.section][spot.row].length) return null;
-        return grid[spot.section][spot.row][spot.chip];
+    private void focus(SettingsNav.Spot spot) {
+        View target = spot.tile == SettingsNav.RAIL ? railItems.get(spot.section)
+                : sections.get(spot.section).get(spot.tile).view;
+        target.requestFocus();
     }
 
-    /**
-     * Shows one section card. Only the showing section is attached to the screen, so a hidden one can never hold focus
-     * or leave a stale picture (hiding with GONE left the old section painted on the TV after a key across sections).
-     */
+    private void openPicker(Tile t) {
+        closePicker();
+        open = t;
+        preview = t.current.getAsInt();   // -1: the saved value is none of the listed ones
+        okDown = false;
+        t.show.accept(preview);
+        explainLine.setText(R.string.settings_choosing);
+    }
+
+    private void commit() {
+        Tile t = open;
+        int chosen = preview;
+        closePicker();
+        if (SettingsNav.saves(t.current.getAsInt(), chosen)) t.save.accept(chosen);
+    }
+
+    /** Leaves the open tile showing the saved value again. */
+    private void closePicker() {
+        Tile t = open;
+        if (t == null) return;
+        open = null;
+        t.show.accept(t.current.getAsInt());
+        explainLine.setText(t.hint);
+    }
+
+    /** Shows one section; only the showing one is attached to the screen. */
     private void showSection(int section) {
         if (section == activeSection) return;
         activeSection = section;
-        // Taking the focused chip off the screen makes Android focus the first tab on its own; that must not switch back.
-        switching = true;
-        try {
-            sectionHost.removeAllViews();
-            sectionHost.addView(sectionViews.get(section), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT));
-        } finally {
-            switching = false;
-        }
-        for (int i = 0; i < SECTIONS; i++) tabs.get(i).setSelected(i == section);
+        sectionHost.removeAllViews();
+        sectionHost.addView(sectionViews.get(section), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        for (int i = 0; i < SECTIONS; i++) railItems.get(i).setSelected(i == section);
+        sectionTitle.setText(sectionTitles[section]);
         topRow = 0;
         sectionScroll.scrollTo(0, 0);
-
     }
 
-    /** Focus follows the tabs to their section, and the explanation line follows focus. */
-    private void putHintBack() {
-        String hint = hints.get(getCurrentFocus());
-        if (hint != null) explainLine.setText(hint);
+    /** A line under every picker and list tile; it keeps its room while hidden, so focus does not move the rows. */
+    private void addCues() {
+        for (List<Tile> section : sections) {
+            for (Tile t : section) {
+                if (t.count == 0 && !t.list) continue;
+                t.cue = text(13, medium, PAPER);
+                t.cue.setText(t.list ? "OK" : "\u2039 \u203A  OK");
+                t.cue.setTextColor(onFocus(PAPER));
+                t.cue.setDuplicateParentStateEnabled(true);
+                t.cue.setVisibility(View.INVISIBLE);
+                t.view.addView(t.cue, match(ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+        }
     }
 
-    private void focusMoved(View oldFocus, View newFocus) {
-        if (oldFocus != null && oldFocus.getScaleX() != 1f) oldFocus.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
+    private void focusMoved(View newFocus) {
         if (newFocus == null) return;
-        int tab = tabs.indexOf(newFocus);
-        if (tab >= 0 && !switching) showSection(tab);
-        String hint = hints.get(newFocus);
-        if (hint != null) explainLine.setText(hint);
-        if (animations && tab < 0 && hints.containsKey(newFocus)) {
-            // Grows by a few dp at most, however wide the chip is, so the ring is never cut at the edge of the card.
-            float grow = Math.min(0.04f, dp(GROW_DP) * 2f / Math.max(1, newFocus.getWidth()));
-            newFocus.animate().scaleX(1f + grow).scaleY(1f + grow).setDuration(120).start();
+        for (List<Tile> section : sections) {
+            for (Tile t : section) {
+                if (t.cue != null) t.cue.setVisibility(t.view == newFocus ? View.VISIBLE : View.INVISIBLE);
+            }
+        }
+        if (open != null && open.view != newFocus) closePicker();
+        int rail = railItems.indexOf(newFocus);
+        if (rail >= 0) {
+            showSection(rail);
+            explainLine.setText(sectionHints[rail]);
+        }
+        SettingsNav.Spot spot = spotOf(newFocus);
+        if (spot != null && spot.tile >= 0) {
+            nav.remember(spot.section, spot.tile);
+            explainLine.setText(sections.get(spot.section).get(spot.tile).hint);
         }
         alignRows(newFocus);
     }
@@ -834,6 +1124,7 @@ public final class LauncherSettingsActivity extends Activity {
      */
     private void alignRows(View focus) {
         if (activeSection < 0) return;
+        if (activeSection >= sectionViews.size()) return;
         LinearLayout section = sectionViews.get(activeSection);
         int height = sectionScroll.getHeight();
         if (height == 0 || section.getHeight() == 0) return;
@@ -864,128 +1155,49 @@ public final class LauncherSettingsActivity extends Activity {
             topRow = 0;
         }
         if (sectionScroll.getPaddingBottom() != padBottom) sectionScroll.setPadding(0, 0, 0, padBottom);
-        if (sectionScroll.getScrollY() != target) sectionScroll.smoothScrollTo(0, target);
+        if (sectionScroll.getScrollY() != target) {
+            if (animations) sectionScroll.smoothScrollTo(0, target);
+            else sectionScroll.scrollTo(0, target);
+        }
         moreMark.setVisibility(scrolls ? View.VISIBLE : View.INVISIBLE);
         moreMark.setRotation(last < n - 1 ? 0f : 180f);
     }
 
     // ---- building blocks -------------------------------------------------------------------------
 
-    private void addRow(int section, int labelRes, String hint, List<? extends View> chips) {
-        LinearLayout line = new LinearLayout(this);
-        line.setOrientation(LinearLayout.HORIZONTAL);
-        line.setGravity(Gravity.CENTER_VERTICAL);
-        line.setClipChildren(false);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.HORIZONTAL);
-        box.setClipChildren(false);
-        box.setBaselineAligned(false);
-        fill(box, chips, ViewGroup.LayoutParams.WRAP_CONTENT, CHIP_GAP_DP);
-        LinearLayout.LayoutParams boxParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        if (labelRes == 0) {
-            line.addView(box, boxParams);
-        } else {
-            TextView label = new TextView(this);
-            label.setText(labelRes);
-            label.setTextSize(16);
-            label.setTextColor(getColor(R.color.theme_sand));
-            label.setGravity((rtl ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
-            LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(dp(LABEL_DP),
-                    ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (rtl) {
-                labelParams.leftMargin = dp(CHIP_GAP_DP);
-                line.addView(box, boxParams);
-                line.addView(label, labelParams);
-            } else {
-                labelParams.rightMargin = dp(CHIP_GAP_DP);
-                line.addView(label, labelParams);
-                line.addView(box, boxParams);
-            }
-        }
-        LinearLayout.LayoutParams lineParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        lineParams.bottomMargin = dp(ROW_GAP_DP);
-        sectionViews.get(section).addView(line, lineParams);
-        rows.add(new Row(section, hint, chips, line));
+    private int side() {
+        return rtl ? Gravity.RIGHT : Gravity.LEFT;
     }
 
-    private static List<View> single(View v) {
-        List<View> out = new ArrayList<>();
-        out.add(v);
-        return out;
-    }
-
-    /** A text chip. */
-    private TextView chip(String label, View.OnClickListener click) {
-        TextView v = (TextView) LayoutInflater.from(this).inflate(R.layout.item_choice, null, false);
-        v.setBackgroundResource(R.drawable.settings_chip_bg);
-        v.setTextSize(16);
-        v.setMinHeight(dp(48));
-        v.setPadding(dp(10), 0, dp(10), 0);
-        v.setText(label);
-        v.setOnClickListener(click);
-        v.setOnKeyListener(keys);
+    private TextView text(int sp, Typeface face, int colour) {
+        TextView v = new TextView(this);
+        v.setTextSize(sp);
+        v.setTypeface(face);
+        v.setTextColor(colour);
+        v.setGravity(side() | Gravity.CENTER_VERTICAL);
         return v;
     }
 
-    /** A chip with a picture, a drawing or a sample above its name. */
-    private LinearLayout previewChip(View preview, int widthDp, int heightDp, String label, View.OnClickListener click) {
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setGravity(Gravity.CENTER_HORIZONTAL);
-        c.setPadding(dp(8), dp(8), dp(8), dp(6));
-        c.setBackgroundResource(R.drawable.settings_chip_bg);
-        c.setFocusable(true);
-        c.setClickable(true);
-        c.setOnClickListener(click);
-        c.setOnKeyListener(keys);
-        c.addView(preview, new LinearLayout.LayoutParams(
-                widthDp > 0 ? dp(widthDp) : widthDp, heightDp > 0 ? dp(heightDp) : heightDp));
-        TextView name = new TextView(this);
-        name.setText(label);
-        name.setTextSize(14);
-        name.setTextColor(getColor(R.color.theme_sand));
-        name.setGravity(Gravity.CENTER);
-        name.setSingleLine(true);
-        LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        nameParams.topMargin = dp(4);
-        c.addView(name, nameParams);
-        return c;
+    /** {@code normal}, turning to ink when the parent has the cream focus. */
+    private static ColorStateList onFocus(int normal) {
+        return new ColorStateList(new int[][]{{android.R.attr.state_focused}, {}}, new int[]{INK, normal});
     }
 
-    /**
-     * Adds a row's views in reading order: right to left on an Arabic or Hebrew screen, so focus follows. The gap goes
-     * between the views, never after the last one.
-     */
-    private void fill(LinearLayout row, List<? extends View> views, int height, int gapDp) {
-        for (int i = 0; i < views.size(); i++) {
-            View v = views.get(rtl ? views.size() - 1 - i : i);
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, height, 1f);
-            if (i < views.size() - 1) p.rightMargin = dp(gapDp);
-            // A tab strip's tabs are as wide as their text.
-            if (row.getId() == R.id.tabStrip) {
-                p.width = ViewGroup.LayoutParams.WRAP_CONTENT;
-                p.weight = 0f;
-            }
-            row.addView(v, p);
-        }
+    private static void focusable(View v) {
+        v.setFocusable(true);
+        v.setClickable(true);
+        v.setDefaultFocusHighlightEnabled(false);
     }
 
-    /** A colour chip: the colour itself, a green edge when chosen and a white one under focus. */
-    private StateListDrawable swatch(int colour) {
-        StateListDrawable s = new StateListDrawable();
-        s.addState(new int[]{android.R.attr.state_focused}, rounded(colour, 0xE6FFFFFF, 3));
-        s.addState(new int[]{android.R.attr.state_selected}, rounded(colour, 0xFF57D294, 3));
-        s.addState(new int[]{}, rounded(colour, 0x33FFFFFF, 1));
-        return s;
+    private static LinearLayout.LayoutParams match(int height) {
+        return new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height);
     }
 
-    private GradientDrawable rounded(int fill, int stroke, int strokeDp) {
+    private GradientDrawable rounded(int fill, int stroke, int strokeDp, int radiusDp) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fill);
-        d.setCornerRadius(14 * density);
-        d.setStroke(Math.round(strokeDp * density), stroke);
+        d.setCornerRadius(radiusDp * density);
+        if (strokeDp > 0) d.setStroke(Math.round(strokeDp * density), stroke);
         return d;
     }
 
@@ -993,18 +1205,83 @@ public final class LauncherSettingsActivity extends Activity {
         return Math.round(value * density);
     }
 
+    private String[] names(int... ids) {
+        String[] out = new String[ids.length];
+        for (int i = 0; i < ids.length; i++) out[i] = getString(ids[i]);
+        return out;
+    }
+
+    private void put(String key, String value) {
+        choices.edit().putString(key, value).apply();
+    }
+
+    private String alertLabel(int minutes) {
+        return minutes == 0 ? getString(R.string.prayer_alert_off) : getString(R.string.prayer_alert_minutes, minutes);
+    }
+
+    private static String signed(int days) {
+        return days > 0 ? "+" + days : String.valueOf(days);
+    }
+
+    private static int indexIn(String[] values, String value) {
+        for (int i = 0; i < values.length; i++) if (values[i].equals(value)) return i;
+        return -1;
+    }
+
+    private static int indexIn(int[] values, int value) {
+        for (int i = 0; i < values.length; i++) if (values[i] == value) return i;
+        return -1;
+    }
+
+    /** The drawn on/off switch: the knob sits at the end of the reading direction when on. */
+    private static final class SwitchMark extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final boolean rtl;
+        private boolean on;
+
+        SwitchMark(Context context, boolean rtl) {
+            super(context);
+            this.rtl = rtl;
+        }
+
+        void set(boolean value) {
+            on = value;
+            invalidate();
+        }
+
+        @Override
+        protected void drawableStateChanged() {
+            super.drawableStateChanged();
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            float w = getWidth(), h = getHeight(), r = h / 2f;
+            boolean lit = false;
+            for (int state : getDrawableState()) lit |= state == android.R.attr.state_focused;
+            paint.setColor(on ? 0xFF5FD9B0 : lit ? 0x591B1A3F : 0x59FFFFFF);
+            canvas.drawRoundRect(0, 0, w, h, r, r, paint);
+            paint.setColor(on ? INK : PAPER);
+            canvas.drawCircle(on != rtl ? w - r : r, r, r * 0.74f, paint);
+        }
+    }
+
     // ---- wallpaper thumbnails --------------------------------------------------------------------
 
-    /** Decodes the first picture of each set a few times smaller than it is, off the UI thread; none is kept beyond the chip. */
+    /** Decodes the first picture of each set a few times smaller than it is, off the UI thread, once per process. */
     private void loadThumbnails() {
         final int width = dp(THUMB_W_DP);
+        for (int i = 0; i < WALL_SETS.length; i++) thumbViews.get(i).setImageBitmap(THUMBS[i]);
         new Thread(() -> {
             for (int i = 0; i < WALL_SETS.length; i++) {
-                final Bitmap bitmap = thumbnail(WALL_SETS[i], width);
-                final ImageView target = thumbViews.get(i);
+                final int index = i;
+                if (THUMBS[index] != null) continue;
+                final Bitmap bitmap = thumbnail(WALL_SETS[index], width);
                 if (bitmap == null) continue;
-                runOnUiThread(() -> {
-                    if (!isDestroyed()) target.setImageBitmap(bitmap);
+                mainHandler.post(() -> {
+                    THUMBS[index] = bitmap;
+                    if (!isDestroyed()) thumbViews.get(index).setImageBitmap(bitmap);
                 });
             }
         }, "settings-thumbnails").start();
@@ -1104,58 +1381,158 @@ public final class LauncherSettingsActivity extends Activity {
         refresh();
     }
 
+    /** Draws every tile from the values in force. */
     private void refresh() {
-        for (int i = 0; i < columnViews.size(); i++) columnViews.get(i).setSelected(columns == i + 4);
-        for (int i = 0; i < LANGUAGES.length; i++) languageViews.get(i).setSelected(LANGUAGES[i].equals(language));
-        for (int i = 0; i < WALL_SETS.length; i++) wallViews.get(i).setSelected(WALL_SETS[i].equals(wallMode));
-        for (int i = 0; i < Wallpapers.PLAIN_COLOURS.length; i++) {
-            colourViews.get(i).setSelected(Wallpapers.PLAIN.equals(wallMode)
-                    && (Wallpapers.PLAIN_COLOURS[i] & 0xFFFFFF) == (backgroundColor & 0xFFFFFF));
+        loaded = Config.load(this);   // once for all the tiles that read it
+        for (List<Tile> section : sections) {
+            for (Tile t : section) {
+                if (t.bind != null) t.bind.run();
+                if (t.show != null) t.show.accept(open == t ? preview : t.current.getAsInt());
+            }
         }
-        for (int i = 0; i < cards.length; i++) cardViews.get(i).setSelected(cards[i]);
-        for (int i = 0; i < StripSize.ALL.length; i++) textSizeViews.get(i).setSelected(StripSize.ALL[i].equals(textSize));
-        for (int i = 0; i < DockPosition.ALL.length; i++) dockPositionViews.get(i).setSelected(DockPosition.ALL[i].equals(dockPosition));
-        for (int i = 0; i < DockStyle.ALL.length; i++) dockStyleViews.get(i).setSelected(DockStyle.ALL[i].equals(dockStyle));
-        for (int i = 0; i < TileShape.ALL.length; i++) tileCornersViews.get(i).setSelected(TileShape.ALL[i].equals(tileCorners));
-        for (int i = 0; i < ClockStyle.ALL.length; i++) clockStyleViews.get(i).setSelected(ClockStyle.ALL[i].equals(clockStyle));
-        for (int i = 0; i < DigitStyle.ALL.length; i++) digitsViews.get(i).setSelected(DigitStyle.ALL[i].equals(digits));
-        for (int i = 0; i < HomeLook.ALL.length; i++) homeLookViews.get(i).setSelected(HomeLook.ALL[i].equals(homeLook));
-        for (int i = 0; i < SceneList.ALL.length; i++) sceneViews.get(i).setSelected(scenesOn.contains(SceneList.ALL[i]));
-        for (int i = 0; i < SceneRotation.CHOICES.length; i++) {
-            sceneSecondsViews.get(i).setSelected(SceneRotation.CHOICES[i] == sceneSeconds);
-        }
-        sceneSunViews.get(0).setSelected(!sceneSun);
-        sceneSunViews.get(1).setSelected(sceneSun);
-        for (int i = 0; i < SceneScrim.ALL.length; i++) sceneScrimViews.get(i).setSelected(SceneScrim.ALL[i].equals(sceneScrim));
-        for (int i = 0; i < WallpaperDim.CHOICES.length; i++) dimViews.get(i).setSelected(WallpaperDim.CHOICES[i] == wallpaperDim);
-        for (int i = 0; i < ALERT_CHOICES.length; i++) alertViews.get(i).setSelected(ALERT_CHOICES[i] == prayerAlertMinutes);
-        for (int i = 0; i < hijriShiftViews.size(); i++) hijriShiftViews.get(i).setSelected(HijriShift.MIN + i == hijriShift);
-        asrViews.get(0).setSelected(asrFactor != Prayer.ASR_HANAFI);
-        asrViews.get(1).setSelected(asrFactor == Prayer.ASR_HANAFI);
-        int m = methodIndex(prayerMethod);
-        prayerMethodChoice.setText(getString(R.string.prayer_method_choice,
-                m >= 0 ? getResources().getStringArray(R.array.prayer_method_names)[m] : prayerMethod));
-        for (int i = 0; i < MOTIONS.length; i++) motionViews.get(i).setSelected(MOTIONS[i].equals(motion()));
-        for (int i = 0; i < KeyFilter.ALL.length; i++) keyFilterViews.get(i).setSelected(KeyFilter.ALL[i].equals(keyFilter));
-        followThemeChoice.setSelected(!hasOnTvChoices());
-        Config now = Config.load(this);
-        clubsChoice.setText(getString(R.string.favorite_clubs_state,
-                now.interests.favoriteTeams.size(), Interests.MAX_CLUBS));
-        hiddenAppsChoice.setText(getString(R.string.hidden_apps_state, now.hiddenApps.size()));
     }
 
-    /** The list of methods in Prayer.METHODS order; OK on one saves it and closes the list. */
-    private void choosePrayerMethod() {
-        String[] names = getResources().getStringArray(R.array.prayer_method_names);
+    private boolean arabicScreen() {
+        return "ar".equals(getResources().getConfiguration().getLocales().get(0).getLanguage());
+    }
+
+    private String cityLabel() {
+        String name = loaded.interests.city(arabicScreen());
+        if (!name.isEmpty()) return name;
+        return getString(Interests.validPlace(loaded.interests.prayerLat, loaded.interests.prayerLng)
+                ? R.string.city_from_config : R.string.city_none);
+    }
+
+    /** Region first, then city; the last row goes back to the place in config.json. */
+    private void chooseRegion() {
+        String[] regions = getResources().getStringArray(R.array.region_names);
+        String[] rows = new String[regions.length + 1];
+        rows[regions.length] = getString(R.string.city_use_config);
+        System.arraycopy(regions, 0, rows, 0, regions.length);
         new AlertDialog.Builder(this)
-                .setTitle(R.string.prayer_method_label)
-                .setSingleChoiceItems(names, methodIndex(prayerMethod), (dialog, which) -> {
-                    prayerMethod = Prayer.METHODS[which].key;
-                    choices.edit().putString(Config.PRAYER_METHOD_KEY, prayerMethod).apply();
+                .setTitle(R.string.city_label)
+                .setAdapter(DialogRows.of(this, rows, false), (dialog, which) -> {
+                    if (which < regions.length) {
+                        chooseCity(Cities.REGIONS[which], rows[which]);
+                        return;
+                    }
+                    choices.edit().remove(Config.PRAYER_PLACE_KEY).remove(Config.PRAYER_PLACE_CONFIG_KEY).apply();
+                    changed();
+                })
+                .show();
+    }
+
+    private void chooseCity(String region, String title) {
+        boolean arabic = arabicScreen();
+        List<Cities.City> list = Cities.in(Config.cities(this), region, arabic);
+        String current = choices.getString(Config.PRAYER_PLACE_KEY, "");
+        String[] names = new String[list.size()];
+        int at = -1;
+        for (int i = 0; i < names.length; i++) {
+            names[i] = list.get(i).label(arabic);
+            if (list.get(i).id().equals(current)) at = i;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setSingleChoiceItems(DialogRows.of(this, names, true), at, (dialog, which) -> {
+                    Cities.City city = list.get(which);
+                    choices.edit().putString(Config.PRAYER_PLACE_KEY, city.id())
+                            .putString(Config.PRAYER_PLACE_CONFIG_KEY, Config.configPlace(this)).apply();
                     dialog.dismiss();
                     changed();
                 })
                 .show();
+    }
+
+    private void chooseHomeLook(String[] looks) {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.home_look_label)
+                .setSingleChoiceItems(DialogRows.of(this, looks, true), indexIn(HomeLook.ALL, homeLook), (dialog, which) -> {
+                    homeLook = HomeLook.ALL[which];
+                    put(Config.HOME_LOOK_KEY, homeLook);
+                    dialog.dismiss();
+                    changed();
+                })
+                .show();
+    }
+
+    /** The list of methods in Prayer.METHODS order; OK on one saves it and closes the list. */
+    private void choosePrayerMethod() {
+        String[] methods = getResources().getStringArray(R.array.prayer_method_names);
+        String[] names = new String[methods.length + 1];
+        names[0] = getString(R.string.prayer_method_auto);
+        System.arraycopy(methods, 0, names, 1, methods.length);
+        int at = loaded.interests.methodAuto ? 0 : methodIndex(loaded.interests.prayerMethodKey) + 1;
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.prayer_method_label)
+                .setSingleChoiceItems(DialogRows.of(this, names, true), at, (dialog, which) -> {
+                    put(Config.PRAYER_METHOD_KEY, which == 0 ? Prayer.AUTO : Prayer.METHODS[which - 1].key);
+                    dialog.dismiss();
+                    changed();
+                })
+                .show();
+    }
+
+    private String startDate(LocalDate d) {
+        return Hijri.gregorian(getResources().getConfiguration().getLocales().get(0), "yMMMEEEd")
+                .format(d);
+    }
+
+    private String ramadanLabel() {
+        RamadanSeason season = RamadanNow.season(loaded.interests);
+        boolean picked = !season.start.equals(season.computedStart);
+        return getString(picked ? R.string.ramadan_start_picked : R.string.ramadan_start_auto, startDate(season.start));
+    }
+
+    /**
+     * Remote only: Left and Right step through Automatic and the computed date -2 to +2, OK saves, Back leaves.
+     * The pick is stored with its Hijri year, so it expires with that Ramadan.
+     */
+    private void chooseRamadanStart() {
+        RamadanSeason season = RamadanNow.season(Config.load(this).interests);
+        String[] values = new String[2 * RamadanSeason.PICK_RANGE + 2];
+        String[] labels = new String[values.length];
+        labels[0] = getString(R.string.ramadan_start_auto, startDate(season.computedStart));
+        int[] at = {0};
+        for (int i = 1; i < values.length; i++) {
+            LocalDate d = season.computedStart.plusDays(i - 1 - RamadanSeason.PICK_RANGE);
+            values[i] = d.toString();
+            labels[i] = startDate(d);
+            if (!season.start.equals(season.computedStart) && d.equals(season.start)) at[0] = i;
+        }
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.ramadan_start_label)
+                .setMessage(labels[at[0]])
+                .create();
+        // OK must have been pressed inside the dialog: the release of the press that opened it saves nothing.
+        boolean[] pressed = {false};
+        dialog.setOnKeyListener((d, keyCode, event) -> {
+            boolean down = event.getAction() == KeyEvent.ACTION_DOWN;
+            if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
+                if (down) {
+                    int step = (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) == rtl ? -1 : 1;
+                    at[0] = Math.max(0, Math.min(values.length - 1, at[0] + step));
+                    dialog.setMessage(labels[at[0]]);
+                }
+                return true;
+            }
+            if (keyCode != KeyEvent.KEYCODE_DPAD_CENTER && keyCode != KeyEvent.KEYCODE_ENTER
+                    && keyCode != KeyEvent.KEYCODE_NUMPAD_ENTER) return false;
+            if (down) {
+                if (event.getRepeatCount() == 0) pressed[0] = true;
+            } else if (pressed[0]) {
+                if (values[at[0]] == null) {
+                    choices.edit().remove(Config.RAMADAN_START_KEY).remove(Config.RAMADAN_START_YEAR_KEY).apply();
+                } else {
+                    choices.edit().putString(Config.RAMADAN_START_KEY, values[at[0]])
+                            .putInt(Config.RAMADAN_START_YEAR_KEY, season.year).apply();
+                }
+                dialog.dismiss();
+                changed();
+            }
+            return true;
+        });
+        dialog.show();
     }
 
     private static int methodIndex(String key) {
@@ -1167,11 +1544,6 @@ public final class LauncherSettingsActivity extends Activity {
         return choices.contains("columns") || choices.contains("animations")
                 || choices.contains("advanced_effects") || choices.contains(Config.WALLPAPER_MODE_KEY)
                 || choices.contains(Config.BACKGROUND_COLOR_KEY);
-    }
-
-    private static int indexOf(String[] values, String value) {
-        for (int i = 0; i < values.length; i++) if (values[i].equals(value)) return i;
-        return 0;
     }
 
     private void open(Intent intent) {

@@ -5,10 +5,16 @@
 ## What the app can do
 
 - **offline build:** no INTERNET permission. It cannot reach the network.
-- **online build:** HTTPS requests to the ESPN scoreboard, TheSportsDB, Open-Meteo, and RSS feeds you configure — 8-second timeouts, a 768 KB response cap, no redirects followed — plus one release check per tap on *Check for updates* in Launcher settings: an HTTPS GET to `api.github.com` only (one fixed host), 6-second timeouts, a 64 KB response cap, no redirects followed. Nothing is downloaded or installed by itself; the check only reads a version tag and opens the releases page in your browser.
-- No location lookup: the place for prayer times and weather is typed into `config.json`, and no code in the app calls a location API. The manifest does declare `ACCESS_FINE_LOCATION`, because Android 10 and later only let an app read the Wi-Fi network name (shown in the Wi-Fi pill) with it.
+- **online build:** HTTPS requests to the ESPN scoreboard, TheSportsDB, Open-Meteo, and RSS feeds you configure — 8-second timeouts, a 768 KB response cap, no redirects followed, plus the update check and the self-update described below.
+- **Update check (online build):** an HTTPS GET to `api.github.com` for the newest version tag, on *Check for updates* and at most once a day when Home opens (switch in *Launcher settings > System*, on by default). 6-second timeouts, a 64 KB response cap, no redirects followed. Nothing is sent about you or the TV beyond what any HTTPS request carries, and nothing is downloaded by the check.
+- **`REQUEST_INSTALL_PACKAGES` (online build only):** needed so the launcher can hand its own newer APK to the Android installer when you ask. The address is fixed in the code (the release of the tag under `github.com/techdev-lab/homelab-launcher`); redirects are followed only over HTTPS to `github.com` and `*.githubusercontent.com`, five at most; the file is size-capped and kept in the app's private cache; it is refused unless it has the same package name, a higher `versionCode` and the same signing certificate as the installed app. Android asks you to allow the app once and shows its own confirm dialog every time: nothing installs silently. The offline build has neither permission.
+- No location lookup: the place for prayer times and weather is typed into `config.json` or picked from the built-in city list on the TV, and no code in the app calls a location API. The manifest does declare `ACCESS_FINE_LOCATION`, because Android 10 and later only let an app read the Wi-Fi network name (shown in the Wi-Fi pill) with it. In the online build, having a place (either way) starts weather requests to Open-Meteo with its coordinates, unless weather is switched off.
 - `HomeKeyService` and `InputKeyService` are accessibility services limited to key events (`canRequestFilterKeyEvents`, no `canRetrieveWindowContent`). They do not read window content, and every key they do not handle passes through untouched. Both are opt-in: they stay off until you enable them.
 - No analytics, accounts, crash reporting or remote configuration.
+
+## Settings file
+
+`config.json` lives in the app's external files directory, which other apps can write on Android 8 to 10. It is read as untrusted input: 64 KB at most, typed values only, and package, action and component names are checked before anything is started. It can still choose which installed apps and vendor screens the launcher opens. The launcher settings screen cannot be opened by other apps.
 
 ## What the install does to the TV
 

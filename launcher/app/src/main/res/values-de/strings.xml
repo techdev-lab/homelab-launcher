@@ -34,4 +34,297 @@
     <string name="on">Ein</string>
     <string name="off">Aus</string>
     <string name="enable">Aktivieren</string>
+    <string name="tile_menu_open">Öffnen</string>
+    <string name="tile_menu_uninstall">Deinstallieren</string>
+    <string name="tile_menu_uninstall_failed">%1$s lässt sich nicht deinstallieren</string>
+    <string name="vpn">VPN</string>
+    <string name="vpn_off">VPN aus</string>
+    <string name="home_settings">Standard-Startseite wählen</string>
+    <string name="home_settings_help">Wähle deine ursprüngliche Startseite, damit CleanYourTV nicht mehr als Startseite dient, oder CleanYourTV, um zurückzuwechseln. Der ursprüngliche Launcher muss aktiviert sein und dein TV muss eine Startseiten-Auswahl bieten; ist er deaktiviert, zuerst das Wiederherstellungsskript verwenden.</string>
+    <string name="quick_picture">Anzeige</string>
+    <string name="quick_network">Netzwerk</string>
+    <string name="quick_apps">Apps</string>
+    <string name="quick_apps_hint">Wieder aktivieren</string>
+    <string name="home_key_name">Home-Taste</string>
+    <string name="home_key_description">Die Home-Taste der Fernbedienung öffnet diesen Launcher.</string>
+    <string name="weather">Wetter</string>
+    <string name="last_updated">zuletzt aktualisiert %1$s</string>
+    <string name="weather_clear">Klar</string>
+    <string name="weather_partly_cloudy">Teils bewölkt</string>
+    <string name="weather_cloudy">Bewölkt</string>
+    <string name="weather_fog">Nebel</string>
+    <string name="weather_drizzle">Nieselregen</string>
+    <string name="weather_rain">Regen</string>
+    <string name="weather_snow">Schnee</string>
+    <string name="weather_storm">Gewitter</string>
+    <string name="prayer_times">Gebetszeiten</string>
+    <string name="prayer_in">%1$s in</string>
+    <string name="prayer_next">%1$s in %2$s</string>
+    <string name="prayer_now">%1$s-Zeit</string>
+    <string name="prayer_now_big">Jetzt</string>
+    <string name="ramadan">Ramadan</string>
+    <string name="ramadan_day">Ramadan · Tag %1$d</string>
+    <string name="iftar_in">Iftar in</string>
+    <string name="suhoor_ends_in">Sahur endet in</string>
+    <string name="ramadan_times">Sahur endet %1$s\nIftar %2$s</string>
+    <string-array name="prayer_names">
+        <item>Fadschr</item>
+        <item>Sonnenaufgang</item>
+        <item>Dhuhr</item>
+        <item>Asr</item>
+        <item>Maghrib</item>
+        <item>Isha</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Dschumada al-Ula</item>
+        <item>Dschumada al-Akhira</item>
+        <item>Radschab</item>
+        <item>Schaban</item>
+        <item>Ramadan</item>
+        <item>Schawwal</item>
+        <item>Dhu al-Qa\'da</item>
+        <item>Dhu al-Hiddscha</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>So</item>
+        <item>Mo</item>
+        <item>Di</item>
+        <item>Mi</item>
+        <item>Do</item>
+        <item>Fr</item>
+        <item>Sa</item>
+    </string-array>
+    <string name="match_live">● LIVE</string>
+    <string name="news">Nachrichten</string>
+    <string name="favorite_clubs_state">Lieblingsvereine (%1$d von %2$d)</string>
+    <string name="favorite_clubs_hint">Wähle bis zu %1$d Vereine. Die Startseite zeigt für jeden Verein die nächsten zwei Spiele aus jedem Wettbewerb (Liga, Pokal, international), alle %2$d Sekunden eins, in der gewählten Reihenfolge, mit goldenem Stern.</string>
+    <string name="clubs_clear">Leeren (Vereine des Designs verwenden)</string>
+    <string name="clubs_limit">Bis zu %d Vereine. Entferne zuerst einen.</string>
+    <string name="hidden_apps_state">Ausgeblendete Apps (%1$d)</string>
+    <string name="hidden_apps_hint">OK bei einer App blendet sie aus oder wieder ein. Eine ausgeblendete App bleibt installiert und startet weiterhin von überall.</string>
+    <string name="hidden_apps_reset">Liste des Designs verwenden</string>
+    <string name="hidden_apps_row_hidden">%1$s · ausgeblendet</string>
+    <string name="wallpapers_label">Hintergründe</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">Ruhig</string>
+    <string name="wallpapers_mine">Meine Bilder</string>
+    <string name="wallpapers_plain">Einfarbig</string>
+    <string name="wallpapers_hint">HomeLab: Racks, Terminals und Schaltungen. Ruhig: stille Szenen für jedes Zuhause. Kinder: Raketen, Meer, Burgen und Dinosaurier für den Kinder-TV. Sie wechseln alle paar Minuten. Oder wähle eine einfarbige Farbe. Islamisch: die heiligen Moscheen, Ramadan-Nächte und Muster.</string>
+    <string name="wallpapers_kids">Kinder</string>
+    <string name="language_label">Sprache</string>
+    <string name="language_system">TV-Sprache</string>
+    <string name="cards_hint">Schalte jede Karte ein oder aus.</string>
+    <string name="card_prayer">Gebetszeiten</string>
+    <string name="card_weather">Wetter</string>
+    <string name="card_football">Fußball</string>
+    <string name="card_clubs">Meine Vereine</string>
+    <string name="card_ramadan">Ramadan</string>
+    <string name="motion_label">Bewegung</string>
+    <string name="motion_calm">Ruhig</string>
+    <string name="motion_lively">Lebendig</string>
+    <string name="motion_off">Aus</string>
+    <string name="memory_line">Speicher: %1$s</string>
+    <string name="motion_hint">Ruhig: sanfte Übergänge. Lebendig: Kacheln heben sich, Symbole werden größer; das braucht mehr Speicher. Aus: keine Animation, ideal für langsame TVs.</string>
+    <string name="key_filter_label">Fernbedienungstasten</string>
+    <string name="key_filter_on">Ein</string>
+    <string name="key_filter_home">Nur Startseite</string>
+    <string name="key_filter_off">Aus</string>
+    <string name="key_filter_hint">Ein: Die YouTube-Taste, App-Tasten und die Einstellungen-Taste funktionieren. Nur Startseite: Sie funktionieren auf der Startseite, aber nicht in anderen Apps, wo längeres Drücken der Lautstärke sich wiederholt. Aus: Sie funktionieren überall nicht; wähle Nur Startseite oder Aus, wenn längeres Drücken der Lautstärke bei deinem TV nur einmal zählt.</string>
+    <string name="text_size_label">Textgröße</string>
+    <string name="text_size_small">Klein</string>
+    <string name="text_size_medium">Mittel</string>
+    <string name="text_size_large">Groß</string>
+    <string name="text_size_hint">Die Karten auf der Startseite: klein zeigt 5, mittel 4, groß 3. Gibt es mehr, zeigt der letzte Platz abwechselnd die übrigen.</string>
+    <string name="dock_position_label">Dock-Position</string>
+    <string name="dock_position_bottom">Unten</string>
+    <string name="dock_position_side">Seitlich</string>
+    <string name="dock_position_hint">Wo deine Lieblings-Apps sind: in einer Reihe unten oder in einer Spalte seitlich, mit den anderen Apps daneben: rechts im englischen Bildschirm und links im arabischen. Die Spalte fasst etwa vier oder fünf Apps und scrollt bei mehr; die Karten oben haben einen Platz weniger.</string>
+    <string name="dock_style_label">Dock-Stil</string>
+    <string name="dock_style_band">Band</string>
+    <string name="dock_style_floating">Schwebendes Glas</string>
+    <string name="dock_style_hint">Die Fläche hinter deinen Lieblings-Apps. Band ist der flache Look von 2.9; schwebendes Glas ist heller und nimmt die Farbe der markierten App an.</string>
+    <string name="tile_corners_label">Kachelecken</string>
+    <string name="tile_corners_normal">Normal</string>
+    <string name="tile_corners_soft">Weich</string>
+    <string name="tile_corners_hint">Wie rund die App-Kacheln, die Markierung und die Dock-Fläche sind.</string>
+    <string name="clock_style_label">Uhrenstil</string>
+    <string name="clock_style_plain">Schlicht</string>
+    <string name="clock_style_glass">Glas</string>
+    <string name="clock_style_hint">Glas setzt die Zeit auf eine kleine Glaskapsel.</string>
+    <string name="home_look_label">Startseiten-Look</string>
+    <string name="home_look_classic">Klassisch</string>
+    <string name="home_look_scenes">Szenen</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">Klassisch ist die Startseite wie bisher. Szenen zeigt eine Vollbildszene mit großer Uhr hinter den Kacheln. OLED ist reines Schwarz.</string>
+    <string name="scenes_credit">Szenen ist inspiriert von couch-tv von Seagey (MIT).</string>
+    <string name="scenes_label">Szenen</string>
+    <string name="scenes_hint">Welche Szenen der Szenen-Look zeigt. Mindestens eine bleibt an.</string>
+    <string name="scene_night">Nacht</string>
+    <string name="scene_fog">Nebel</string>
+    <string name="scene_golden">Golden</string>
+    <string name="scene_dawn">Morgendämmerung</string>
+    <string name="scene_water">Wasserlinie</string>
+    <string name="scene_seconds_label">Sekunden pro Szene</string>
+    <string name="scene_seconds_value">%1$d s</string>
+    <string name="scene_seconds_hint">Wie lange jede Szene bleibt, bevor die nächste kommt. Wird vom Szenen-Look genutzt.</string>
+    <string name="scene_sun_label">Dem Sonnenstand folgen</string>
+    <string name="scene_sun_hint">Wählt die Szene nach der Tageszeit, mit dem Ort aus den Gebetszeiten; ohne Ort nach der Uhr. Der Wechsel pausiert, solange dies an ist.</string>
+    <string name="scene_scrim_label">Oberer Schatten</string>
+    <string name="scrim_off">Aus</string>
+    <string name="scrim_auto">Automatisch</string>
+    <string name="scrim_on">Ein</string>
+    <string name="scene_scrim_hint">Ein weicher Schatten hinter der Kopfzeile, damit das Datum auf hellen Szenen lesbar bleibt. Automatisch fügt ihn nur bei hellen Szenen hinzu.</string>
+    <string name="digits_label">Ziffern</string>
+    <string name="digits_latin">Lateinisch (0 1 2)</string>
+    <string name="digits_arabic">Arabisch-Indisch</string>
+    <string name="digits_hint">Die Zahlen auf der Startseite und im Bildschirmschoner: Uhr, Datum, Gebetszeiten, Ergebnisse und Temperaturen. Auf dem englischen Bildschirm wird die Uhr in Outfit gezeichnet, das keine arabisch-indischen Ziffern hat; die Schrift des TVs liefert sie.</string>
+    <string name="wallpaper_dim_label">Hintergrund-Abdunklung</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">Wie dunkel der Schleier über einem Hintergrundbild ist. 35 % ist der Standard. Niedriger zeigt mehr vom Bild; höher wirkt ruhiger. Bei einer einfarbigen Farbe ohne Wirkung.</string>
+    <string name="prayer_method_unknown">Unbekannte Berechnungsmethode: %1$s</string>
+    <string name="prayer_method_label">Gebetszeiten</string>
+    <string name="asr_hanafi">Hanafi</string>
+    <string name="asr_maliki">Maliki</string>
+    <string name="asr_shafii">Schafii</string>
+    <string name="asr_hanbali">Hanbali</string>
+    <string name="prayer_method_auto">Automatisch (nach Stadt)</string>
+    <string name="prayer_method_auto_value">Automatisch: %1$s</string>
+    <string name="prayer_method_hint">Wird auf dem TV nach der gewählten Methode berechnet. Eine Methode liefert deren Zeiten, die sich um einige Minuten von einem gedruckten Kalender unterscheiden können; prayer_adjust in config.json verschiebt jede Zeit um Minuten.</string>
+    <string name="hijri_shift_label">Hidschri-Datum</string>
+    <string name="hijri_shift_hint">Tage, die zum Hidschri-Datum addiert werden, für Länder mit Mondsichtung. Es verschiebt auch den Ramadan-Beginn. Wird auf der Startseite und im Bildschirmschoner gezeigt.</string>
+    <string name="prayer_alert_label">Gebetshinweis</string>
+    <string name="prayer_alert_off">Aus</string>
+    <string name="prayer_alert_minutes">%1$d Min.</string>
+    <string name="prayer_alert_hint">Für einige Minuten nach einer Gebetszeit sagt die Gebetskarte, dass es Zeit für dieses Gebet ist. Ohne Ton.</string>
+    <string-array name="prayer_method_names">
+        <item>Umm al-Qura (Mekka)</item>
+        <item>Ägyptische Vermessungsbehörde</item>
+        <item>Golfregion</item>
+        <item>Dubai</item>
+        <item>Katar</item>
+        <item>Kuwait</item>
+        <item>Jordanien</item>
+        <item>Marokko</item>
+        <item>Algerien</item>
+        <item>Tunesien</item>
+        <item>Diyanet (Türkei)</item>
+        <item>Muslimische Weltliga</item>
+        <item>Nordamerika (ISNA)</item>
+        <item>Karatschi</item>
+        <item>Frankreich (12°)</item>
+        <item>Russland</item>
+        <item>Singapur</item>
+        <item>Malaysia (JAKIM)</item>
+        <item>Indonesien (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">Aussehen</string>
+    <string name="settings_section_dock">Dock und Karten</string>
+    <string name="settings_section_prayer">Gebet und Ramadan</string>
+    <string name="settings_section_motion">Bewegung</string>
+    <string name="settings_section_look_hint">Wie der Launcher aussieht: Sprache, Hintergrund, Farben, Ziffern und Uhr.</string>
+    <string name="settings_section_dock_hint">Wo deine Apps und Karten sind und wie groß sie sind.</string>
+    <string name="settings_section_prayer_hint">Wie Gebetszeiten berechnet und angezeigt werden, und das Hidschri-Datum.</string>
+    <string name="settings_section_motion_hint">Wie stark sich der Launcher bewegt.</string>
+    <string name="language_hint">Die Sprache des Launchers. System folgt dem TV.</string>
+    <string name="columns_hint">Wie viele Apps in einer Reihe des App-Rasters stehen.</string>
+    <string name="plain_colour_label">Einfarbig</string>
+    <string name="plain_colour_hint">Eine dunkle Einzelfarbe statt eines Hintergrundbilds.</string>
+    <string name="asr_label">Asr</string>
+    <string name="tv_settings_hint">Öffnet die Einstellungen des TVs selbst.</string>
+    <string name="check_updates">Nach Updates suchen</string>
+    <string name="check_updates_hint">Die Online-Version fragt GitHub nach einer neueren Version und kann sie nach deiner Bestätigung installieren; die Offline-Version öffnet die Release-Seite im Browser.</string>
+    <string name="update_checking">Prüfe…</string>
+    <string name="update_found">Update %1$s verfügbar</string>
+    <string name="update_current">Dies ist die neueste Version</string>
+    <string name="update_none">GitHub nicht erreichbar. Versuche es später erneut.</string>
+    <string name="update_timeout">Die Prüfung dauerte zu lange. Versuche es später erneut.</string>
+    <string name="update_offline_info">Diese Version hat kein Netzwerk. Der Browser öffnet die Release-Seite: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">Ramadan Mubarak</string>
+    <string name="ramadan_last_ten">Letzte zehn Nächte · Tag %1$d</string>
+    <string name="ramadan_start_label">Ramadan-Beginn</string>
+    <string name="ramadan_start_hint">Wenn dein Land einen anderen Tag bekanntgibt, wähle ihn hier: Links und Rechts wählen, OK speichert. Gilt nur für diesen Ramadan.</string>
+    <string name="ramadan_start_auto">Automatisch · %1$s</string>
+    <string name="ramadan_start_picked">Gewählt · %1$s</string>
+    <string name="makkah_live">Mekka live</string>
+    <string name="makkah_live_channel">Saudi Quran TV</string>
+    <string name="makkah_live_no_app">Keine App auf diesem TV kann den Livestream öffnen.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">%1$d Tag bis Ramadan (voraussichtlich)</item>
+        <item quantity="other">%1$d Tage bis Ramadan (voraussichtlich)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">Id al-Fitr in %1$d Tag (voraussichtlich)</item>
+        <item quantity="other">Id al-Fitr in %1$d Tagen (voraussichtlich)</item>
+    </plurals>
+    <string name="card_live">Mekka und Medina live</string>
+    <string name="madinah_live">Medina live</string>
+    <string name="madinah_live_channel">Saudi Sunnah TV</string>
+    <string name="settings_section_system">System</string>
+    <string name="settings_section_system_hint">Fernbedienungstasten, Design, Startseiten-App, TV-Einstellungen und Updates.</string>
+    <string name="settings_choosing">Links und Rechts wählen, OK speichert, Zurück bricht ab.</string>
+    <string name="wallpapers_islamic">Islamisch</string>
+    <string name="city_label">Stadt</string>
+    <string name="city_hint">Für die Gebetszeiten und, in der Online-Version, das Wetter von Open-Meteo. Zeiten werden in der Ortszeit der Stadt angezeigt.</string>
+    <string name="city_from_config">Gespeicherter Ort</string>
+    <string name="city_none">Nicht festgelegt</string>
+    <string name="city_use_config">Standardort</string>
+    <string-array name="region_names">
+        <item>Naher Osten</item>
+        <item>Afrika</item>
+        <item>Europa</item>
+        <item>Asien</item>
+        <item>Amerika</item>
+        <item>Ozeanien</item>
+    </string-array>
+    <string name="update_auto">Automatisch prüfen</string>
+    <string name="update_auto_hint">Einmal am Tag fragt die Online-Version GitHub nach der neuesten Versionsnummer. Nichts wird geladen, bis du es verlangst.</string>
+    <string name="update_notice">Neues Update %1$s</string>
+    <string name="update_dismiss">Schließen</string>
+    <string name="update_permission">Erlaube dieser App zum Aktualisieren die Installation unbekannter Apps und komm dann hierher zurück.</string>
+    <string name="update_permission_button">Berechtigung öffnen</string>
+    <string name="update_permission_missing">Dieser TV hat keine Anzeige für diese Berechtigung. Installiere das Update per adb.</string>
+    <string name="update_downloading">Lade herunter… %1$d%%</string>
+    <string name="update_installing">Warte auf deine Bestätigung…</string>
+    <string name="update_retry">Erneut versuchen</string>
+    <string name="update_cancelled">Das Update wurde abgebrochen.</string>
+    <string name="update_err_download">Der Download ist fehlgeschlagen. Prüfe das Netzwerk und versuche es erneut.</string>
+    <string name="update_err_size">Die heruntergeladene Datei ist größer als erwartet.</string>
+    <string name="update_err_space">Nicht genug freier Speicher auf diesem TV.</string>
+    <string name="update_err_file">Die heruntergeladene Datei ist kein gültiges Update.</string>
+    <string name="update_err_older">Die heruntergeladene Datei ist nicht neuer als diese Version.</string>
+    <string name="update_err_signer">Die heruntergeladene Datei ist mit einem anderen Schlüssel signiert und wurde nicht installiert.</string>
+    <string name="update_err_install">Android konnte das Update nicht installieren.</string>
+    <string name="hijri_era">n. H.</string>
+    <string name="settings_section_saver">Bildschirmschoner</string>
+    <string name="settings_section_saver_hint">Der Bildschirmschoner: Aussehen und Farben. Zuerst tvhome als Bildschirmschoner des Fernsehers wählen (siehe Installationsanleitung).</string>
+    <string name="saver_face_label">Aussehen</string>
+    <string name="saver_face_hint">Klassisch ist die gleitende Uhr. OK öffnet die Liste.</string>
+    <string name="saver_face_classic">Klassisch</string>
+    <string name="saver_face_digital">Große Digitaluhr</string>
+    <string name="saver_face_analog">Runde Zeigeruhr</string>
+    <string name="saver_face_makkah">Haram bei Nacht · Mekka</string>
+    <string name="saver_face_madinah">Haram bei Nacht · Medina</string>
+    <string name="saver_face_lanterns">Ramadan-Laternen</string>
+    <string name="saver_palette_label">Farben</string>
+    <string name="saver_palette_hint">Für die große Digitaluhr und die Zeigeruhr.</string>
+    <string name="saver_palette_night">Nacht und Gold</string>
+    <string name="saver_palette_emerald">Smaragd</string>
+    <string name="saver_palette_cream">Warmes Creme</string>
+    <string name="saver_rotate_label">Aussehen wechseln</string>
+    <string name="saver_rotate_hint">Wechselt alle 10 Minuten. Klassisch ist nicht dabei.</string>
+    <string name="saver_preview">Jetzt ansehen</string>
+    <string name="saver_preview_hint">Zeigt den Bildschirmschoner im Vollbild. Zurück schließt ihn.</string>
+    <string name="ramadan_days_title">Tage bis Ramadan</string>
+    <string name="ramadan_expected_on">Voraussichtlich %1$s</string>
+    <string name="eid_greeting">Gesegnetes Eid al-Fitr</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="one">Tag</item>
+        <item quantity="other">Tage</item>
+    </plurals>
+    <string name="licenses">Lizenzen</string>
+    <string name="licenses_hint">Open-Source-Lizenzen und Danksagungen</string>
 </resources>

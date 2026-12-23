@@ -108,5 +108,37 @@ RunRel 'S9 apksigner path does not exist' 'good' (RelArgs $apk (Join-Path $relDi
 $apk = MakeApk
 RunRel 'S10 -Apk is a directory' 'good' (RelArgs $relDir $relSigner) { param($o, $c) $c -eq 5 -and $o -match 'FAIL input' }
 
+# Apply-TvhomeKit.ps1 -Rollback: a fake backup under a TEMP profile, so real backups are never read.
+$kitScript = Join-Path (Split-Path $here -Parent) 'Apply-TvhomeKit.ps1'
+$kitHome = Join-Path $env:TEMP 'fake-kit-profile'
+$onTv = 'EB7A2A80' + ('0' * 56)   # the APK hash the fake TV starts with
+function RunKit([string]$name, [string]$mode, [string]$backupHash, [string[]]$argList, [scriptblock]$expect) {
+    Remove-Item $state, $log -ErrorAction SilentlyContinue
+    Remove-Item $kitHome -Recurse -Force -ErrorAction SilentlyContinue
+    $bk = Join-Path $kitHome '.homelab-launcher\state\backup_kit_tv_20260101-000000'
+    New-Item -ItemType Directory -Force $bk | Out-Null
+    Set-Content (Join-Path $bk 'base.apk') 'x' -Encoding ascii
+    Set-Content (Join-Path $bk 'config.json') '{}' -Encoding ascii
+    Set-Content (Join-Path $bk 'before.txt') @("apk_sha256=$backupHash", 'screensaver_components=null', 'enabled_accessibility_services=null', 'accessibility_enabled=0') -Encoding ascii
+    @{ enabled = @(); home = 'com.gathin.tvhome'; apk = $onTv; a11y = 'null'; a11y_on = '0'; files = $true; deadman = $false; cancel = $false } | ConvertTo-Json | Set-Content $state -Encoding ascii
+    $env:FAKE_MODE = $mode
+    $saved = $env:USERPROFILE; $env:USERPROFILE = $kitHome
+    $o = (& powershell -NoProfile -ExecutionPolicy Bypass -File $kitScript -KitDir $kitHome -Alias tv -Rollback @argList 2>&1 | Out-String)
+    $code = $LASTEXITCODE; $env:USERPROFILE = $saved
+    $calls = if (Test-Path $log) { Get-Content $log } else { @() }
+    $writes = @($calls | Where-Object { $_ -match ' install | push |force-stop|input keyevent|settings (put|delete)' })
+    $okk = & $expect $o $writes $code
+    if ($okk) { $script:pass++ } else { $script:fail++ }
+    "{0}  {1}" -f $(if ($okk) { 'PASS' } else { 'FAIL' }), $name
+}
+$yes = @('-ConfirmText', 'CONFIRM ROLLBACK tv')
+RunKit 'K1 kit rollback: refused downgrade stops, nothing else changed' 'downgrade' ('AB' * 32) $yes {
+    param($o, $w, $c) $c -ne 0 -and $o -notmatch 'Done\.' -and $w.Count -eq 1 -and $w[0] -match ' install ' }
+RunKit 'K2 kit rollback: install accepted, config and settings put back' 'normal' '3E5C3ADC93CF4B870931F3692231A095EBDB537837BBD5CF5547C4BAC2DED595' $yes {
+    param($o, $w, $c) $c -eq 0 -and $o -match 'Done\.' -and @($w -match ' install ').Count -eq 1 -and @($w -match ' push ').Count -eq 1 }
+RunKit 'K3 kit rollback: TV already has the backup APK, no install' 'normal' $onTv $yes {
+    param($o, $w, $c) $c -eq 0 -and $o -match 'Done\.' -and @($w -match ' install ').Count -eq 0 -and @($w -match ' push ').Count -eq 1 }
+RunKit 'K4 kit rollback dry run changes nothing' 'normal' ('AB' * 32) @() { param($o, $w, $c) $w.Count -eq 0 -and $o -match 'Dry run' }
+
 "`n$pass passed, $fail failed"
 if ($fail -gt 0) { exit 1 }

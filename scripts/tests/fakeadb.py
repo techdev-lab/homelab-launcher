@@ -45,6 +45,8 @@ if cmd == "get-state":
 if cmd == "push":
     out("1 file pushed"); sys.exit(0)
 if cmd == "install":
+    if mode == "downgrade":
+        out("Failure [INSTALL_FAILED_VERSION_DOWNGRADE]"); sys.exit(1)
     if "-r" in args:
         st["apk"] = PINNED
         st["a11y_on"] = "0"
@@ -54,7 +56,7 @@ if cmd != "shell":
     sys.exit(0)
 
 c = " ".join(args[1:])
-if c.startswith("pm list packages -e"):
+if c.startswith("pm list packages -e") or c.startswith("pm list packages --user 0 -e"):
     for p in (LX, SW):
         if p in c and p in st["enabled"]:
             out("package:" + p)

@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Beranda</string>
+    <string name="inputs">Input</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="settings">Pengaturan</string>
+    <string name="connected">Terhubung</string>
+    <string name="standby">Siaga</string>
+    <string name="not_connected">Tidak ada perangkat</string>
+    <string name="live_tv">TV langsung</string>
+    <string name="no_inputs">Tidak ada input ditemukan</string>
+    <string name="good_morning">Selamat pagi</string>
+    <string name="good_afternoon">Selamat siang</string>
+    <string name="good_evening">Selamat sore</string>
+    <string name="good_night">Selamat malam</string>
+    <string name="ethernet">Ethernet</string>
+    <string name="offline">Luring</string>
+    <string name="not_available">Tidak tersedia di TV ini</string>
+    <string name="cant_open">Tidak dapat membuka %1$s</string>
+    <string name="tile_menu_open">Buka</string>
+    <string name="tile_menu_uninstall">Copot pemasangan</string>
+    <string name="tile_menu_uninstall_failed">Tidak dapat mencopot %1$s</string>
+    <string name="date_format">EEEE  d MMMM</string>
+    <!-- Date next to the clock on Home; a locale can split it over two lines with \n. -->
+    <string name="date_format_home" translatable="false">@string/date_format</string>
+    <string name="dream_name">Jam</string>
+    <string name="vpn">VPN</string>
+    <string name="vpn_off">VPN mati</string>
+    <string name="home_settings">Pilih beranda default</string>
+    <string name="home_settings_help">Pilih beranda asli untuk berhenti memakai CleanYourTV sebagai Beranda, atau CleanYourTV untuk kembali. Launcher asli harus aktif dan TV harus menyediakan pemilih beranda; jalankan skrip pemulihan dulu jika sebelumnya dinonaktifkan.</string>
+    <string name="launcher_settings">Pengaturan launcher</string>
+    <string name="columns_label">Aplikasi per baris</string>
+    <string name="animations_state">Animasi: %1$s</string>
+    <string name="advanced_effects">Efek lanjutan</string>
+    <string name="advanced_effects_state">Efek lanjutan: %1$s</string>
+    <string name="advanced_effects_warning">Menambahkan ubin yang terangkat, zoom ikon, dan transisi warna halus. Dapat menambah pemakaian memori; perbedaannya bergantung pada TV Anda.</string>
+    <string name="follow_theme">Ikuti tema (atur ulang pilihan di TV)</string>
+    <string name="follow_theme_hint">Memakai tema saat ini atau pengaturan tata letak dan gerakan bawaan. Mengirim atau mengatur ulang tema juga menghapus pilihan Anda di TV.</string>
+    <string name="tv_settings">Pengaturan sistem TV</string>
+    <string name="quick_picture">Tampilan</string>
+    <string name="quick_network">Jaringan</string>
+    <string name="quick_apps">Aplikasi</string>
+    <string name="quick_apps_hint">Aktifkan lagi</string>
+    <string name="on">Aktif</string>
+    <string name="off">Mati</string>
+    <string name="enable">Aktifkan</string>
+    <string name="input_key_service_description">Membuka pengganti input saat tombol Input pada remote ditekan.</string>
+    <string name="home_key_name">Tombol Beranda</string>
+    <string name="home_key_description">Membuat tombol Beranda pada remote membuka launcher ini.</string>
+    <string name="weather">Cuaca</string>
+    <string name="last_updated">diperbarui %1$s</string>
+    <string name="weather_clear">Cerah</string>
+    <string name="weather_partly_cloudy">Sebagian berawan</string>
+    <string name="weather_cloudy">Berawan</string>
+    <string name="weather_fog">Kabut</string>
+    <string name="weather_drizzle">Gerimis</string>
+    <string name="weather_rain">Hujan</string>
+    <string name="weather_snow">Salju</string>
+    <string name="weather_storm">Badai petir</string>
+    <string name="prayer_times">Waktu salat</string>
+    <string name="prayer_in">Menuju %1$s</string>
+    <string name="prayer_next">%1$s dalam %2$s</string>
+    <string name="prayer_now">Waktu %1$s</string>
+    <string name="prayer_now_big">Sekarang</string>
+    <string name="ramadan">Ramadan</string>
+    <string name="ramadan_day">Ramadan · hari ke-%1$d</string>
+    <string name="iftar_in">Berbuka dalam</string>
+    <string name="suhoor_ends_in">Sahur berakhir dalam</string>
+    <string name="ramadan_times">Sahur berakhir %1$s\nBerbuka %2$s</string>
+    <string-array name="prayer_names">
+        <item>Subuh</item>
+        <item>Terbit</item>
+        <item>Zuhur</item>
+        <item>Asar</item>
+        <item>Magrib</item>
+        <item>Isya</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharam</item>
+        <item>Safar</item>
+        <item>Rabiulawal</item>
+        <item>Rabiulakhir</item>
+        <item>Jumadilawal</item>
+        <item>Jumadilakhir</item>
+        <item>Rajab</item>
+        <item>Syakban</item>
+        <item>Ramadan</item>
+        <item>Syawal</item>
+        <item>Zulkaidah</item>
+        <item>Zulhijah</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>Min</item>
+        <item>Sen</item>
+        <item>Sel</item>
+        <item>Rab</item>
+        <item>Kam</item>
+        <item>Jum</item>
+        <item>Sab</item>
+    </string-array>
+    <string name="match_live">● LANGSUNG</string>
+    <string name="news">Berita</string>
+    <string name="favorite_clubs_state">Klub favorit (%1$d dari %2$d)</string>
+    <string name="favorite_clubs_hint">Pilih hingga %1$d klub. Beranda menampilkan dua pertandingan berikutnya tiap klub di kompetisi mana pun (liga, piala, antarbenua), satu setiap %2$d detik, sesuai urutan pilihan Anda, dengan bintang emas.</string>
+    <string name="clubs_clear">Hapus (pakai klub dari tema)</string>
+    <string name="clubs_limit">Maksimal %d klub. Hapus salah satu dulu.</string>
+    <string name="hidden_apps_state">Aplikasi tersembunyi (%1$d)</string>
+    <string name="hidden_apps_hint">OK pada aplikasi akan menyembunyikannya atau menampilkannya kembali. Aplikasi tersembunyi tetap terpasang dan masih bisa dibuka dari tempat lain.</string>
+    <string name="hidden_apps_reset">Pakai daftar dari tema</string>
+    <string name="hidden_apps_row_hidden">%1$s · tersembunyi</string>
+    <string name="wallpapers_label">Wallpaper</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">Tenang</string>
+    <string name="wallpapers_mine">Foto saya</string>
+    <string name="wallpapers_plain">Polos</string>
+    <string name="wallpapers_hint">HomeLab: rak server, terminal, dan sirkuit. Tenang: pemandangan damai untuk rumah mana pun. Anak-anak: roket, laut, kastil, dan dinosaurus untuk TV anak. Gambar berganti setiap beberapa menit. Atau pilih warna polos. Islami: Dua Masjid Suci, malam Ramadan, dan pola.</string>
+    <string name="wallpapers_kids">Anak-anak</string>
+    <string name="language_label">Bahasa</string>
+    <string name="language_system">Bahasa TV</string>
+    <string name="cards_hint">Aktifkan atau nonaktifkan tiap kartu.</string>
+    <string name="card_prayer">Waktu salat</string>
+    <string name="card_weather">Cuaca</string>
+    <string name="card_football">Sepak bola</string>
+    <string name="card_clubs">Klub saya</string>
+    <string name="card_ramadan">Ramadan</string>
+    <string name="motion_label">Gerakan</string>
+    <string name="motion_calm">Tenang</string>
+    <string name="motion_lively">Hidup</string>
+    <string name="motion_off">Mati</string>
+    <string name="memory_line">Memori: %1$s</string>
+    <string name="motion_hint">Tenang: pudar lembut. Hidup: ubin terangkat dan ikon membesar, memakai lebih banyak memori. Mati: tanpa animasi, terbaik untuk TV lambat.</string>
+    <string name="key_filter_label">Tombol remote</string>
+    <string name="key_filter_on">Aktif</string>
+    <string name="key_filter_home">Hanya layar beranda</string>
+    <string name="key_filter_off">Mati</string>
+    <string name="key_filter_hint">Aktif: tombol YouTube, tombol aplikasi, dan tombol Pengaturan berfungsi. Hanya layar beranda: berfungsi di beranda tetapi tidak di dalam aplikasi lain, tempat menahan Volume akan mengulang. Mati: berhenti di semua tempat; pilih Hanya layar beranda atau Mati jika menahan Volume hanya naik-turun sekali di TV Anda.</string>
+    <string-array name="plain_colour_names" translatable="false">
+        <item>Black</item>
+        <item>Navy</item>
+        <item>Teal</item>
+        <item>Forest</item>
+        <item>Burgundy</item>
+        <item>Graphite</item>
+    </string-array>
+    <string name="text_size_label">Ukuran teks</string>
+    <string name="text_size_small">Kecil</string>
+    <string name="text_size_medium">Sedang</string>
+    <string name="text_size_large">Besar</string>
+    <string name="text_size_hint">Kartu di layar beranda: kecil menampilkan 5, sedang 4, besar 3. Jika lebih banyak, tempat terakhir menampilkan sisanya secara bergiliran.</string>
+    <string name="dock_position_label">Posisi dok</string>
+    <string name="dock_position_bottom">Bawah</string>
+    <string name="dock_position_side">Samping</string>
+    <string name="dock_position_hint">Tempat aplikasi favorit Anda: sebaris di bawah, atau sekolom di samping dengan aplikasi lain di sebelahnya: di kanan pada layar Inggris dan di kiri pada layar Arab. Kolom muat sekitar empat atau lima aplikasi dan bisa digulir; kartu di atas mendapat satu tempat lebih sedikit.</string>
+    <string name="dock_style_label">Gaya dok</string>
+    <string name="dock_style_band">Pita</string>
+    <string name="dock_style_floating">Kaca mengambang</string>
+    <string name="dock_style_hint">Plat di belakang aplikasi favorit. Pita adalah tampilan datar 2.9; kaca mengambang lebih ringan dan mengikuti warna aplikasi yang difokus.</string>
+    <string name="tile_corners_label">Sudut ubin</string>
+    <string name="tile_corners_normal">Normal</string>
+    <string name="tile_corners_soft">Lembut</string>
+    <string name="tile_corners_hint">Seberapa bulat ubin aplikasi, sorotan, dan plat dok.</string>
+    <string name="clock_style_label">Gaya jam</string>
+    <string name="clock_style_plain">Polos</string>
+    <string name="clock_style_glass">Kaca</string>
+    <string name="clock_style_hint">Kaca menaruh waktu di kapsul kaca kecil.</string>
+    <string name="home_look_label">Tampilan beranda</string>
+    <string name="home_look_classic">Klasik</string>
+    <string name="home_look_scenes">Pemandangan</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">Klasik adalah beranda seperti sebelumnya. Pemandangan menampilkan adegan layar penuh dengan jam besar di belakang ubin. OLED berwarna hitam polos.</string>
+    <string name="scenes_credit">Pemandangan terinspirasi dari couch-tv oleh Seagey (MIT).</string>
+    <string name="scenes_label">Pemandangan</string>
+    <string name="scenes_hint">Pemandangan mana yang ditampilkan pada tampilan Pemandangan. Minimal satu tetap aktif.</string>
+    <string name="scene_night">Malam</string>
+    <string name="scene_fog">Kabut</string>
+    <string name="scene_golden">Keemasan</string>
+    <string name="scene_dawn">Fajar</string>
+    <string name="scene_water">Garis air</string>
+    <string name="scene_seconds_label">Detik per pemandangan</string>
+    <string name="scene_seconds_value">%1$d dtk</string>
+    <string name="scene_seconds_hint">Berapa lama tiap pemandangan tampil sebelum berganti. Dipakai oleh tampilan Pemandangan.</string>
+    <string name="scene_sun_label">Ikuti matahari</string>
+    <string name="scene_sun_hint">Memilih pemandangan dari waktu siang, memakai lokasi yang diatur untuk waktu salat; tanpa lokasi memakai jam. Rotasi berhenti selama ini aktif.</string>
+    <string name="scene_scrim_label">Bayangan atas</string>
+    <string name="scrim_off">Mati</string>
+    <string name="scrim_auto">Otomatis</string>
+    <string name="scrim_on">Aktif</string>
+    <string name="scene_scrim_hint">Bayangan lembut di belakang header agar tanggal tetap terbaca pada pemandangan terang. Otomatis hanya menambahkannya pada pemandangan terang.</string>
+    <string name="digits_label">Angka</string>
+    <string name="digits_latin">Latin (0 1 2)</string>
+    <string name="digits_arabic">Arab-Hindi</string>
+    <string name="digits_hint">Angka pada layar beranda dan screensaver: jam, tanggal, waktu salat, skor, dan suhu. Pada layar Inggris, jam memakai font Outfit yang tidak punya angka Arab-Hindi, jadi font TV yang menyediakannya.</string>
+    <string name="wallpaper_dim_label">Redup wallpaper</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">Seberapa gelap tirai di atas gambar wallpaper. Bawaan 35%. Lebih rendah menampilkan lebih banyak gambar; lebih tinggi lebih tenang. Tidak berpengaruh dengan warna polos.</string>
+    <string name="prayer_method_unknown">Metode waktu salat tidak dikenal: %1$s</string>
+    <string name="prayer_method_label">Waktu salat</string>
+    <string name="asr_hanafi">Hanafi</string>
+    <string name="asr_maliki">Maliki</string>
+    <string name="asr_shafii">Syafi\'i</string>
+    <string name="asr_hanbali">Hambali</string>
+    <string name="prayer_method_auto">Otomatis (menurut kota)</string>
+    <string name="prayer_method_auto_value">Otomatis: %1$s</string>
+    <string name="prayer_method_hint">Dihitung di TV sesuai metode yang Anda pilih. Metode memberi waktu yang bisa beda beberapa menit dari kalender cetak; prayer_adjust di config.json menggeser tiap waktu dalam menit.</string>
+    <string name="hijri_shift_label">Tanggal Hijriah</string>
+    <string name="hijri_shift_hint">Hari ditambahkan ke tanggal Hijriah, untuk negara yang mengikuti rukyat. Ini juga menggeser awal Ramadan. Ditampilkan di layar beranda dan screensaver.</string>
+    <string name="prayer_alert_label">Peringatan salat</string>
+    <string name="prayer_alert_off">Mati</string>
+    <string name="prayer_alert_minutes">%1$d menit</string>
+    <string name="prayer_alert_hint">Selama beberapa menit setelah waktu salat, kartu salat menyatakan sudah waktunya salat itu. Tanpa suara.</string>
+    <string-array name="prayer_method_names">
+        <item>Umm al-Qura (Makkah)</item>
+        <item>Badan Survei Umum Mesir</item>
+        <item>Kawasan Teluk</item>
+        <item>Dubai</item>
+        <item>Qatar</item>
+        <item>Kuwait</item>
+        <item>Yordania</item>
+        <item>Maroko</item>
+        <item>Aljazair</item>
+        <item>Tunisia</item>
+        <item>Turki (Diyanet)</item>
+        <item>Liga Muslim Dunia</item>
+        <item>Amerika Utara (ISNA)</item>
+        <item>Karachi</item>
+        <item>Prancis (12°)</item>
+        <item>Rusia</item>
+        <item>Singapura</item>
+        <item>Malaysia (JAKIM)</item>
+        <item>Indonesia (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">Tampilan</string>
+    <string name="settings_section_dock">Dok dan kartu</string>
+    <string name="settings_section_prayer">Salat dan Ramadan</string>
+    <string name="settings_section_motion">Gerakan</string>
+    <string name="settings_section_look_hint">Tampilan launcher: bahasa, wallpaper, warna, angka, dan jam.</string>
+    <string name="settings_section_dock_hint">Letak dan ukuran aplikasi serta kartu Anda.</string>
+    <string name="settings_section_prayer_hint">Cara waktu salat dihitung dan ditampilkan, serta tanggal Hijriah.</string>
+    <string name="settings_section_motion_hint">Seberapa banyak launcher bergerak.</string>
+    <string name="language_hint">Bahasa launcher. Sistem mengikuti TV.</string>
+    <string name="columns_hint">Berapa aplikasi dalam satu baris kisi aplikasi.</string>
+    <string name="plain_colour_label">Warna polos</string>
+    <string name="plain_colour_hint">Warna gelap polos sebagai pengganti gambar wallpaper.</string>
+    <string name="asr_label">Asar</string>
+    <string name="tv_settings_hint">Membuka pengaturan TV itu sendiri.</string>
+    <string name="check_updates">Periksa pembaruan</string>
+    <string name="check_updates_hint">Versi daring meminta rilis baru ke GitHub dan bisa memasangnya setelah Anda konfirmasi; versi luring membuka halaman rilis di browser.</string>
+    <string name="update_checking">Memeriksa…</string>
+    <string name="update_found">Pembaruan %1$s tersedia</string>
+    <string name="update_current">Ini rilis terbaru</string>
+    <string name="update_none">Tidak dapat menghubungi GitHub. Coba lagi nanti.</string>
+    <string name="update_timeout">Pemeriksaan terlalu lama. Coba lagi nanti.</string>
+    <string name="update_offline_info">Versi ini tidak punya jaringan. Browser membuka halaman rilis: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">Ramadan Mubarak</string>
+    <string name="ramadan_last_ten">Sepuluh malam terakhir · hari ke-%1$d</string>
+    <string name="ramadan_start_label">Awal Ramadan</string>
+    <string name="ramadan_start_hint">Jika negara Anda mengumumkan hari lain, pilih di sini: Kiri dan Kanan untuk memilih, OK untuk menyimpan. Hanya berlaku untuk Ramadan ini.</string>
+    <string name="ramadan_start_auto">Otomatis · %1$s</string>
+    <string name="ramadan_start_picked">Dipilih · %1$s</string>
+    <string name="makkah_live">Makkah langsung</string>
+    <string name="makkah_live_channel">TV Quran Saudi</string>
+    <string name="makkah_live_no_app">Tidak ada aplikasi di TV ini yang bisa membuka siaran langsung.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">%1$d hari menuju Ramadan (perkiraan)</item>
+        <item quantity="other">%1$d hari menuju Ramadan (perkiraan)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">Idulfitri dalam %1$d hari (perkiraan)</item>
+        <item quantity="other">Idulfitri dalam %1$d hari (perkiraan)</item>
+    </plurals>
+    <string name="card_live">Makkah dan Madinah langsung</string>
+    <string name="madinah_live">Madinah langsung</string>
+    <string name="madinah_live_channel">TV Sunnah Saudi</string>
+    <string name="settings_section_system">Sistem</string>
+    <string name="settings_section_system_hint">Tombol remote, tema, aplikasi beranda, pengaturan TV, dan pembaruan.</string>
+    <string name="settings_choosing">Kiri dan Kanan untuk memilih, OK untuk menyimpan, Kembali untuk membatalkan.</string>
+    <string name="wallpapers_islamic">Islami</string>
+    <string name="city_label">Kota</string>
+    <string name="city_hint">Untuk waktu salat dan, di versi daring, cuaca dari Open-Meteo. Waktu ditampilkan menurut waktu setempat kota.</string>
+    <string name="city_from_config">Lokasi tersimpan</string>
+    <string name="city_none">Belum diatur</string>
+    <string name="city_use_config">Lokasi default</string>
+    <string-array name="region_names">
+        <item>Timur Tengah</item>
+        <item>Afrika</item>
+        <item>Eropa</item>
+        <item>Asia</item>
+        <item>Amerika</item>
+        <item>Oseania</item>
+    </string-array>
+    <string name="update_auto">Periksa otomatis</string>
+    <string name="update_auto_hint">Sekali sehari versi daring meminta nomor versi terbaru ke GitHub. Tidak ada yang diunduh sampai Anda memintanya.</string>
+    <string name="update_notice">Pembaruan baru %1$s</string>
+    <string name="update_dismiss">Tutup</string>
+    <string name="update_permission">Untuk memperbarui, izinkan aplikasi ini memasang aplikasi tidak dikenal, lalu kembali ke sini.</string>
+    <string name="update_permission_button">Buka izin</string>
+    <string name="update_permission_missing">TV ini tidak punya layar untuk izin itu. Pasang pembaruan lewat adb.</string>
+    <string name="update_downloading">Mengunduh… %1$d%%</string>
+    <string name="update_installing">Menunggu konfirmasi Anda…</string>
+    <string name="update_retry">Coba lagi</string>
+    <string name="update_cancelled">Pembaruan dibatalkan.</string>
+    <string name="update_err_download">Unduhan gagal. Periksa jaringan dan coba lagi.</string>
+    <string name="update_err_size">File yang diunduh lebih besar dari perkiraan.</string>
+    <string name="update_err_space">Penyimpanan TV tidak cukup.</string>
+    <string name="update_err_file">File yang diunduh bukan pembaruan yang valid.</string>
+    <string name="update_err_older">File yang diunduh tidak lebih baru dari versi ini.</string>
+    <string name="update_err_signer">File yang diunduh ditandatangani dengan kunci lain dan tidak dipasang.</string>
+    <string name="update_err_install">Android tidak dapat memasang pembaruan ini.</string>
+    <string name="hijri_era">H</string>
+    <string name="settings_section_saver">Screensaver</string>
+    <string name="settings_section_saver_hint">Screensaver TV: tampilan dan warnanya. Pilih dulu tvhome sebagai screensaver TV (lihat panduan pemasangan).</string>
+    <string name="saver_face_label">Tampilan</string>
+    <string name="saver_face_hint">Klasik adalah jam yang bergeser. OK membuka daftar.</string>
+    <string name="saver_face_classic">Klasik</string>
+    <string name="saver_face_digital">Digital besar</string>
+    <string name="saver_face_analog">Analog bulat</string>
+    <string name="saver_face_makkah">Malam di Haram · Makkah</string>
+    <string name="saver_face_madinah">Malam di Haram · Madinah</string>
+    <string name="saver_face_lanterns">Lentera Ramadan</string>
+    <string name="saver_palette_label">Warna</string>
+    <string name="saver_palette_hint">Untuk tampilan digital besar dan analog bulat.</string>
+    <string name="saver_palette_night">Malam dan emas</string>
+    <string name="saver_palette_emerald">Zamrud</string>
+    <string name="saver_palette_cream">Krem hangat</string>
+    <string name="saver_rotate_label">Ganti tampilan</string>
+    <string name="saver_rotate_hint">Mengganti tampilan setiap 10 menit. Klasik tidak termasuk.</string>
+    <string name="saver_preview">Pratinjau</string>
+    <string name="saver_preview_hint">Menampilkan screensaver layar penuh. Tombol kembali menutupnya.</string>
+    <string name="ramadan_days_title">Menuju Ramadan</string>
+    <string name="ramadan_expected_on">Perkiraan %1$s</string>
+    <string name="eid_greeting">Selamat Idulfitri</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="other">hari</item>
+    </plurals>
+    <string name="licenses">Lisensi</string>
+    <string name="licenses_hint">Lisensi sumber terbuka dan kredit</string>
+</resources>

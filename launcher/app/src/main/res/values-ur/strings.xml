@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ہوم</string>
+    <string name="inputs">ان پٹ</string>
+    <string name="wifi">وائی فائی</string>
+    <string name="settings">ترتیبات</string>
+    <string name="connected">منسلک</string>
+    <string name="standby">اسٹینڈ بائی</string>
+    <string name="not_connected">کوئی ڈیوائس نہیں</string>
+    <string name="live_tv">لائیو ٹی وی</string>
+    <string name="no_inputs">کوئی ان پٹ نہیں ملا</string>
+    <string name="good_morning">صبح بخیر</string>
+    <string name="good_afternoon">سہ پہر بخیر</string>
+    <string name="good_evening">شام بخیر</string>
+    <string name="good_night">شب بخیر</string>
+    <string name="ethernet">ایتھرنیٹ</string>
+    <string name="offline">آف لائن</string>
+    <string name="not_available">اس ٹی وی پر دستیاب نہیں</string>
+    <string name="cant_open">%1$s کھولا نہیں جا سکتا</string>
+    <string name="tile_menu_open">کھولیں</string>
+    <string name="tile_menu_uninstall">ان انسٹال کریں</string>
+    <string name="tile_menu_uninstall_failed">%1$s ان انسٹال نہیں ہو سکی</string>
+    <string name="date_format">EEEE  d MMMM</string>
+    <!-- Date next to the clock on Home; a locale can split it over two lines with \n. -->
+    <string name="date_format_home" translatable="false">@string/date_format</string>
+    <string name="dream_name">گھڑی</string>
+    <string name="vpn">VPN</string>
+    <string name="vpn_off">VPN بند</string>
+    <string name="home_settings">ڈیفالٹ ہوم منتخب کریں</string>
+    <string name="home_settings_help">اصل ہوم منتخب کریں تاکہ CleanYourTV کو ہوم کے طور پر استعمال بند ہو، یا واپس جانے کے لیے CleanYourTV منتخب کریں۔ اصل لانچر فعال ہونا چاہیے اور ٹی وی میں ہوم انتخاب کی اسکرین ہونی چاہیے؛ اگر وہ بند ہو گیا تھا تو پہلے بحالی کا اسکرپٹ چلائیں۔</string>
+    <string name="launcher_settings">لانچر کی ترتیبات</string>
+    <string name="columns_label">ہر قطار میں ایپس</string>
+    <string name="animations_state">حرکت: %1$s</string>
+    <string name="advanced_effects">اعلیٰ اثرات</string>
+    <string name="advanced_effects_state">اعلیٰ اثرات: %1$s</string>
+    <string name="advanced_effects_warning">ٹائل کا اوپر اٹھنا، آئیکن کا زوم اور رنگوں کی ہموار منتقلی شامل کرتا ہے۔ میموری کا استعمال بڑھ سکتا ہے؛ اصل فرق ٹی وی پر منحصر ہے۔</string>
+    <string name="follow_theme">تھیم کی پیروی کریں (ٹی وی کے انتخاب ری سیٹ کریں)</string>
+    <string name="follow_theme_hint">موجودہ تھیم یا اندرونی لے آؤٹ اور حرکت کی ترتیبات استعمال کرتا ہے۔ تھیم بھیجنے یا ری سیٹ کرنے سے ٹی وی پر آپ کے انتخاب بھی صاف ہو جاتے ہیں۔</string>
+    <string name="tv_settings">ٹی وی سسٹم کی ترتیبات</string>
+    <string name="quick_picture">ڈسپلے</string>
+    <string name="quick_network">نیٹ ورک</string>
+    <string name="quick_apps">ایپس</string>
+    <string name="quick_apps_hint">دوبارہ فعال کریں</string>
+    <string name="on">آن</string>
+    <string name="off">آف</string>
+    <string name="enable">فعال کریں</string>
+    <string name="input_key_service_description">ریموٹ کا ان پٹ بٹن دبانے پر ان پٹ تبدیل کرنے والا کھل جاتا ہے۔</string>
+    <string name="home_key_name">ہوم بٹن</string>
+    <string name="home_key_description">ریموٹ کا ہوم بٹن اس لانچر کو کھولتا ہے۔</string>
+    <string name="weather">موسم</string>
+    <string name="last_updated">آخری اپ ڈیٹ %1$s</string>
+    <string name="weather_clear">صاف</string>
+    <string name="weather_partly_cloudy">جزوی بادل</string>
+    <string name="weather_cloudy">ابر آلود</string>
+    <string name="weather_fog">دھند</string>
+    <string name="weather_drizzle">پھوار</string>
+    <string name="weather_rain">بارش</string>
+    <string name="weather_snow">برف</string>
+    <string name="weather_storm">گرج چمک کے ساتھ طوفان</string>
+    <string name="prayer_times">نماز کے اوقات</string>
+    <string name="prayer_in">%1$s میں باقی</string>
+    <string name="prayer_next">%1$s میں %2$s</string>
+    <string name="prayer_now">%1$s کا وقت</string>
+    <string name="prayer_now_big">ابھی</string>
+    <string name="ramadan">رمضان</string>
+    <string name="ramadan_day">رمضان · دن %1$d</string>
+    <string name="iftar_in">افطار میں</string>
+    <string name="suhoor_ends_in">سحری ختم ہونے میں</string>
+    <string name="ramadan_times">سحری ختم %1$s\nافطار %2$s</string>
+    <string-array name="prayer_names">
+        <item>فجر</item>
+        <item>طلوع آفتاب</item>
+        <item>ظہر</item>
+        <item>عصر</item>
+        <item>مغرب</item>
+        <item>عشاء</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>محرم</item>
+        <item>صفر</item>
+        <item>ربیع الاول</item>
+        <item>ربیع الآخر</item>
+        <item>جمادی الاولیٰ</item>
+        <item>جمادی الآخرہ</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوال</item>
+        <item>ذو القعدہ</item>
+        <item>ذو الحجہ</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>اتوار</item>
+        <item>پیر</item>
+        <item>منگل</item>
+        <item>بدھ</item>
+        <item>جمعرات</item>
+        <item>جمعہ</item>
+        <item>ہفتہ</item>
+    </string-array>
+    <string name="match_live">● لائیو</string>
+    <string name="news">خبریں</string>
+    <string name="favorite_clubs_state">پسندیدہ کلب (%1$d میں سے %2$d)</string>
+    <string name="favorite_clubs_hint">زیادہ سے زیادہ %1$d کلب چنیں۔ ہوم اسکرین ہر کلب کے اگلے دو میچ دکھاتی ہے، کسی بھی مقابلے میں (لیگ، کپ، براعظمی)، ہر %2$d سیکنڈ میں ایک، اسی ترتیب سے جو آپ نے چنی، سنہرے ستارے کے ساتھ۔</string>
+    <string name="clubs_clear">صاف کریں (تھیم کے کلب استعمال کریں)</string>
+    <string name="clubs_limit">زیادہ سے زیادہ %d کلب۔ پہلے ایک ہٹائیں۔</string>
+    <string name="hidden_apps_state">چھپی ہوئی ایپس (%1$d)</string>
+    <string name="hidden_apps_hint">کسی ایپ پر OK دبانے سے وہ چھپ جاتی ہے یا دوبارہ دکھائی دیتی ہے۔ چھپی ہوئی ایپ انسٹال رہتی ہے اور کہیں سے بھی کھل سکتی ہے۔</string>
+    <string name="hidden_apps_reset">تھیم کی فہرست استعمال کریں</string>
+    <string name="hidden_apps_row_hidden">%1$s · چھپی ہوئی</string>
+    <string name="wallpapers_label">وال پیپرز</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">پرسکون</string>
+    <string name="wallpapers_mine">میری تصاویر</string>
+    <string name="wallpapers_plain">سادہ</string>
+    <string name="wallpapers_hint">HomeLab: ریک، ٹرمینل اور سرکٹ۔ پرسکون: کسی بھی گھر کے لیے پرسکون مناظر۔ بچے: راکٹ، سمندر، قلعے اور ڈائنوسار۔ وال پیپر ہر چند منٹ بعد بدلتے ہیں۔ یا ایک سادہ رنگ چنیں۔ اسلامی: حرمین شریفین، رمضان کی راتیں اور نقش و نگار۔</string>
+    <string name="wallpapers_kids">بچے</string>
+    <string name="language_label">زبان</string>
+    <string name="language_system">ٹی وی کی زبان</string>
+    <string name="cards_hint">ہر کارڈ کو آن یا آف کریں۔</string>
+    <string name="card_prayer">نماز کے اوقات</string>
+    <string name="card_weather">موسم</string>
+    <string name="card_football">فٹ بال</string>
+    <string name="card_clubs">میرے کلب</string>
+    <string name="card_ramadan">رمضان</string>
+    <string name="motion_label">حرکت</string>
+    <string name="motion_calm">پرسکون</string>
+    <string name="motion_lively">متحرک</string>
+    <string name="motion_off">آف</string>
+    <string name="memory_line">میموری: %1$s</string>
+    <string name="motion_hint">پرسکون: ہلکا فیڈ۔ متحرک: ٹائلیں اوپر اٹھتی ہیں اور آئیکن زوم ہوتے ہیں، جو زیادہ میموری لیتا ہے۔ آف: کوئی حرکت نہیں، سست ٹی وی کے لیے بہترین۔</string>
+    <string name="key_filter_label">ریموٹ کے بٹن</string>
+    <string name="key_filter_on">آن</string>
+    <string name="key_filter_home">صرف ہوم اسکرین</string>
+    <string name="key_filter_off">آف</string>
+    <string name="key_filter_hint">آن: یوٹیوب بٹن، ایپ بٹن اور ترتیبات کا بٹن کام کرتے ہیں۔ صرف ہوم اسکرین: یہ صرف ہوم اسکرین پر کام کرتے ہیں، دوسری ایپس کے اندر نہیں، جہاں والیوم دبائے رکھنے سے بار بار تبدیلی ہوتی ہے۔ آف: یہ ہر جگہ بند ہو جاتے ہیں؛ اگر والیوم دبائے رکھنے سے آپ کے ٹی وی پر صرف ایک بار تبدیلی ہوتی ہے تو صرف ہوم اسکرین یا آف چنیں۔</string>
+    <string-array name="plain_colour_names" translatable="false">
+        <item>Black</item>
+        <item>Navy</item>
+        <item>Teal</item>
+        <item>Forest</item>
+        <item>Burgundy</item>
+        <item>Graphite</item>
+    </string-array>
+    <string name="text_size_label">متن کا سائز</string>
+    <string name="text_size_small">چھوٹا</string>
+    <string name="text_size_medium">درمیانہ</string>
+    <string name="text_size_large">بڑا</string>
+    <string name="text_size_hint">ہوم اسکرین کے کارڈ: چھوٹا میں 5، درمیانہ میں 4، بڑا میں 3 دکھائے جاتے ہیں۔ زیادہ ہوں تو آخری جگہ باری باری باقی دکھاتی ہے۔</string>
+    <string name="dock_position_label">ڈاک کی جگہ</string>
+    <string name="dock_position_bottom">نیچے</string>
+    <string name="dock_position_side">کنارے</string>
+    <string name="dock_position_hint">پسندیدہ ایپس نیچے ایک قطار میں، یا کنارے پر ایک کالم میں، باقی ایپس ساتھ: انگریزی اسکرین پر دائیں اور عربی اسکرین پر بائیں۔ کالم میں تقریباً چار یا پانچ ایپس آتی ہیں اور زیادہ ہوں تو اسکرول ہوتی ہیں؛ اوپر کے کارڈ ایک جگہ کم لیتے ہیں۔</string>
+    <string name="dock_style_label">ڈاک کا انداز</string>
+    <string name="dock_style_band">پٹی</string>
+    <string name="dock_style_floating">تیرتا شیشہ</string>
+    <string name="dock_style_hint">پسندیدہ ایپس کے پیچھے کی پلیٹ۔ پٹی 2.9 کا سادہ انداز ہے؛ تیرتا شیشہ ہلکا ہوتا ہے اور فوکس والی ایپ کا رنگ لیتا ہے۔</string>
+    <string name="tile_corners_label">ٹائل کے کونے</string>
+    <string name="tile_corners_normal">عام</string>
+    <string name="tile_corners_soft">نرم</string>
+    <string name="tile_corners_hint">ایپ ٹائلیں، ہائی لائٹ اور ڈاک پلیٹ کتنی گول ہوں۔</string>
+    <string name="clock_style_label">گھڑی کا انداز</string>
+    <string name="clock_style_plain">سادہ</string>
+    <string name="clock_style_glass">شیشہ</string>
+    <string name="clock_style_hint">شیشہ وقت کو ایک چھوٹے شیشے کے کیپسول میں رکھتا ہے۔</string>
+    <string name="home_look_label">ہوم کی شکل</string>
+    <string name="home_look_classic">کلاسک</string>
+    <string name="home_look_scenes">مناظر</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">کلاسک وہی ہوم ہے جیسا تھا۔ مناظر ٹائلوں کے پیچھے پوری اسکرین کا منظر اور بڑی گھڑی دکھاتے ہیں۔ OLED سادہ سیاہ ہے۔</string>
+    <string name="scenes_credit">مناظر کا خیال couch-tv سے لیا گیا ہے، از Seagey (MIT)۔</string>
+    <string name="scenes_label">مناظر</string>
+    <string name="scenes_hint">مناظر کے انداز میں کون سے مناظر دکھائے جائیں۔ کم از کم ایک فعال رہتا ہے۔</string>
+    <string name="scene_night">رات</string>
+    <string name="scene_fog">دھند</string>
+    <string name="scene_golden">سنہری</string>
+    <string name="scene_dawn">فجر</string>
+    <string name="scene_water">پانی کی سطح</string>
+    <string name="scene_seconds_label">ہر منظر کے سیکنڈ</string>
+    <string name="scene_seconds_value">%1$d سیکنڈ</string>
+    <string name="scene_seconds_hint">ہر منظر اگلے سے پہلے کتنی دیر رہے۔ مناظر کے انداز میں استعمال ہوتا ہے۔</string>
+    <string name="scene_sun_label">سورج کی پیروی کریں</string>
+    <string name="scene_sun_hint">دن کے وقت کے مطابق منظر چنتا ہے، نماز کے اوقات کے لیے مقرر کردہ مقام استعمال کرتے ہوئے؛ مقام نہ ہو تو گھڑی استعمال ہوتی ہے۔ یہ آن ہو تو گردش رک جاتی ہے۔</string>
+    <string name="scene_scrim_label">اوپر کا سایہ</string>
+    <string name="scrim_off">آف</string>
+    <string name="scrim_auto">خودکار</string>
+    <string name="scrim_on">آن</string>
+    <string name="scene_scrim_hint">ہیڈر کے پیچھے ہلکا سایہ تاکہ روشن منظر پر تاریخ پڑھی جا سکے۔ خودکار صرف روشن مناظر پر لگاتا ہے۔</string>
+    <string name="digits_label">ہندسے</string>
+    <string name="digits_latin">لاطینی (0 1 2)</string>
+    <string name="digits_arabic">عربی-ہندی</string>
+    <string name="digits_hint">ہوم اسکرین اور اسکرین سیور کے ہندسے: گھڑی، تاریخیں، نماز کے اوقات، اسکور اور درجہ حرارت۔ انگریزی اسکرین پر گھڑی Outfit فونٹ میں ہے جس میں عربی-ہندی ہندسے نہیں، اس لیے یہ ہندسے ٹی وی کا فونٹ دکھاتا ہے۔</string>
+    <string name="wallpaper_dim_label">وال پیپر کی مدھم روشنی</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">وال پیپر تصویر پر پردہ کتنا گہرا ہو۔ ڈیفالٹ 35% ہے۔ کم مقدار تصویر زیادہ دکھاتی ہے؛ زیادہ مقدار پرسکون۔ سادہ رنگ کے ساتھ اس کا اثر نہیں ہوتا۔</string>
+    <string name="prayer_method_unknown">نماز کا نامعلوم طریقہ: %1$s</string>
+    <string name="prayer_method_label">نماز کے اوقات</string>
+    <string name="asr_hanafi">حنفی</string>
+    <string name="asr_maliki">مالکی</string>
+    <string name="asr_shafii">شافعی</string>
+    <string name="asr_hanbali">حنبلی</string>
+    <string name="prayer_method_auto">خودکار (شہر کے مطابق)</string>
+    <string name="prayer_method_auto_value">خودکار: %1$s</string>
+    <string name="prayer_method_hint">ٹی وی پر آپ کے چنے ہوئے طریقے سے حساب ہوتا ہے۔ ہر طریقے کے اوقات چھپے ہوئے کیلنڈر سے چند منٹ مختلف ہو سکتے ہیں؛ config.json میں prayer_adjust ہر وقت کو منٹوں سے آگے پیچھے کرتا ہے۔</string>
+    <string name="hijri_shift_label">ہجری تاریخ</string>
+    <string name="hijri_shift_hint">ہجری تاریخ میں دن جوڑے جاتے ہیں، ان ملکوں کے لیے جو چاند دیکھ کر فیصلہ کرتے ہیں۔ اس سے رمضان کا آغاز بھی بدلتا ہے۔ ہوم اسکرین اور اسکرین سیور پر دکھائی جاتی ہے۔</string>
+    <string name="prayer_alert_label">نماز کا الرٹ</string>
+    <string name="prayer_alert_off">آف</string>
+    <string name="prayer_alert_minutes">%1$d منٹ</string>
+    <string name="prayer_alert_hint">نماز کے وقت کے بعد چند منٹ تک، نماز کا کارڈ بتاتا ہے کہ اب اس نماز کا وقت ہے۔ آواز نہیں۔</string>
+    <string-array name="prayer_method_names">
+        <item>ام القریٰ (مکہ)</item>
+        <item>مصری ہیئتِ مساحت</item>
+        <item>خلیجی خطہ</item>
+        <item>دبئی</item>
+        <item>قطر</item>
+        <item>کویت</item>
+        <item>اردن</item>
+        <item>مراکش</item>
+        <item>الجزائر</item>
+        <item>تیونس</item>
+        <item>ترکی (دیانت)</item>
+        <item>مسلم ورلڈ لیگ</item>
+        <item>شمالی امریکہ (ISNA)</item>
+        <item>کراچی</item>
+        <item>فرانس (12°)</item>
+        <item>روس</item>
+        <item>سنگاپور</item>
+        <item>ملائیشیا (JAKIM)</item>
+        <item>انڈونیشیا (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">شکل</string>
+    <string name="settings_section_dock">ڈاک اور کارڈ</string>
+    <string name="settings_section_prayer">نماز اور رمضان</string>
+    <string name="settings_section_motion">حرکت</string>
+    <string name="settings_section_look_hint">لانچر کیسا دکھتا ہے: زبان، وال پیپر، رنگ، ہندسے اور گھڑی۔</string>
+    <string name="settings_section_dock_hint">آپ کی ایپس اور کارڈ کہاں ہیں اور ان کا سائز کیا ہے۔</string>
+    <string name="settings_section_prayer_hint">نماز کے اوقات کیسے حساب اور دکھائے جاتے ہیں، اور ہجری تاریخ۔</string>
+    <string name="settings_section_motion_hint">لانچر کتنا حرکت کرے۔</string>
+    <string name="language_hint">لانچر کی زبان۔ سسٹم ٹی وی کی پیروی کرتا ہے۔</string>
+    <string name="columns_hint">ایپ گرڈ کی ایک قطار میں کتنی ایپس ہوں۔</string>
+    <string name="plain_colour_label">سادہ رنگ</string>
+    <string name="plain_colour_hint">وال پیپر تصویر کی جگہ ایک سادہ گہرا رنگ۔</string>
+    <string name="asr_label">عصر</string>
+    <string name="tv_settings_hint">خود ٹی وی کی ترتیبات کھولتا ہے۔</string>
+    <string name="check_updates">اپ ڈیٹ چیک کریں</string>
+    <string name="check_updates_hint">آن لائن ورژن GitHub سے نیا ریلیز پوچھتا ہے اور آپ کی تصدیق پر انسٹال کر سکتا ہے؛ آف لائن ورژن براؤزر میں ریلیز کا صفحہ کھولتا ہے۔</string>
+    <string name="update_checking">چیک ہو رہا ہے…</string>
+    <string name="update_found">نئی اپ ڈیٹ %1$s دستیاب ہے</string>
+    <string name="update_current">یہ سب سے نیا ریلیز ہے</string>
+    <string name="update_none">GitHub تک رسائی نہ ہو سکی۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="update_timeout">چیک میں بہت وقت لگا۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="update_offline_info">اس ورژن میں نیٹ ورک نہیں ہے۔ براؤزر ریلیز کا صفحہ کھولے گا: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">رمضان مبارک</string>
+    <string name="ramadan_last_ten">آخری دس راتیں · دن %1$d</string>
+    <string name="ramadan_start_label">رمضان کا آغاز</string>
+    <string name="ramadan_start_hint">اگر آپ کا ملک کوئی اور دن اعلان کرے تو یہاں چنیں: بائیں اور دائیں سے انتخاب کریں، OK سے محفوظ کریں۔ یہ صرف اس رمضان کے لیے ہے۔</string>
+    <string name="ramadan_start_auto">خودکار · %1$s</string>
+    <string name="ramadan_start_picked">منتخب · %1$s</string>
+    <string name="makkah_live">مکہ لائیو</string>
+    <string name="makkah_live_channel">سعودی قرآن ٹی وی</string>
+    <string name="makkah_live_no_app">اس ٹی وی پر کوئی ایپ لائیو اسٹریم نہیں کھول سکتی۔</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">رمضان میں %1$d دن باقی (متوقع)</item>
+        <item quantity="other">رمضان میں %1$d دن باقی (متوقع)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">عید الفطر میں %1$d دن (متوقع)</item>
+        <item quantity="other">عید الفطر میں %1$d دن (متوقع)</item>
+    </plurals>
+    <string name="card_live">مکہ اور مدینہ لائیو</string>
+    <string name="madinah_live">مدینہ لائیو</string>
+    <string name="madinah_live_channel">سعودی سنت ٹی وی</string>
+    <string name="settings_section_system">سسٹم</string>
+    <string name="settings_section_system_hint">ریموٹ کے بٹن، تھیم، ہوم ایپ، ٹی وی کی ترتیبات اور اپ ڈیٹس۔</string>
+    <string name="settings_choosing">بائیں اور دائیں سے انتخاب، OK سے محفوظ، Back سے منسوخ۔</string>
+    <string name="wallpapers_islamic">اسلامی</string>
+    <string name="city_label">شہر</string>
+    <string name="city_hint">نماز کے اوقات کے لیے، اور آن لائن ورژن میں Open-Meteo سے موسم کے لیے۔ اوقات شہر کے مقامی وقت میں دکھائے جاتے ہیں۔</string>
+    <string name="city_from_config">محفوظ مقام</string>
+    <string name="city_none">مقرر نہیں</string>
+    <string name="city_use_config">طے شدہ مقام</string>
+    <string-array name="region_names">
+        <item>مشرق وسطیٰ</item>
+        <item>افریقہ</item>
+        <item>یورپ</item>
+        <item>ایشیا</item>
+        <item>امریکہ</item>
+        <item>اوشیانیا</item>
+    </string-array>
+    <string name="update_auto">خودکار چیک کریں</string>
+    <string name="update_auto_hint">روزانہ ایک بار آن لائن ورژن GitHub سے نیا ورژن نمبر پوچھتا ہے۔ آپ کے کہے بغیر کچھ ڈاؤن لوڈ نہیں ہوتا۔</string>
+    <string name="update_notice">نئی اپ ڈیٹ %1$s</string>
+    <string name="update_dismiss">بند کریں</string>
+    <string name="update_permission">اپ ڈیٹ کے لیے اس ایپ کو نامعلوم ایپس انسٹال کرنے کی اجازت دیں، پھر یہاں واپس آئیں۔</string>
+    <string name="update_permission_button">اجازت کھولیں</string>
+    <string name="update_permission_missing">اس ٹی وی پر اس اجازت کی اسکرین نہیں ہے۔ اپ ڈیٹ adb سے انسٹال کریں۔</string>
+    <string name="update_downloading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
+    <string name="update_installing">آپ کی تصدیق کا انتظار ہے…</string>
+    <string name="update_retry">دوبارہ کوشش کریں</string>
+    <string name="update_cancelled">اپ ڈیٹ منسوخ ہو گئی۔</string>
+    <string name="update_err_download">ڈاؤن لوڈ ناکام ہوا۔ نیٹ ورک چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="update_err_size">ڈاؤن لوڈ شدہ فائل توقع سے بڑی ہے۔</string>
+    <string name="update_err_space">اس ٹی وی پر کافی خالی جگہ نہیں ہے۔</string>
+    <string name="update_err_file">ڈاؤن لوڈ شدہ فائل درست اپ ڈیٹ نہیں ہے۔</string>
+    <string name="update_err_older">ڈاؤن لوڈ شدہ فائل اس ورژن سے نئی نہیں ہے۔</string>
+    <string name="update_err_signer">ڈاؤن لوڈ شدہ فائل کسی اور کلید سے دستخط شدہ ہے اور انسٹال نہیں ہوئی۔</string>
+    <string name="update_err_install">Android یہ اپ ڈیٹ انسٹال نہیں کر سکا۔</string>
+    <string name="hijri_era">ھ</string>
+    <string name="settings_section_saver">اسکرین سیور</string>
+    <string name="settings_section_saver_hint">اسکرین سیور کی شکل اور رنگ۔ پہلے tvhome کو ٹی وی کا اسکرین سیور منتخب کریں (انسٹال گائیڈ دیکھیں)۔</string>
+    <string name="saver_face_label">انداز</string>
+    <string name="saver_face_hint">کلاسک تیرتی گھڑی ہے۔ OK سے فہرست کھلتی ہے۔</string>
+    <string name="saver_face_classic">کلاسک</string>
+    <string name="saver_face_digital">بڑی ڈیجیٹل</string>
+    <string name="saver_face_analog">گول سوئیوں والی</string>
+    <string name="saver_face_makkah">حرم کی رات · مکہ</string>
+    <string name="saver_face_madinah">حرم کی رات · مدینہ</string>
+    <string name="saver_face_lanterns">رمضان کے فانوس</string>
+    <string name="saver_palette_label">رنگ</string>
+    <string name="saver_palette_hint">بڑی ڈیجیٹل اور سوئیوں والی گھڑی کے لیے۔</string>
+    <string name="saver_palette_night">رات اور سنہری</string>
+    <string name="saver_palette_emerald">زمردی</string>
+    <string name="saver_palette_cream">گرم کریم</string>
+    <string name="saver_rotate_label">انداز بدلتے رہیں</string>
+    <string name="saver_rotate_hint">ہر 10 منٹ بعد انداز بدلتا ہے۔ کلاسک اس میں شامل نہیں۔</string>
+    <string name="saver_preview">ابھی دیکھیں</string>
+    <string name="saver_preview_hint">اسکرین سیور پوری اسکرین پر دکھاتا ہے۔ واپسی کا بٹن بند کرتا ہے۔</string>
+    <string name="ramadan_days_title">رمضان میں باقی</string>
+    <string name="ramadan_expected_on">متوقع %1$s</string>
+    <string name="eid_greeting">عید الفطر مبارک</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="one">دن</item>
+        <item quantity="other">دن</item>
+    </plurals>
+    <string name="licenses">لائسنس</string>
+    <string name="licenses_hint">اوپن سورس لائسنس اور اعتراف</string>
+</resources>

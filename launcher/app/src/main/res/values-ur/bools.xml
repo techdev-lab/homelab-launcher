@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic mirrors the app grid and the menu bar (values-ur/bools.xml is the same), a path GridNavigationTest covers. -->
+<resources>
+    <bool name="rtl_app_grid">true</bool>
+    <bool name="rtl_menu_bar">true</bool>
+    <!-- Dialog titles: right (supportsRtl is off). -->
+    <integer name="dialog_title_gravity">0x05</integer>
+</resources>

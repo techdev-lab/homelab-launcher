@@ -77,9 +77,27 @@ public class PrayerMethodsTest {
         assertEquals(28 * 6, checked);
     }
 
+    /** Added without aladhan reference rows: only their published angles and ids are checked below. */
+    private static final java.util.List<String> NO_REFERENCE =
+            java.util.Arrays.asList("france", "russia", "singapore", "malaysia", "indonesia");
+
+    @Test
+    public void addedMethodsUseTheirAngles() {
+        double[][] want = {{12, 12, 12}, {14, 16, 15}, {11, 20, 18}, {17, 20, 18}, {20, 20, 18}};
+        for (int i = 0; i < want.length; i++) {
+            Prayer.Method m = Prayer.method(NO_REFERENCE.get(i));
+            assertEquals((int) want[i][0], m.aladhanId);
+            assertEquals(want[i][1], m.fajrAngle, 0);
+            assertEquals(want[i][2], m.ishaAngle, 0);
+            double[] t = Prayer.times(2026, 10, 28, 3.139, 101.6869, 8, false, m, Prayer.ASR_STANDARD, null);
+            for (int k = 1; k < 6; k++) assertTrue(m.key, t[k] > t[k - 1]);
+        }
+    }
+
     @Test
     public void everyOfferedMethodIsChecked() {
         for (Prayer.Method m : Prayer.METHODS) {
+            if (NO_REFERENCE.contains(m.key)) continue;
             boolean found = false;
             for (String[] r : ALADHAN) found |= Integer.parseInt(r[4]) == m.aladhanId;
             assertTrue(m.key + " has no reference row", found);
@@ -139,5 +157,55 @@ public class PrayerMethodsTest {
         assertNotNull(Prayer.method("egypt"));
         assertEquals(Prayer.ASR_HANAFI, Prayer.asrFactor("hanafi"));
         assertEquals(Prayer.ASR_STANDARD, Prayer.asrFactor("shafii"));
+    }
+
+    @Test
+    public void madhhabsAndLegacyValues() {
+        assertEquals("shafii", Prayer.madhhab("standard"));
+        assertEquals("hanafi", Prayer.madhhab("hanafi"));
+        assertNull(Prayer.madhhab("jafari"));
+        for (String m : Prayer.MADHHABS) {
+            assertEquals(m, Prayer.madhhab(m));
+            assertEquals(m.equals("hanafi") ? Prayer.ASR_HANAFI : Prayer.ASR_STANDARD, Prayer.asrFactor(m));
+        }
+        assertEquals("shafii", Prayer.madhhabInForce("", "standard", "PK"));
+        assertEquals("maliki", Prayer.madhhabInForce("maliki", "hanafi", "PK"));
+        assertEquals("hanafi", Prayer.madhhabInForce("", "", "TR"));
+        assertEquals("shafii", Prayer.madhhabInForce("", "", ""));
+    }
+
+    @Test
+    public void countryDefaultsAndChoices() {
+        String[][] want = {{"SA", "umm_al_qura"}, {"EG", "egypt"}, {"PK", "karachi"}, {"CA", "isna"}, {"AE", "dubai"},
+                {"BH", "gulf"}, {"LY", "egypt"}, {"MA", "morocco"}, {"FR", "france"}, {"PS", "mwl"}, {"IR", "mwl"},
+                {"IQ", "mwl"}, {"JP", "mwl"}, {"", "umm_al_qura"}};
+        for (String[] w : want) assertEquals(w[0], w[1], Prayer.defaultMethod(w[0], "asia"));
+        assertEquals("egypt", Prayer.defaultMethod("NG", "africa"));
+        assertEquals("tunisia", Prayer.defaultMethod("TN", "africa"));
+        for (String cc : new String[]{"SA", "KW", "QA", "TR", "SG", "MY", "ID", "DZ", "JO", "RU", "OM"}) {
+            assertNotNull(Prayer.method(Prayer.defaultMethod(cc, "asia")));
+        }
+        assertEquals("qatar", Prayer.methodInForce("qatar", "egypt", "PK", "asia"));
+        assertEquals("egypt", Prayer.methodInForce("", "egypt", "PK", "asia"));
+        assertEquals("karachi", Prayer.methodInForce("auto", "egypt", "PK", "asia"));
+        assertEquals("karachi", Prayer.methodInForce("", "", "PK", "asia"));
+        assertEquals("nonsense", Prayer.methodInForce("", "nonsense", "PK", "asia"));
+    }
+
+    @Test
+    public void aCityInAnotherZoneUsesItsOwnClockAndDate() {
+        Interests.Settings s = Interests.Settings.NONE.withZone("Asia/Tokyo");
+        // 2026-10-28 20:30 UTC is already the 29th, 05:30, in Tokyo.
+        long t = java.time.Instant.parse("2026-10-28T20:30:00Z").toEpochMilli();
+        java.util.Calendar c = s.calendar(t);
+        assertEquals(LocalDate.of(2026, 10, 29), s.today(t));
+        assertEquals(9.0, s.offsetHours(c), 0);
+        assertEquals(5.5, s.clockHours(c), 1e-9);
+        // London leaves summer time on 2026-10-25 at 01:00 UTC: just before it, the day's times are already on GMT.
+        Interests.Settings london = Interests.Settings.NONE.withZone("Europe/London");
+        java.util.Calendar early = london.calendar(java.time.Instant.parse("2026-10-25T00:30:00Z").toEpochMilli());
+        assertEquals(0.0, london.offsetHours(early), 0);
+        assertEquals(0.5, london.clockHours(early), 1e-9);
+        assertEquals(java.util.TimeZone.getDefault(), Interests.Settings.NONE.zone());
     }
 }

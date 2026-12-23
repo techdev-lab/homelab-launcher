@@ -1,0 +1,202 @@
+# region	country code	country	country (Arabic)	city	city (Arabic)	latitude	longitude	time zone
+middle_east	SA	Saudi Arabia	السعودية	Makkah	مكة المكرمة	21.4225	39.8262	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Madinah	المدينة المنورة	24.4686	39.6142	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Riyadh	الرياض	24.7136	46.6753	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Jeddah	جدة	21.5433	39.1728	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Dammam	الدمام	26.4207	50.0888	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Al-Ahsa	الأحساء	25.3833	49.5869	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Taif	الطائف	21.2703	40.4158	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Tabuk	تبوك	28.3838	36.5550	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Abha	أبها	18.2164	42.5053	Asia/Riyadh
+middle_east	SA	Saudi Arabia	السعودية	Buraydah	بريدة	26.3260	43.9750	Asia/Riyadh
+middle_east	AE	United Arab Emirates	الإمارات	Abu Dhabi	أبوظبي	24.4539	54.3773	Asia/Dubai
+middle_east	AE	United Arab Emirates	الإمارات	Dubai	دبي	25.2048	55.2708	Asia/Dubai
+middle_east	AE	United Arab Emirates	الإمارات	Sharjah	الشارقة	25.3463	55.4209	Asia/Dubai
+middle_east	AE	United Arab Emirates	الإمارات	Al Ain	العين	24.2075	55.7447	Asia/Dubai
+middle_east	QA	Qatar	قطر	Doha	الدوحة	25.2854	51.5310	Asia/Qatar
+middle_east	KW	Kuwait	الكويت	Kuwait City	مدينة الكويت	29.3759	47.9774	Asia/Kuwait
+middle_east	BH	Bahrain	البحرين	Manama	المنامة	26.2285	50.5860	Asia/Bahrain
+middle_east	OM	Oman	عُمان	Muscat	مسقط	23.5880	58.3829	Asia/Muscat
+middle_east	OM	Oman	عُمان	Salalah	صلالة	17.0151	54.0924	Asia/Muscat
+middle_east	YE	Yemen	اليمن	Sanaa	صنعاء	15.3694	44.1910	Asia/Aden
+middle_east	YE	Yemen	اليمن	Aden	عدن	12.7855	45.0187	Asia/Aden
+middle_east	IQ	Iraq	العراق	Baghdad	بغداد	33.3152	44.3661	Asia/Baghdad
+middle_east	IQ	Iraq	العراق	Basra	البصرة	30.5085	47.7804	Asia/Baghdad
+middle_east	IQ	Iraq	العراق	Mosul	الموصل	36.3400	43.1300	Asia/Baghdad
+middle_east	IQ	Iraq	العراق	Erbil	أربيل	36.1911	44.0092	Asia/Baghdad
+middle_east	JO	Jordan	الأردن	Amman	عمّان	31.9539	35.9106	Asia/Amman
+middle_east	JO	Jordan	الأردن	Irbid	إربد	32.5556	35.8500	Asia/Amman
+middle_east	PS	Palestine	فلسطين	Jerusalem	القدس	31.7683	35.2137	Asia/Hebron
+middle_east	PS	Palestine	فلسطين	Gaza	غزة	31.5017	34.4668	Asia/Gaza
+middle_east	PS	Palestine	فلسطين	Hebron	الخليل	31.5326	35.0998	Asia/Hebron
+middle_east	PS	Palestine	فلسطين	Nablus	نابلس	32.2211	35.2544	Asia/Hebron
+middle_east	LB	Lebanon	لبنان	Beirut	بيروت	33.8938	35.5018	Asia/Beirut
+middle_east	LB	Lebanon	لبنان	Tripoli	طرابلس	34.4367	35.8497	Asia/Beirut
+middle_east	SY	Syria	سوريا	Damascus	دمشق	33.5138	36.2765	Asia/Damascus
+middle_east	SY	Syria	سوريا	Aleppo	حلب	36.2021	37.1343	Asia/Damascus
+middle_east	SY	Syria	سوريا	Homs	حمص	34.7324	36.7137	Asia/Damascus
+middle_east	TR	Turkey	تركيا	Istanbul	إسطنبول	41.0082	28.9784	Europe/Istanbul
+middle_east	TR	Turkey	تركيا	Ankara	أنقرة	39.9334	32.8597	Europe/Istanbul
+middle_east	TR	Turkey	تركيا	Izmir	إزمير	38.4237	27.1428	Europe/Istanbul
+middle_east	TR	Turkey	تركيا	Konya	قونية	37.8746	32.4932	Europe/Istanbul
+middle_east	TR	Turkey	تركيا	Bursa	بورصة	40.1885	29.0610	Europe/Istanbul
+middle_east	IR	Iran	إيران	Tehran	طهران	35.6892	51.3890	Asia/Tehran
+middle_east	IR	Iran	إيران	Mashhad	مشهد	36.2605	59.6168	Asia/Tehran
+africa	EG	Egypt	مصر	Cairo	القاهرة	30.0444	31.2357	Africa/Cairo
+africa	EG	Egypt	مصر	Alexandria	الإسكندرية	31.2001	29.9187	Africa/Cairo
+africa	EG	Egypt	مصر	Giza	الجيزة	30.0131	31.2089	Africa/Cairo
+africa	EG	Egypt	مصر	Mansoura	المنصورة	31.0409	31.3785	Africa/Cairo
+africa	EG	Egypt	مصر	Asyut	أسيوط	27.1809	31.1837	Africa/Cairo
+africa	SD	Sudan	السودان	Khartoum	الخرطوم	15.5007	32.5599	Africa/Khartoum
+africa	SD	Sudan	السودان	Port Sudan	بورتسودان	19.6158	37.2164	Africa/Khartoum
+africa	LY	Libya	ليبيا	Tripoli	طرابلس	32.8872	13.1913	Africa/Tripoli
+africa	LY	Libya	ليبيا	Benghazi	بنغازي	32.1167	20.0667	Africa/Tripoli
+africa	TN	Tunisia	تونس	Tunis	تونس	36.8065	10.1815	Africa/Tunis
+africa	TN	Tunisia	تونس	Sfax	صفاقس	34.7406	10.7603	Africa/Tunis
+africa	DZ	Algeria	الجزائر	Algiers	الجزائر العاصمة	36.7538	3.0588	Africa/Algiers
+africa	DZ	Algeria	الجزائر	Oran	وهران	35.6971	-0.6308	Africa/Algiers
+africa	DZ	Algeria	الجزائر	Constantine	قسنطينة	36.3650	6.6147	Africa/Algiers
+africa	MA	Morocco	المغرب	Rabat	الرباط	34.0209	-6.8416	Africa/Casablanca
+africa	MA	Morocco	المغرب	Casablanca	الدار البيضاء	33.5731	-7.5898	Africa/Casablanca
+africa	MA	Morocco	المغرب	Marrakesh	مراكش	31.6295	-7.9811	Africa/Casablanca
+africa	MA	Morocco	المغرب	Fez	فاس	34.0181	-5.0078	Africa/Casablanca
+africa	MA	Morocco	المغرب	Tangier	طنجة	35.7595	-5.8340	Africa/Casablanca
+africa	MR	Mauritania	موريتانيا	Nouakchott	نواكشوط	18.0735	-15.9582	Africa/Nouakchott
+africa	SO	Somalia	الصومال	Mogadishu	مقديشو	2.0469	45.3182	Africa/Mogadishu
+africa	SO	Somalia	الصومال	Hargeisa	هرجيسا	9.5600	44.0650	Africa/Mogadishu
+africa	DJ	Djibouti	جيبوتي	Djibouti	جيبوتي	11.5721	43.1456	Africa/Djibouti
+africa	NG	Nigeria	نيجيريا	Lagos	لاغوس	6.5244	3.3792	Africa/Lagos
+africa	NG	Nigeria	نيجيريا	Kano	كانو	12.0022	8.5920	Africa/Lagos
+africa	NG	Nigeria	نيجيريا	Abuja	أبوجا	9.0765	7.3986	Africa/Lagos
+africa	SN	Senegal	السنغال	Dakar	داكار	14.7167	-17.4677	Africa/Dakar
+africa	ML	Mali	مالي	Bamako	باماكو	12.6392	-8.0029	Africa/Bamako
+africa	NE	Niger	النيجر	Niamey	نيامي	13.5116	2.1254	Africa/Niamey
+africa	TD	Chad	تشاد	N'Djamena	إنجمينا	12.1348	15.0557	Africa/Ndjamena
+africa	ET	Ethiopia	إثيوبيا	Addis Ababa	أديس أبابا	9.0300	38.7400	Africa/Addis_Ababa
+africa	KE	Kenya	كينيا	Nairobi	نيروبي	-1.2921	36.8219	Africa/Nairobi
+africa	KE	Kenya	كينيا	Mombasa	مومباسا	-4.0435	39.6682	Africa/Nairobi
+africa	TZ	Tanzania	تنزانيا	Dar es Salaam	دار السلام	-6.7924	39.2083	Africa/Dar_es_Salaam
+africa	TZ	Tanzania	تنزانيا	Zanzibar	زنجبار	-6.1659	39.2026	Africa/Dar_es_Salaam
+africa	ZA	South Africa	جنوب أفريقيا	Cape Town	كيب تاون	-33.9249	18.4241	Africa/Johannesburg
+africa	ZA	South Africa	جنوب أفريقيا	Johannesburg	جوهانسبرغ	-26.2041	28.0473	Africa/Johannesburg
+africa	ZA	South Africa	جنوب أفريقيا	Durban	ديربان	-29.8587	31.0218	Africa/Johannesburg
+europe	GB	United Kingdom	المملكة المتحدة	London	لندن	51.5074	-0.1278	Europe/London
+europe	GB	United Kingdom	المملكة المتحدة	Birmingham	برمنغهام	52.4862	-1.8904	Europe/London
+europe	GB	United Kingdom	المملكة المتحدة	Manchester	مانشستر	53.4808	-2.2426	Europe/London
+europe	GB	United Kingdom	المملكة المتحدة	Bradford	برادفورد	53.7960	-1.7594	Europe/London
+europe	GB	United Kingdom	المملكة المتحدة	Glasgow	غلاسكو	55.8642	-4.2518	Europe/London
+europe	IE	Ireland	أيرلندا	Dublin	دبلن	53.3498	-6.2603	Europe/Dublin
+europe	FR	France	فرنسا	Paris	باريس	48.8566	2.3522	Europe/Paris
+europe	FR	France	فرنسا	Marseille	مرسيليا	43.2965	5.3698	Europe/Paris
+europe	FR	France	فرنسا	Lyon	ليون	45.7640	4.8357	Europe/Paris
+europe	FR	France	فرنسا	Lille	ليل	50.6292	3.0573	Europe/Paris
+europe	FR	France	فرنسا	Toulouse	تولوز	43.6047	1.4442	Europe/Paris
+europe	BE	Belgium	بلجيكا	Brussels	بروكسل	50.8503	4.3517	Europe/Brussels
+europe	BE	Belgium	بلجيكا	Antwerp	أنتويرب	51.2194	4.4025	Europe/Brussels
+europe	NL	Netherlands	هولندا	Amsterdam	أمستردام	52.3676	4.9041	Europe/Amsterdam
+europe	NL	Netherlands	هولندا	Rotterdam	روتردام	51.9244	4.4777	Europe/Amsterdam
+europe	DE	Germany	ألمانيا	Berlin	برلين	52.5200	13.4050	Europe/Berlin
+europe	DE	Germany	ألمانيا	Hamburg	هامبورغ	53.5511	9.9937	Europe/Berlin
+europe	DE	Germany	ألمانيا	Cologne	كولونيا	50.9375	6.9603	Europe/Berlin
+europe	DE	Germany	ألمانيا	Frankfurt	فرانكفورت	50.1109	8.6821	Europe/Berlin
+europe	DE	Germany	ألمانيا	Munich	ميونخ	48.1351	11.5820	Europe/Berlin
+europe	CH	Switzerland	سويسرا	Zurich	زيورخ	47.3769	8.5417	Europe/Zurich
+europe	CH	Switzerland	سويسرا	Geneva	جنيف	46.2044	6.1432	Europe/Zurich
+europe	AT	Austria	النمسا	Vienna	فيينا	48.2082	16.3738	Europe/Vienna
+europe	IT	Italy	إيطاليا	Rome	روما	41.9028	12.4964	Europe/Rome
+europe	IT	Italy	إيطاليا	Milan	ميلانو	45.4642	9.1900	Europe/Rome
+europe	ES	Spain	إسبانيا	Madrid	مدريد	40.4168	-3.7038	Europe/Madrid
+europe	ES	Spain	إسبانيا	Barcelona	برشلونة	41.3874	2.1686	Europe/Madrid
+europe	ES	Spain	إسبانيا	Granada	غرناطة	37.1773	-3.5986	Europe/Madrid
+europe	SE	Sweden	السويد	Stockholm	ستوكهولم	59.3293	18.0686	Europe/Stockholm
+europe	SE	Sweden	السويد	Malmo	مالمو	55.6050	13.0038	Europe/Stockholm
+europe	NO	Norway	النرويج	Oslo	أوسلو	59.9139	10.7522	Europe/Oslo
+europe	DK	Denmark	الدنمارك	Copenhagen	كوبنهاغن	55.6761	12.5683	Europe/Copenhagen
+europe	BA	Bosnia and Herzegovina	البوسنة والهرسك	Sarajevo	سراييفو	43.8563	18.4131	Europe/Sarajevo
+europe	AL	Albania	ألبانيا	Tirana	تيرانا	41.3275	19.8187	Europe/Tirane
+europe	XK	Kosovo	كوسوفو	Pristina	بريشتينا	42.6629	21.1655	Europe/Belgrade
+europe	MK	North Macedonia	مقدونيا الشمالية	Skopje	سكوبيه	41.9981	21.4254	Europe/Skopje
+europe	RU	Russia	روسيا	Moscow	موسكو	55.7558	37.6173	Europe/Moscow
+europe	RU	Russia	روسيا	Kazan	قازان	55.8304	49.0661	Europe/Moscow
+europe	RU	Russia	روسيا	Ufa	أوفا	54.7388	55.9721	Asia/Yekaterinburg
+europe	RU	Russia	روسيا	Grozny	غروزني	43.3180	45.6988	Europe/Moscow
+europe	RU	Russia	روسيا	Makhachkala	محج قلعة	42.9849	47.5047	Europe/Moscow
+asia	PK	Pakistan	باكستان	Karachi	كراتشي	24.8607	67.0011	Asia/Karachi
+asia	PK	Pakistan	باكستان	Lahore	لاهور	31.5204	74.3587	Asia/Karachi
+asia	PK	Pakistan	باكستان	Islamabad	إسلام آباد	33.6844	73.0479	Asia/Karachi
+asia	PK	Pakistan	باكستان	Peshawar	بيشاور	34.0151	71.5249	Asia/Karachi
+asia	PK	Pakistan	باكستان	Faisalabad	فيصل آباد	31.4504	73.1350	Asia/Karachi
+asia	IN	India	الهند	Delhi	دلهي	28.6139	77.2090	Asia/Kolkata
+asia	IN	India	الهند	Mumbai	مومباي	19.0760	72.8777	Asia/Kolkata
+asia	IN	India	الهند	Hyderabad	حيدر آباد	17.3850	78.4867	Asia/Kolkata
+asia	IN	India	الهند	Lucknow	لكناو	26.8467	80.9462	Asia/Kolkata
+asia	IN	India	الهند	Kozhikode	كاليكوت	11.2588	75.7804	Asia/Kolkata
+asia	BD	Bangladesh	بنغلاديش	Dhaka	دكا	23.8103	90.4125	Asia/Dhaka
+asia	BD	Bangladesh	بنغلاديش	Chittagong	شيتاغونغ	22.3569	91.7832	Asia/Dhaka
+asia	AF	Afghanistan	أفغانستان	Kabul	كابل	34.5553	69.2075	Asia/Kabul
+asia	LK	Sri Lanka	سريلانكا	Colombo	كولومبو	6.9271	79.8612	Asia/Colombo
+asia	MV	Maldives	المالديف	Male	ماليه	4.1755	73.5093	Indian/Maldives
+asia	MY	Malaysia	ماليزيا	Kuala Lumpur	كوالالمبور	3.1390	101.6869	Asia/Kuala_Lumpur
+asia	MY	Malaysia	ماليزيا	Johor Bahru	جوهور باهرو	1.4927	103.7414	Asia/Kuala_Lumpur
+asia	MY	Malaysia	ماليزيا	George Town	جورج تاون	5.4141	100.3288	Asia/Kuala_Lumpur
+asia	SG	Singapore	سنغافورة	Singapore	سنغافورة	1.3521	103.8198	Asia/Singapore
+asia	ID	Indonesia	إندونيسيا	Jakarta	جاكرتا	-6.2088	106.8456	Asia/Jakarta
+asia	ID	Indonesia	إندونيسيا	Surabaya	سورابايا	-7.2575	112.7521	Asia/Jakarta
+asia	ID	Indonesia	إندونيسيا	Bandung	باندونغ	-6.9175	107.6191	Asia/Jakarta
+asia	ID	Indonesia	إندونيسيا	Medan	ميدان	3.5952	98.6722	Asia/Jakarta
+asia	ID	Indonesia	إندونيسيا	Makassar	ماكاسار	-5.1477	119.4327	Asia/Makassar
+asia	BN	Brunei	بروناي	Bandar Seri Begawan	بندر سري بكاوان	4.9031	114.9398	Asia/Brunei
+asia	TH	Thailand	تايلاند	Bangkok	بانكوك	13.7563	100.5018	Asia/Bangkok
+asia	PH	Philippines	الفلبين	Manila	مانيلا	14.5995	120.9842	Asia/Manila
+asia	CN	China	الصين	Beijing	بكين	39.9042	116.4074	Asia/Shanghai
+asia	CN	China	الصين	Xi'an	شيآن	34.3416	108.9398	Asia/Shanghai
+asia	CN	China	الصين	Guangzhou	قوانغتشو	23.1291	113.2644	Asia/Shanghai
+asia	CN	China	الصين	Hong Kong	هونغ كونغ	22.3193	114.1694	Asia/Hong_Kong
+asia	JP	Japan	اليابان	Tokyo	طوكيو	35.6762	139.6503	Asia/Tokyo
+asia	KR	South Korea	كوريا الجنوبية	Seoul	سيول	37.5665	126.9780	Asia/Seoul
+asia	UZ	Uzbekistan	أوزبكستان	Tashkent	طشقند	41.2995	69.2401	Asia/Tashkent
+asia	UZ	Uzbekistan	أوزبكستان	Samarkand	سمرقند	39.6270	66.9750	Asia/Samarkand
+asia	UZ	Uzbekistan	أوزبكستان	Bukhara	بخارى	39.7681	64.4556	Asia/Samarkand
+asia	KZ	Kazakhstan	كازاخستان	Almaty	ألماتي	43.2220	76.8512	Asia/Almaty
+asia	KZ	Kazakhstan	كازاخستان	Astana	أستانا	51.1694	71.4491	Asia/Almaty
+asia	KG	Kyrgyzstan	قيرغيزستان	Bishkek	بيشكيك	42.8746	74.5698	Asia/Bishkek
+asia	TJ	Tajikistan	طاجيكستان	Dushanbe	دوشنبه	38.5598	68.7870	Asia/Dushanbe
+asia	AZ	Azerbaijan	أذربيجان	Baku	باكو	40.4093	49.8671	Asia/Baku
+americas	US	United States	الولايات المتحدة	New York	نيويورك	40.7128	-74.0060	America/New_York
+americas	US	United States	الولايات المتحدة	Washington	واشنطن	38.9072	-77.0369	America/New_York
+americas	US	United States	الولايات المتحدة	Boston	بوسطن	42.3601	-71.0589	America/New_York
+americas	US	United States	الولايات المتحدة	Philadelphia	فيلادلفيا	39.9526	-75.1652	America/New_York
+americas	US	United States	الولايات المتحدة	Detroit	ديترويت	42.3314	-83.0458	America/Detroit
+americas	US	United States	الولايات المتحدة	Dearborn	ديربورن	42.3223	-83.1763	America/Detroit
+americas	US	United States	الولايات المتحدة	Chicago	شيكاغو	41.8781	-87.6298	America/Chicago
+americas	US	United States	الولايات المتحدة	Houston	هيوستن	29.7604	-95.3698	America/Chicago
+americas	US	United States	الولايات المتحدة	Dallas	دالاس	32.7767	-96.7970	America/Chicago
+americas	US	United States	الولايات المتحدة	Minneapolis	منيابوليس	44.9778	-93.2650	America/Chicago
+americas	US	United States	الولايات المتحدة	Atlanta	أتلانتا	33.7490	-84.3880	America/New_York
+americas	US	United States	الولايات المتحدة	Orlando	أورلاندو	28.5383	-81.3792	America/New_York
+americas	US	United States	الولايات المتحدة	Los Angeles	لوس أنجلوس	34.0522	-118.2437	America/Los_Angeles
+americas	US	United States	الولايات المتحدة	San Francisco	سان فرانسيسكو	37.7749	-122.4194	America/Los_Angeles
+americas	US	United States	الولايات المتحدة	Seattle	سياتل	47.6062	-122.3321	America/Los_Angeles
+americas	US	United States	الولايات المتحدة	Phoenix	فينيكس	33.4484	-112.0740	America/Phoenix
+americas	CA	Canada	كندا	Toronto	تورنتو	43.6532	-79.3832	America/Toronto
+americas	CA	Canada	كندا	Montreal	مونتريال	45.5017	-73.5673	America/Toronto
+americas	CA	Canada	كندا	Ottawa	أوتاوا	45.4215	-75.6972	America/Toronto
+americas	CA	Canada	كندا	Calgary	كالغاري	51.0447	-114.0719	America/Edmonton
+americas	CA	Canada	كندا	Edmonton	إدمونتون	53.5461	-113.4938	America/Edmonton
+americas	CA	Canada	كندا	Vancouver	فانكوفر	49.2827	-123.1207	America/Vancouver
+americas	MX	Mexico	المكسيك	Mexico City	مكسيكو سيتي	19.4326	-99.1332	America/Mexico_City
+americas	BR	Brazil	البرازيل	Sao Paulo	ساو باولو	-23.5505	-46.6333	America/Sao_Paulo
+americas	BR	Brazil	البرازيل	Rio de Janeiro	ريو دي جانيرو	-22.9068	-43.1729	America/Sao_Paulo
+americas	AR	Argentina	الأرجنتين	Buenos Aires	بوينس آيرس	-34.6037	-58.3816	America/Argentina/Buenos_Aires
+americas	CL	Chile	تشيلي	Santiago	سانتياغو	-33.4489	-70.6693	America/Santiago
+americas	CO	Colombia	كولومبيا	Bogota	بوغوتا	4.7110	-74.0721	America/Bogota
+americas	PA	Panama	بنما	Panama City	مدينة بنما	8.9824	-79.5199	America/Panama
+americas	TT	Trinidad and Tobago	ترينيداد وتوباغو	Port of Spain	بورت أوف سبين	10.6549	-61.5019	America/Port_of_Spain
+oceania	AU	Australia	أستراليا	Sydney	سيدني	-33.8688	151.2093	Australia/Sydney
+oceania	AU	Australia	أستراليا	Melbourne	ملبورن	-37.8136	144.9631	Australia/Melbourne
+oceania	AU	Australia	أستراليا	Brisbane	بريزبن	-27.4698	153.0251	Australia/Brisbane
+oceania	AU	Australia	أستراليا	Perth	بيرث	-31.9505	115.8605	Australia/Perth
+oceania	AU	Australia	أستراليا	Adelaide	أديلايد	-34.9285	138.6007	Australia/Adelaide
+oceania	NZ	New Zealand	نيوزيلندا	Auckland	أوكلاند	-36.8485	174.7633	Pacific/Auckland
+oceania	NZ	New Zealand	نيوزيلندا	Wellington	ويلينغتون	-41.2866	174.7756	Pacific/Auckland
+oceania	FJ	Fiji	فيجي	Suva	سوفا	-18.1248	178.4501	Pacific/Fiji

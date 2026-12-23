@@ -2,4 +2,17 @@
 <!-- Merged into the online build only: matches and news need the network. The offline build never gets this. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Self-update: lets the launcher hand its own newer APK to the system installer, which always asks. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Cleartext is true only in a debug test build made with -PupdateTestUrl (see app/build.gradle). -->
+    <application android:usesCleartextTraffic="${cleartext}">
+        <activity
+            android:name=".UpdateActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|uiMode"
+            android:screenOrientation="landscape" />
+        <receiver android:name=".InstallReceiver" android:exported="false" />
+    </application>
 </manifest>

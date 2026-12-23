@@ -46,6 +46,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Libraries
+
+The APK includes AndroidX `recyclerview` 1.3.2 and `dynamicanimation` 1.1.0 (and the AndroidX libraries they depend on), Copyright The Android Open Source Project, Apache License 2.0 (`launcher/LICENSE-APACHE-2.0.txt`).
+
+## Original artwork and data
+
+Made for this project and covered by the MIT License in [LICENSE](LICENSE): the Makkah and Madinah card pictures (`res/drawable-nodpi/card_*.webp`, painted by an AI model for this project, no source photo), the app banner (`banner.jpg`), the wallpaper sets in `wallpapers/` (drawn by the scripts beside them; no photos or third-party images), the city list `assets/cities.tsv` (approximate coordinates, compiled for this project) and the Arabic names in `assets/names_ar.json`. The team and league ids in `names_ar.json` and `clubs.json` are identifiers from ESPN and TheSportsDB, whose names remain their owners'.
+
+The licence texts are inside the APK and shown in Launcher settings > Licenses.
+
 ## Fonts
 
 The fonts are not covered by the MIT License in [LICENSE](LICENSE). Outfit is copyright The Outfit Project Authors, Antonio (the clock digits of the Scenes look) is copyright The Antonio Project Authors and IBM Plex Sans Arabic is copyright IBM Corp., all under the SIL Open Font License 1.1.
@@ -63,7 +73,7 @@ Readex Pro (used for the cards up to 2.8) was removed in 2.9.
 - Football: ESPN public site API (`site.api.espn.com`), no key, used for scoreboards only. Not affiliated with ESPN.
 - Arab domestic leagues: [TheSportsDB](https://www.thesportsdb.com) free API v1 with its documented public key, next fixtures only. Not affiliated with TheSportsDB.
 - Prayer methods: the angles and minute offsets of each method follow [api.aladhan.com](https://aladhan.com/calculation-methods); times are computed on the TV. Not affiliated with Aladhan.
-- Weather: [Open-Meteo](https://open-meteo.com) forecast API, free, no key.
+- Weather: [Open-Meteo](https://open-meteo.com) forecast API, free for non-commercial use, no key. Weather data by Open-Meteo.com, CC BY 4.0.
 - News (off by default): any RSS feed the user adds.
 
 ## Trademarks

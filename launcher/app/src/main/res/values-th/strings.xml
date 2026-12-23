@@ -17,9 +17,18 @@
     <string name="offline">ออฟไลน์</string>
     <string name="not_available">ทีวีเครื่องนี้ไม่รองรับ</string>
     <string name="cant_open">เปิด %1$s ไม่ได้</string>
+    <string name="tile_menu_open">เปิด</string>
+    <string name="tile_menu_uninstall">ถอนการติดตั้ง</string>
+    <string name="tile_menu_uninstall_failed">ถอนการติดตั้ง %1$s ไม่ได้</string>
     <string name="date_format">EEEE  d MMMM</string>
     <string name="dream_name">นาฬิกา</string>
-
+    <string name="vpn">VPN</string>
+    <string name="vpn_off">VPN ปิด</string>
+    <string name="home_settings">หน้าแรกเริ่มต้น</string>
+    <string name="home_settings_help">เลือกหน้าแรกเดิมเพื่อหยุดใช้ CleanYourTV เป็นหน้าแรก หรือเลือก CleanYourTV เพื่อกลับมาใช้ ต้องเปิดใช้งานตัวเรียกหน้าแรกเดิมและทีวีต้องมีตัวเลือกหน้าแรก หากถูกปิดไว้ให้ใช้สคริปต์กู้คืนก่อน</string>
+    <string name="input_key_service_description">เปิดตัวสลับแหล่งสัญญาณเมื่อกดปุ่ม Input บนรีโมท</string>
+    <string name="home_key_name">ปุ่มหน้าแรก</string>
+    <string name="home_key_description">ทำให้ปุ่มหน้าแรกบนรีโมทเปิดหน้าหลักนี้</string>
     <string name="launcher_settings">การตั้งค่าหน้าหลัก</string>
     <string name="columns_label">แอปต่อแถว</string>
     <string name="animations_state">ภาพเคลื่อนไหว: %1$s</string>
@@ -29,7 +38,290 @@
     <string name="follow_theme">ใช้ตามธีม (รีเซ็ตการตั้งค่า)</string>
     <string name="follow_theme_hint">ใช้รูปแบบและภาพเคลื่อนไหวจากธีมปัจจุบันหรือค่าในแอป การใช้หรือรีเซ็ตธีมจะล้างตัวเลือกบนทีวีด้วย</string>
     <string name="tv_settings">การตั้งค่าระบบทีวี</string>
+    <string name="quick_picture">การแสดงผล</string>
+    <string name="quick_network">เครือข่าย</string>
+    <string name="quick_apps">แอป</string>
+    <string name="quick_apps_hint">เปิดใช้อีกครั้ง</string>
     <string name="on">เปิด</string>
     <string name="off">ปิด</string>
     <string name="enable">เปิดใช้งาน</string>
+    <string name="weather">สภาพอากาศ</string>
+    <string name="last_updated">อัปเดตล่าสุด %1$s</string>
+    <string name="weather_clear">ท้องฟ้าแจ่มใส</string>
+    <string name="weather_partly_cloudy">มีเมฆบางส่วน</string>
+    <string name="weather_cloudy">มีเมฆมาก</string>
+    <string name="weather_fog">หมอก</string>
+    <string name="weather_drizzle">ฝนพรำ</string>
+    <string name="weather_rain">ฝนตก</string>
+    <string name="weather_snow">หิมะ</string>
+    <string name="weather_storm">พายุฝนฟ้าคะนอง</string>
+    <string name="prayer_times">เวลาละหมาด</string>
+    <string name="prayer_in">%1$s อีก</string>
+    <string name="prayer_next">%1$s อีก %2$s</string>
+    <string name="prayer_now">ถึงเวลา %1$s</string>
+    <string name="prayer_now_big">ตอนนี้</string>
+    <string name="ramadan">เดือนรอมฎอน</string>
+    <string name="ramadan_day">รอมฎอน · วันที่ %1$d</string>
+    <string name="iftar_in">อิฟตาร์อีก</string>
+    <string name="suhoor_ends_in">สุฮูรเหลืออีก</string>
+    <string name="ramadan_times">สุฮูรสิ้นสุด %1$s\nอิฟตาร์ %2$s</string>
+    <string-array name="prayer_names">
+        <item>ฟัจร์</item>
+        <item>พระอาทิตย์ขึ้น</item>
+        <item>ซุฮร์</item>
+        <item>อัศร์</item>
+        <item>มักริบ</item>
+        <item>อิชาอ์</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>มุฮัรรอม</item>
+        <item>เศาะฟัร</item>
+        <item>รอบีอุลเอาวัล</item>
+        <item>รอบีอุษษานี</item>
+        <item>ญุมาดัลอูลา</item>
+        <item>ญุมาดัษษานียะฮ์</item>
+        <item>ร่อญับ</item>
+        <item>ชะอฺบาน</item>
+        <item>รอมฎอน</item>
+        <item>เชาวาล</item>
+        <item>ซุลเกาะอฺดะฮ์</item>
+        <item>ซุลฮิจญะฮ์</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>อา</item>
+        <item>จ</item>
+        <item>อ</item>
+        <item>พ</item>
+        <item>พฤ</item>
+        <item>ศ</item>
+        <item>ส</item>
+    </string-array>
+    <string name="match_live">● สด</string>
+    <string name="news">ข่าว</string>
+    <string name="favorite_clubs_state">สโมสรโปรด (%1$d จาก %2$d)</string>
+    <string name="favorite_clubs_hint">เลือกได้ไม่เกิน %1$d สโมสร หน้าแรกจะแสดงการแข่งขันถัดไปสองนัดของแต่ละสโมสรจากทุกรายการ ทุก %2$d วินาทีตามลำดับที่เลือก พร้อมดาวทอง</string>
+    <string name="clubs_clear">ล้าง (ใช้สโมสรของธีม)</string>
+    <string name="clubs_limit">สูงสุด %d สโมสร เอาออกหนึ่งอันก่อน</string>
+    <string name="hidden_apps_state">แอปที่ซ่อนไว้ (%1$d)</string>
+    <string name="hidden_apps_hint">กดตกลงที่แอปเพื่อซ่อนหรือแสดงอีกครั้ง แอปที่ซ่อนยังติดตั้งอยู่และเปิดได้จากที่อื่น</string>
+    <string name="hidden_apps_reset">ใช้รายการของธีม</string>
+    <string name="hidden_apps_row_hidden">%1$s · ซ่อนอยู่</string>
+    <string name="wallpapers_label">ภาพพื้นหลัง</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">สงบ</string>
+    <string name="wallpapers_mine">รูปของฉัน</string>
+    <string name="wallpapers_plain">เรียบ</string>
+    <string name="wallpapers_hint">HomeLab: ตู้เซิร์ฟเวอร์ เทอร์มินัล และวงจร สงบ: ฉากเรียบง่ายสำหรับทุกบ้าน เด็ก: จรวด ทะเล ปราสาท และไดโนเสาร์สำหรับทีวีเด็ก เปลี่ยนทุกไม่กี่นาที หรือเลือกสีเรียบ อิสลาม: มัสยิดสำคัญ คืนรอมฎอน และลวดลาย</string>
+    <string name="wallpapers_kids">เด็ก</string>
+    <string name="wallpapers_islamic">อิสลาม</string>
+    <string name="language_label">ภาษา</string>
+    <string name="language_system">ภาษาของทีวี</string>
+    <string name="cards_hint">เปิดหรือปิดการ์ดแต่ละใบ</string>
+    <string name="card_prayer">เวลาละหมาด</string>
+    <string name="card_weather">สภาพอากาศ</string>
+    <string name="card_football">ฟุตบอล</string>
+    <string name="card_clubs">สโมสรของฉัน</string>
+    <string name="card_ramadan">รอมฎอน</string>
+    <string name="motion_label">การเคลื่อนไหว</string>
+    <string name="motion_calm">สงบ</string>
+    <string name="motion_lively">มีชีวิตชีวา</string>
+    <string name="motion_off">ปิด</string>
+    <string name="memory_line">หน่วยความจำ: %1$s</string>
+    <string name="motion_hint">สงบ: จางเข้าออกนุ่มนวล มีชีวิตชีวา: ไทล์ยกขึ้นและไอคอนขยาย ใช้หน่วยความจำมากขึ้น ปิด: ไม่มีแอนิเมชัน เหมาะกับทีวีที่ช้า</string>
+    <string name="key_filter_label">ปุ่มรีโมท</string>
+    <string name="key_filter_on">เปิด</string>
+    <string name="key_filter_home">เฉพาะหน้าหลัก</string>
+    <string name="key_filter_off">ปิด</string>
+    <string name="key_filter_hint">เปิด: ปุ่ม YouTube ปุ่มแอป และปุ่มตั้งค่าใช้งานได้ เฉพาะหน้าหลัก: ใช้ได้ที่หน้าหลักแต่ไม่ได้ในแอปอื่น ซึ่งการกดค้างปุ่มเสียงจะทำซ้ำ ปิด: ไม่ทำงานทุกที่ เลือกเฉพาะหน้าหลักหรือปิด หากการกดค้างปุ่มเสียงเปลี่ยนทีละขั้นบนทีวีของคุณ</string>
+    <string name="text_size_label">ขนาดตัวอักษร</string>
+    <string name="text_size_small">เล็ก</string>
+    <string name="text_size_medium">กลาง</string>
+    <string name="text_size_large">ใหญ่</string>
+    <string name="text_size_hint">การ์ดในหน้าแรก: เล็กแสดง 5 ใบ กลาง 4 ใบ ใหญ่ 3 ใบ หากมีมากกว่า ตำแหน่งสุดท้ายจะแสดงที่เหลือสลับกัน</string>
+    <string name="dock_position_label">ตำแหน่งแถบแอป</string>
+    <string name="dock_position_bottom">ด้านล่าง</string>
+    <string name="dock_position_side">ด้านข้าง</string>
+    <string name="dock_position_hint">แอปโปรดอยู่เป็นแถวด้านล่าง หรือเป็นคอลัมน์ด้านข้างพร้อมแอปอื่น: ด้านขวาในหน้าจอภาษาอังกฤษและด้านซ้ายในหน้าจอภาษาอาหรับ คอลัมน์รองรับประมาณสี่ถึงห้าแอปและเลื่อนได้ การ์ดด้านบนจะมีที่น้อยลงหนึ่งช่อง</string>
+    <string name="dock_style_label">รูปแบบแถบแอป</string>
+    <string name="dock_style_band">แถบ</string>
+    <string name="dock_style_floating">กระจกลอย</string>
+    <string name="dock_style_hint">แผ่นพื้นหลังของแอปโปรด แถบคือลักษณะแบนของ 2.9 กระจกลอยบางกว่าและรับสีของแอปที่โฟกัส</string>
+    <string name="tile_corners_label">มุมไทล์</string>
+    <string name="tile_corners_normal">ปกติ</string>
+    <string name="tile_corners_soft">นุ่ม</string>
+    <string name="tile_corners_hint">ความโค้งของไทล์แอป ไฮไลต์ และแผ่นแถบแอป</string>
+    <string name="clock_style_label">รูปแบบนาฬิกา</string>
+    <string name="clock_style_plain">เรียบ</string>
+    <string name="clock_style_glass">กระจก</string>
+    <string name="clock_style_hint">กระจกจะแสดงเวลาบนแคปซูลกระจกเล็ก</string>
+    <string name="home_look_label">รูปลักษณ์หน้าแรก</string>
+    <string name="home_look_classic">คลาสสิก</string>
+    <string name="home_look_scenes">ฉากภาพ</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">คลาสสิกคือหน้าแรกแบบเดิม ฉากภาพแสดงฉากเต็มจอพร้อมนาฬิกาขนาดใหญ่อยู่หลังไทล์ OLED คือสีดำล้วน</string>
+    <string name="scenes_credit">ฉากภาพได้แรงบันดาลใจจาก couch-tv ของ Seagey (MIT)</string>
+    <string name="scenes_label">ฉากภาพ</string>
+    <string name="scenes_hint">ฉากใดบ้างที่จะแสดงในรูปลักษณ์ฉากภาพ ต้องเปิดอย่างน้อยหนึ่งฉาก</string>
+    <string name="scene_night">กลางคืน</string>
+    <string name="scene_fog">หมอก</string>
+    <string name="scene_golden">ทองคำ</string>
+    <string name="scene_dawn">รุ่งอรุณ</string>
+    <string name="scene_water">แนวน้ำ</string>
+    <string name="scene_seconds_label">วินาทีต่อฉาก</string>
+    <string name="scene_seconds_value">%1$d วิ</string>
+    <string name="scene_seconds_hint">แต่ละฉากจะอยู่นานเท่าไรก่อนฉากถัดไป ใช้กับรูปลักษณ์ฉากภาพ</string>
+    <string name="scene_sun_label">ตามดวงอาทิตย์</string>
+    <string name="scene_sun_hint">เลือกฉากตามเวลาของวัน โดยใช้สถานที่ที่ตั้งไว้สำหรับเวลาละหมาด หากไม่มีสถานที่จะใช้นาฬิกา การวนฉากจะหยุดขณะเปิดใช้งาน</string>
+    <string name="scene_scrim_label">เงาด้านบน</string>
+    <string name="scrim_off">ปิด</string>
+    <string name="scrim_auto">อัตโนมัติ</string>
+    <string name="scrim_on">เปิด</string>
+    <string name="scene_scrim_hint">เงาอ่อนหลังส่วนหัวเพื่อให้วันที่อ่านได้บนฉากสว่าง อัตโนมัติจะเพิ่มเฉพาะฉากสว่าง</string>
+    <string name="digits_label">ตัวเลข</string>
+    <string name="digits_latin">ละติน (0 1 2)</string>
+    <string name="digits_arabic">อาหรับ-อินเดีย</string>
+    <string name="digits_hint">ตัวเลขในหน้าแรกและสกรีนเซฟเวอร์: นาฬิกา วันที่ เวลาละหมาด คะแนน และอุณหภูมิ ในหน้าจอภาษาอังกฤษ นาฬิกาใช้ฟอนต์ Outfit ซึ่งไม่มีเลขอาหรับ-อินเดีย ฟอนต์ของทีวีจึงเป็นตัวแสดงผลแทน</string>
+    <string name="wallpaper_dim_label">ความมืดของภาพพื้นหลัง</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">ม่านที่บังภาพพื้นหลังมืดเพียงใด ค่าเริ่มต้นคือ 35% ค่าต่ำจะเห็นภาพมากขึ้น ค่าสูงจะสงบกว่า ไม่มีผลกับสีเรียบ</string>
+    <string name="prayer_method_unknown">วิธีคำนวณเวลาละหมาดไม่รู้จัก: %1$s</string>
+    <string name="prayer_method_label">เวลาละหมาด</string>
+    <string name="asr_hanafi">ฮะนะฟี</string>
+    <string name="asr_maliki">มาลิกี</string>
+    <string name="asr_shafii">ชาฟิอี</string>
+    <string name="asr_hanbali">ฮันบะลี</string>
+    <string name="prayer_method_auto">อัตโนมัติ (ตามเมือง)</string>
+    <string name="prayer_method_auto_value">อัตโนมัติ: %1$s</string>
+    <string name="prayer_method_hint">คำนวณบนทีวีตามวิธีที่เลือก แต่ละวิธีให้เวลาของตนเอง ซึ่งอาจต่างจากปฏิทินที่พิมพ์ไว้ไม่กี่นาที prayer_adjust ใน config.json เลื่อนแต่ละเวลาเป็นนาที</string>
+    <string name="hijri_shift_label">วันที่ฮิจญ์เราะฮ์</string>
+    <string name="hijri_shift_hint">จำนวนวันที่บวกเพิ่มในวันที่ฮิจญ์เราะฮ์ สำหรับประเทศที่ยึดการดูจันทร์เสี้ยว ยังเลื่อนวันเริ่มรอมฎอนด้วย แสดงในหน้าแรกและสกรีนเซฟเวอร์</string>
+    <string name="prayer_alert_label">การแจ้งเตือนละหมาด</string>
+    <string name="prayer_alert_off">ปิด</string>
+    <string name="prayer_alert_minutes">%1$d นาที</string>
+    <string name="prayer_alert_hint">ช่วงไม่กี่นาทีหลังเวลาละหมาด การ์ดละหมาดจะแจ้งว่าถึงเวลาละหมาดนั้น ไม่มีเสียง</string>
+    <string-array name="prayer_method_names">
+        <item>อุมม์ อัล-กุรอา (มักกะฮ์)</item>
+        <item>หน่วยงานสำรวจทั่วไปของอียิปต์</item>
+        <item>ภูมิภาคอ่าว</item>
+        <item>ดูไบ</item>
+        <item>กาตาร์</item>
+        <item>คูเวต</item>
+        <item>จอร์แดน</item>
+        <item>โมร็อกโก</item>
+        <item>แอลจีเรีย</item>
+        <item>ตูนิเซีย</item>
+        <item>ตุรกี (ดิยาเนต)</item>
+        <item>สันนิบาตโลกมุสลิม</item>
+        <item>อเมริกาเหนือ (ISNA)</item>
+        <item>การาจี</item>
+        <item>ฝรั่งเศส (12°)</item>
+        <item>รัสเซีย</item>
+        <item>สิงคโปร์</item>
+        <item>มาเลเซีย (JAKIM)</item>
+        <item>อินโดนีเซีย (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">รูปลักษณ์</string>
+    <string name="settings_section_dock">แถบแอปและการ์ด</string>
+    <string name="settings_section_prayer">ละหมาดและรอมฎอน</string>
+    <string name="settings_section_motion">การเคลื่อนไหว</string>
+    <string name="settings_section_look_hint">รูปลักษณ์ของหน้าหลัก: ภาษา ภาพพื้นหลัง สี ตัวเลข และนาฬิกา</string>
+    <string name="settings_section_dock_hint">แอปและการ์ดอยู่ที่ไหนและมีขนาดเท่าไร</string>
+    <string name="settings_section_prayer_hint">การคำนวณและแสดงเวลาละหมาด และวันที่ฮิจญ์เราะฮ์</string>
+    <string name="settings_section_motion_hint">หน้าหลักเคลื่อนไหวมากเพียงใด</string>
+    <string name="language_hint">ภาษาของหน้าหลัก ระบบจะตามทีวี</string>
+    <string name="columns_hint">มีกี่แอปในแถวของตารางแอป</string>
+    <string name="plain_colour_label">สีเรียบ</string>
+    <string name="plain_colour_hint">สีเข้มเรียบแทนภาพพื้นหลัง</string>
+    <string name="asr_label">อัศร์</string>
+    <string name="tv_settings_hint">เปิดการตั้งค่าของทีวีเอง</string>
+    <string name="check_updates">ตรวจสอบการอัปเดต</string>
+    <string name="check_updates_hint">รุ่นออนไลน์จะขอรุ่นใหม่จาก GitHub และติดตั้งได้หลังคุณยืนยัน รุ่นออฟไลน์จะเปิดหน้ารุ่นในเบราว์เซอร์</string>
+    <string name="update_checking">กำลังตรวจสอบ…</string>
+    <string name="update_found">มีการอัปเดต %1$s</string>
+    <string name="update_current">นี่คือรุ่นล่าสุดแล้ว</string>
+    <string name="update_none">เชื่อมต่อ GitHub ไม่ได้ ลองใหม่ภายหลัง</string>
+    <string name="update_timeout">การตรวจสอบใช้เวลานานเกินไป ลองใหม่ภายหลัง</string>
+    <string name="update_offline_info">รุ่นนี้ไม่มีเครือข่าย เบราว์เซอร์จะเปิดหน้ารุ่น: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">รอมฎอนมูบาร็อก</string>
+    <string name="ramadan_last_ten">สิบคืนสุดท้าย · วันที่ %1$d</string>
+    <string name="ramadan_start_label">วันเริ่มรอมฎอน</string>
+    <string name="ramadan_start_hint">หากประเทศของคุณประกาศวันอื่น เลือกที่นี่: ซ้ายและขวาเพื่อเลือก ตกลงเพื่อบันทึก ใช้ได้เฉพาะรอมฎอนนี้</string>
+    <string name="ramadan_start_auto">อัตโนมัติ · %1$s</string>
+    <string name="ramadan_start_picked">เลือกแล้ว · %1$s</string>
+    <string name="makkah_live">มักกะฮ์สด</string>
+    <string name="makkah_live_channel">ทีวีอัลกุรอานซาอุดีอาระเบีย</string>
+    <string name="makkah_live_no_app">ไม่มีแอปบนทีวีนี้ที่เปิดสตรีมสดได้</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">อีก %1$d วันถึงเดือนรอมฎอน (คาดการณ์)</item>
+        <item quantity="other">อีก %1$d วันถึงเดือนรอมฎอน (คาดการณ์)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">อีก %1$d วันถึงอีดิลฟิฏร์ (คาดการณ์)</item>
+        <item quantity="other">อีก %1$d วันถึงอีดิลฟิฏร์ (คาดการณ์)</item>
+    </plurals>
+    <string name="card_live">มักกะฮ์และมะดีนะฮ์สด</string>
+    <string name="madinah_live">มะดีนะฮ์สด</string>
+    <string name="madinah_live_channel">ทีวีซุนนะฮ์ซาอุดีอาระเบีย</string>
+    <string name="settings_section_system">ระบบ</string>
+    <string name="settings_section_system_hint">ปุ่มรีโมท ธีม แอปหน้าแรก การตั้งค่าทีวี และการอัปเดต</string>
+    <string name="settings_choosing">ซ้ายและขวาเพื่อเลือก ตกลงเพื่อบันทึก ย้อนกลับเพื่อยกเลิก</string>
+    <string name="city_label">เมือง</string>
+    <string name="city_hint">สำหรับเวลาละหมาด และในรุ่นออนไลน์รวมถึงสภาพอากาศจาก Open-Meteo เวลาแสดงตามเวลาท้องถิ่นของเมือง</string>
+    <string name="city_from_config">ตำแหน่งที่บันทึกไว้</string>
+    <string name="city_none">ยังไม่ได้ตั้งค่า</string>
+    <string name="city_use_config">ตำแหน่งเริ่มต้น</string>
+    <string-array name="region_names">
+        <item>ตะวันออกกลาง</item>
+        <item>แอฟริกา</item>
+        <item>ยุโรป</item>
+        <item>เอเชีย</item>
+        <item>อเมริกา</item>
+        <item>โอเชียเนีย</item>
+    </string-array>
+    <string name="update_auto">ตรวจสอบอัตโนมัติ</string>
+    <string name="update_auto_hint">วันละครั้ง รุ่นออนไลน์จะขอหมายเลขรุ่นล่าสุดจาก GitHub จะไม่มีการดาวน์โหลดจนกว่าคุณจะขอ</string>
+    <string name="update_notice">อัปเดตใหม่ %1$s</string>
+    <string name="update_dismiss">ปิด</string>
+    <string name="update_permission">หากต้องการอัปเดต อนุญาตให้แอปนี้ติดตั้งแอปที่ไม่รู้จัก แล้วกลับมาที่นี่</string>
+    <string name="update_permission_button">เปิดสิทธิ์</string>
+    <string name="update_permission_missing">ทีวีนี้ไม่มีหน้าจอสำหรับสิทธิ์นั้น ติดตั้งการอัปเดตด้วย adb</string>
+    <string name="update_downloading">กำลังดาวน์โหลด… %1$d%%</string>
+    <string name="update_installing">รอการยืนยันจากคุณ…</string>
+    <string name="update_retry">ลองอีกครั้ง</string>
+    <string name="update_cancelled">ยกเลิกการอัปเดตแล้ว</string>
+    <string name="update_err_download">ดาวน์โหลดไม่สำเร็จ ตรวจสอบเครือข่ายแล้วลองอีกครั้ง</string>
+    <string name="update_err_size">ไฟล์ที่ดาวน์โหลดใหญ่กว่าที่คาดไว้</string>
+    <string name="update_err_space">พื้นที่ว่างในทีวีไม่พอ</string>
+    <string name="update_err_file">ไฟล์ที่ดาวน์โหลดไม่ใช่การอัปเดตที่ถูกต้อง</string>
+    <string name="update_err_older">ไฟล์ที่ดาวน์โหลดไม่ใหม่กว่ารุ่นนี้</string>
+    <string name="update_err_signer">ไฟล์ที่ดาวน์โหลดถูกลงนามด้วยกุญแจอื่น จึงไม่ได้ติดตั้ง</string>
+    <string name="update_err_install">Android ติดตั้งการอัปเดตไม่ได้</string>
+    <string name="hijri_era">ฮ.ศ.</string>
+    <string name="settings_section_saver">ภาพพักหน้าจอ</string>
+    <string name="settings_section_saver_hint">ภาพพักหน้าจอ: รูปแบบและสี ให้เลือก tvhome เป็นภาพพักหน้าจอของทีวีก่อน (ดูคู่มือติดตั้ง)</string>
+    <string name="saver_face_label">รูปแบบ</string>
+    <string name="saver_face_hint">คลาสสิกคือนาฬิกาที่เลื่อนไปมา กด OK เพื่อเปิดรายการ</string>
+    <string name="saver_face_classic">คลาสสิก</string>
+    <string name="saver_face_digital">ตัวเลขขนาดใหญ่</string>
+    <string name="saver_face_analog">นาฬิกาเข็ม</string>
+    <string name="saver_face_makkah">ค่ำคืนที่ฮะรอม · มักกะฮ์</string>
+    <string name="saver_face_madinah">ค่ำคืนที่ฮะรอม · มะดีนะฮ์</string>
+    <string name="saver_face_lanterns">โคมรอมฎอน</string>
+    <string name="saver_palette_label">สี</string>
+    <string name="saver_palette_hint">สำหรับแบบตัวเลขใหญ่และนาฬิกาเข็ม</string>
+    <string name="saver_palette_night">กลางคืนและทอง</string>
+    <string name="saver_palette_emerald">มรกต</string>
+    <string name="saver_palette_cream">ครีมอุ่น</string>
+    <string name="saver_rotate_label">สลับรูปแบบ</string>
+    <string name="saver_rotate_hint">เปลี่ยนรูปแบบทุก 10 นาที ไม่รวมแบบคลาสสิก</string>
+    <string name="saver_preview">ดูตัวอย่าง</string>
+    <string name="saver_preview_hint">แสดงภาพพักหน้าจอเต็มจอ กดย้อนกลับเพื่อปิด</string>
+    <string name="ramadan_days_title">อีกกี่วันถึงรอมฎอน</string>
+    <string name="ramadan_expected_on">คาดว่า %1$s</string>
+    <string name="eid_greeting">สุขสันต์วันอีดิลฟิฏร์</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="other">วัน</item>
+    </plurals>
+    <string name="licenses">ใบอนุญาต</string>
+    <string name="licenses_hint">ใบอนุญาตโอเพนซอร์สและเครดิต</string>
 </resources>

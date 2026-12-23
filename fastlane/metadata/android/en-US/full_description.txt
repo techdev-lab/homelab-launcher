@@ -6,7 +6,7 @@ What you get
 - In Ramadan: a card that counts down to the iftar and to the end of suhoor, and an on-screen alert at each prayer time. No sound.
 - Football (online build): scores, your favourite clubs with a gold star, and the Arab domestic leagues. Weather too.
 - Arabic and English: Arabic names for apps, leagues and clubs, Arabic digits in the Hijri date, and an Arabic font.
-- Looks you pick: a flat or floating-glass dock, soft or normal tile corners, a glass clock, three built-in wallpaper sets, text size.
+- Looks you pick: a flat or floating-glass dock, soft or normal tile corners, a glass clock, four built-in wallpaper sets, text size.
 - Hide apps from the grid, and ignore a remote button that gets pressed by accident.
 - A clock screensaver with the Hijri date and the next prayer.
 

@@ -4,4 +4,6 @@
     <bool name="rtl_menu_bar">false</bool>
     <!-- Other locales keep the date on one line, ellipsized as before. -->
     <bool name="date_single_line">true</bool>
+    <!-- Dialog titles: left (supportsRtl is off). -->
+    <integer name="dialog_title_gravity">0x03</integer>
 </resources>

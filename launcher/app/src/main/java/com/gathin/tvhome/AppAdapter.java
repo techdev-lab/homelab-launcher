@@ -322,7 +322,7 @@ public class AppAdapter extends RecyclerView.Adapter<AppAdapter.Holder> {
                 : new CharSequence[]{ctx.getString(R.string.tile_menu_open)};
         new AlertDialog.Builder(ctx)
                 .setTitle(e.label)
-                .setItems(labels, (dialog, which) -> {
+                .setAdapter(DialogRows.of(ctx, labels, false), (dialog, which) -> {
                     if (which == 0) launch(e);
                     else uninstall(e);
                 })

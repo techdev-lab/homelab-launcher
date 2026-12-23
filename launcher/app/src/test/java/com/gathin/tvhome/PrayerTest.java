@@ -124,4 +124,27 @@ public class PrayerTest {
         assertEquals("0:00", Prayer.countdown(at(16, 53, 0), at(16, 53, 0)));
         assertEquals("1:00", Prayer.countdown(at(23, 0, 0), at(24, 0, 0)));
     }
+
+    /** London and Moscow in June: the sun never gets 18 degrees down, so Fajr and Isha take their share of the night. */
+    @Test
+    public void highLatitudesUseTheAngleBasedShareOfTheNight() {
+        double[][] places = {{51.5074, -0.1278, 1}, {55.7558, 37.6173, 3}};
+        for (double[] p : places) {
+            double[] t = Prayer.times(2026, 6, 21, p[0], p[1], p[2], false, Prayer.method("mwl"),
+                    Prayer.ASR_STANDARD, null);
+            double night = 24 - (t[Prayer.MAGHRIB] - t[Prayer.SUNRISE]);
+            org.junit.Assert.assertEquals(18.0 / 60 * night, t[Prayer.SUNRISE] - t[Prayer.FAJR], 1e-6);
+            org.junit.Assert.assertEquals(17.0 / 60 * night, t[Prayer.ISHA] - t[Prayer.MAGHRIB], 1e-6);
+        }
+    }
+
+    /** Makkah reaches the angle well inside the share, so the rule changes nothing there. */
+    @Test
+    public void makkahKeepsItsAngleTimes() {
+        double[] t = Prayer.times(2026, 6, 21, 21.4225, 39.8262, 3, false, Prayer.method("mwl"),
+                Prayer.ASR_STANDARD, null);
+        double night = 24 - (t[Prayer.MAGHRIB] - t[Prayer.SUNRISE]);
+        org.junit.Assert.assertTrue(t[Prayer.SUNRISE] - t[Prayer.FAJR] < 18.0 / 60 * night - 0.5);
+        org.junit.Assert.assertTrue(t[Prayer.ISHA] - t[Prayer.MAGHRIB] < 17.0 / 60 * night - 0.5);
+    }
 }

@@ -33,4 +33,295 @@
     <string name="cant_open">无法打开 %1$s</string>
     <string name="date_format">M月d日 EEEE</string>
     <string name="dream_name">时钟</string>
+    <string name="vpn">VPN</string>
+    <string name="vpn_off">VPN 已关闭</string>
+    <string name="tile_menu_open">打开</string>
+    <string name="tile_menu_uninstall">卸载</string>
+    <string name="tile_menu_uninstall_failed">无法卸载 %1$s</string>
+    <string name="input_key_service_description">按下遥控器的“输入”键时打开输入源切换。</string>
+    <string name="home_key_name">主页键</string>
+    <string name="home_key_description">让遥控器的主页键打开本桌面。</string>
+    <string name="quick_picture">显示</string>
+    <string name="quick_network">网络</string>
+    <string name="quick_apps">应用</string>
+    <string name="quick_apps_hint">重新启用</string>
+    <string name="weather">天气</string>
+    <string name="last_updated">更新于 %1$s</string>
+    <string name="weather_clear">晴</string>
+    <string name="weather_partly_cloudy">局部多云</string>
+    <string name="weather_cloudy">多云</string>
+    <string name="weather_fog">雾</string>
+    <string name="weather_drizzle">毛毛雨</string>
+    <string name="weather_rain">雨</string>
+    <string name="weather_snow">雪</string>
+    <string name="weather_storm">雷暴</string>
+    <string name="prayer_times">礼拜时间</string>
+    <string name="prayer_in">距%1$s还有</string>
+    <string name="prayer_next">距%1$s还有 %2$s</string>
+    <string name="prayer_now">%1$s时间到</string>
+    <string name="prayer_now_big">现在</string>
+    <string name="ramadan">斋月</string>
+    <string name="ramadan_day">斋月 · 第 %1$d 天</string>
+    <string name="iftar_in">距开斋</string>
+    <string name="suhoor_ends_in">距封斋</string>
+    <string name="ramadan_times">封斋 %1$s\n开斋 %2$s</string>
+    <string-array name="prayer_names">
+        <item>晨礼</item>
+        <item>日出</item>
+        <item>晌礼</item>
+        <item>晡礼</item>
+        <item>昏礼</item>
+        <item>宵礼</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>穆哈兰月</item>
+        <item>赛法尔月</item>
+        <item>赖比尔·敖外里月</item>
+        <item>赖比尔·阿赫尔月</item>
+        <item>主马达·乌拉月</item>
+        <item>主马达·阿赫勒月</item>
+        <item>赖哲卜月</item>
+        <item>舍尔邦月</item>
+        <item>斋月</item>
+        <item>闪瓦勒月</item>
+        <item>都尔喀尔德月</item>
+        <item>都尔黑哲月</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>周日</item>
+        <item>周一</item>
+        <item>周二</item>
+        <item>周三</item>
+        <item>周四</item>
+        <item>周五</item>
+        <item>周六</item>
+    </string-array>
+    <string name="match_live">● 直播</string>
+    <string name="news">新闻</string>
+    <string name="favorite_clubs_state">喜爱的俱乐部（%1$d / %2$d）</string>
+    <string name="favorite_clubs_hint">最多选择 %1$d 家俱乐部。主屏幕按您选择的顺序，每隔 %2$d 秒轮流显示每家俱乐部在任何赛事（联赛、杯赛、洲际赛）中的最近两场比赛，并带有金星标记。</string>
+    <string name="clubs_clear">清除（使用主题的俱乐部）</string>
+    <string name="clubs_limit">最多 %d 家俱乐部。请先移除一家。</string>
+    <string name="hidden_apps_state">已隐藏的应用（%1$d）</string>
+    <string name="hidden_apps_hint">在应用上按“确定”可隐藏或重新显示它。隐藏的应用仍然安装着，从其他地方依然可以打开。</string>
+    <string name="hidden_apps_reset">使用主题的列表</string>
+    <string name="hidden_apps_row_hidden">%1$s · 已隐藏</string>
+    <string name="wallpapers_label">壁纸</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">宁静</string>
+    <string name="wallpapers_mine">我的图片</string>
+    <string name="wallpapers_plain">纯色</string>
+    <string name="wallpapers_hint">HomeLab：机架、终端与电路。宁静：适合任何家庭的平静场景。儿童：火箭、大海、城堡和恐龙，适合儿童电视。壁纸每隔几分钟更换。也可以选择纯色。伊斯兰：两大圣寺、斋月夜晚与图案。</string>
+    <string name="wallpapers_kids">儿童</string>
+    <string name="wallpapers_islamic">伊斯兰</string>
+    <string name="language_label">语言</string>
+    <string name="language_system">跟随电视</string>
+    <string name="cards_hint">逐一开启或关闭每张卡片。</string>
+    <string name="card_prayer">礼拜时间</string>
+    <string name="card_weather">天气</string>
+    <string name="card_football">足球</string>
+    <string name="card_clubs">我的俱乐部</string>
+    <string name="card_ramadan">斋月</string>
+    <string name="motion_label">动效</string>
+    <string name="motion_calm">平缓</string>
+    <string name="motion_lively">活泼</string>
+    <string name="motion_off">关闭</string>
+    <string name="memory_line">内存：%1$s</string>
+    <string name="motion_hint">平缓：柔和淡入淡出。活泼：卡片上浮、图标放大，占用更多内存。关闭：无动画，适合老旧电视。</string>
+    <string name="key_filter_label">遥控器按键</string>
+    <string name="key_filter_on">开</string>
+    <string name="key_filter_home">仅主屏幕</string>
+    <string name="key_filter_off">关</string>
+    <string name="key_filter_hint">开：YouTube 键、应用键和设置键均可使用。仅主屏幕：仅在主屏幕上可用，在其他应用内不可用，此时长按音量键会连续调节。关：所有位置都停用；如果长按音量键在您的电视上只调节一次，请选择“仅主屏幕”或“关”。</string>
+    <string name="text_size_label">文字大小</string>
+    <string name="text_size_small">小</string>
+    <string name="text_size_medium">中</string>
+    <string name="text_size_large">大</string>
+    <string name="text_size_hint">主屏幕上的卡片：小号显示 5 个，中号 4 个，大号 3 个。内容较多时，最后一个位置轮流显示其余内容。</string>
+    <string name="dock_position_label">底栏位置</string>
+    <string name="dock_position_bottom">底部</string>
+    <string name="dock_position_side">侧边</string>
+    <string name="dock_position_hint">常用应用的位置：底部一行，或侧边一列，其余应用排在旁边：英文界面在右侧，阿拉伯文界面在左侧。侧边一列可容纳约四到五个应用，更多时可滚动；上方的卡片会少一个位置。</string>
+    <string name="dock_style_label">底栏样式</string>
+    <string name="dock_style_band">色带</string>
+    <string name="dock_style_floating">浮动玻璃</string>
+    <string name="dock_style_hint">常用应用后面的底板。色带是 2.9 版的平面样式；浮动玻璃更轻盈，并会采用获得焦点应用的颜色。</string>
+    <string name="tile_corners_label">图块圆角</string>
+    <string name="tile_corners_normal">普通</string>
+    <string name="tile_corners_soft">柔和</string>
+    <string name="tile_corners_hint">应用图块、高亮和底栏底板的圆角程度。</string>
+    <string name="clock_style_label">时钟样式</string>
+    <string name="clock_style_plain">简约</string>
+    <string name="clock_style_glass">玻璃</string>
+    <string name="clock_style_hint">玻璃样式会把时间放在一个小的玻璃胶囊中。</string>
+    <string name="home_look_label">主屏外观</string>
+    <string name="home_look_classic">经典</string>
+    <string name="home_look_scenes">场景</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">经典即原来的主屏幕。场景在图块后方绘制全屏场景和大号时钟。OLED 为纯黑背景。</string>
+    <string name="scenes_credit">场景灵感来自 Seagey 的 couch-tv（MIT 许可）。</string>
+    <string name="scenes_label">场景</string>
+    <string name="scenes_hint">“场景”外观轮播哪些场景。至少保留一个。</string>
+    <string name="scene_night">夜晚</string>
+    <string name="scene_fog">雾</string>
+    <string name="scene_golden">金色</string>
+    <string name="scene_dawn">黎明</string>
+    <string name="scene_water">水线</string>
+    <string name="scene_seconds_label">每个场景的时长</string>
+    <string name="scene_seconds_value">%1$d 秒</string>
+    <string name="scene_seconds_hint">每个场景停留的时间，之后切换到下一个。用于“场景”外观。</string>
+    <string name="scene_sun_label">跟随太阳</string>
+    <string name="scene_sun_hint">根据一天中的时间选择场景，使用礼拜时间中设置的地点；未设置地点时使用时钟。开启时轮播暂停。</string>
+    <string name="scene_scrim_label">顶部遮罩</string>
+    <string name="scrim_off">关</string>
+    <string name="scrim_auto">自动</string>
+    <string name="scrim_on">开</string>
+    <string name="scene_scrim_hint">在标题栏后方加一层柔和遮罩，使明亮场景下日期仍清晰可读。自动：仅在明亮场景中添加。</string>
+    <string name="digits_label">数字</string>
+    <string name="digits_latin">拉丁数字（0 1 2）</string>
+    <string name="digits_arabic">阿拉伯-印度数字</string>
+    <string name="digits_hint">主屏幕和屏保上的数字：时钟、日期、礼拜时间、比分与温度。英文界面的时钟使用 Outfit 字体，该字体没有阿拉伯-印度数字，因此由电视字体提供。</string>
+    <string name="wallpaper_dim_label">壁纸变暗</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">壁纸图片上覆盖的暗色遮罩有多深。默认 35%。数值越低，图片越清楚；越高越平静。使用纯色时无效。</string>
+    <string name="prayer_method_unknown">未知的礼拜计算方法：%1$s</string>
+    <string name="prayer_method_label">礼拜时间</string>
+    <string name="asr_hanafi">哈乃斐派</string>
+    <string name="asr_maliki">马立克派</string>
+    <string name="asr_shafii">沙斐仪派</string>
+    <string name="asr_hanbali">罕百里派</string>
+    <string name="prayer_method_auto">自动（按城市）</string>
+    <string name="prayer_method_auto_value">自动：%1$s</string>
+    <string name="prayer_method_hint">由电视按您选择的方法计算。不同方法的时间可能与印刷历书相差几分钟；config.json 中的 prayer_adjust 可按分钟调整每个时间。</string>
+    <string name="hijri_shift_label">回历日期</string>
+    <string name="hijri_shift_hint">为按月象定日的国家增加回历日期天数，也会改变斋月的开始日期。显示在主屏幕和屏保上。</string>
+    <string name="prayer_alert_label">礼拜提醒</string>
+    <string name="prayer_alert_off">关</string>
+    <string name="prayer_alert_minutes">%1$d 分钟</string>
+    <string name="prayer_alert_hint">礼拜时间后的几分钟内，礼拜卡片会提示现在是该礼拜的时间。无声音。</string>
+    <string-array name="prayer_method_names">
+        <item>麦加乌姆库拉</item>
+        <item>埃及测绘总局</item>
+        <item>海湾地区</item>
+        <item>迪拜</item>
+        <item>卡塔尔</item>
+        <item>科威特</item>
+        <item>约旦</item>
+        <item>摩洛哥</item>
+        <item>阿尔及利亚</item>
+        <item>突尼斯</item>
+        <item>土耳其（宗教事务局）</item>
+        <item>穆斯林世界联盟</item>
+        <item>北美（ISNA）</item>
+        <item>卡拉奇</item>
+        <item>法国（12°）</item>
+        <item>俄罗斯</item>
+        <item>新加坡</item>
+        <item>马来西亚（JAKIM）</item>
+        <item>印尼（Kemenag）</item>
+    </string-array>
+    <string name="settings_section_look">外观</string>
+    <string name="settings_section_dock">底栏与卡片</string>
+    <string name="settings_section_prayer">礼拜与斋月</string>
+    <string name="settings_section_motion">动效</string>
+    <string name="settings_section_look_hint">桌面的外观：语言、壁纸、颜色、数字与时钟。</string>
+    <string name="settings_section_dock_hint">您的应用和卡片位于何处，以及它们的大小。</string>
+    <string name="settings_section_prayer_hint">礼拜时间的计算与显示方式，以及回历日期。</string>
+    <string name="settings_section_motion_hint">桌面的动效幅度。</string>
+    <string name="language_hint">桌面的语言。“跟随电视”即与电视一致。</string>
+    <string name="columns_hint">应用网格每行显示多少个应用。</string>
+    <string name="plain_colour_label">纯色</string>
+    <string name="plain_colour_hint">以纯色深色代替壁纸图片。</string>
+    <string name="asr_label">晡礼</string>
+    <string name="tv_settings_hint">打开电视本身的设置。</string>
+    <string name="check_updates">检查更新</string>
+    <string name="check_updates_hint">在线版会向 GitHub 查询更新版本，您确认后可安装；离线版会在浏览器中打开发布页面。</string>
+    <string name="update_checking">正在检查…</string>
+    <string name="update_found">有可用更新 %1$s</string>
+    <string name="update_current">已是最新版本</string>
+    <string name="update_none">无法连接 GitHub，请稍后再试。</string>
+    <string name="update_timeout">检查耗时过长，请稍后再试。</string>
+    <string name="update_offline_info">此版本没有网络。浏览器将打开发布页面：github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">赖买丹·穆巴拉克</string>
+    <string name="ramadan_last_ten">最后十夜 · 第 %1$d 天</string>
+    <string name="ramadan_start_label">斋月开始日</string>
+    <string name="ramadan_start_hint">如果您所在国家宣布了另一天，请在此选择：左右键选择，确定键保存。仅对本次斋月有效。</string>
+    <string name="ramadan_start_auto">自动 · %1$s</string>
+    <string name="ramadan_start_picked">已选 · %1$s</string>
+    <string name="makkah_live">麦加直播</string>
+    <string name="makkah_live_channel">沙特古兰经电视</string>
+    <string name="makkah_live_no_app">此电视上没有可打开该直播的应用。</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">距斋月还有 %1$d 天（预计）</item>
+        <item quantity="other">距斋月还有 %1$d 天（预计）</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">距开斋节还有 %1$d 天（预计）</item>
+        <item quantity="other">距开斋节还有 %1$d 天（预计）</item>
+    </plurals>
+    <string name="card_live">麦加与麦地那直播</string>
+    <string name="madinah_live">麦地那直播</string>
+    <string name="madinah_live_channel">沙特圣训电视</string>
+    <string name="settings_section_system">系统</string>
+    <string name="settings_section_system_hint">遥控器按键、主题、主屏幕应用、电视设置与更新。</string>
+    <string name="settings_choosing">左右键选择，确定键保存，返回键取消。</string>
+    <string name="city_label">城市</string>
+    <string name="city_hint">用于礼拜时间；在线版还用于 Open-Meteo 提供的天气。时间按该城市的当地时间显示。</string>
+    <string name="city_from_config">已保存的地点</string>
+    <string name="city_none">未设置</string>
+    <string name="city_use_config">默认地点</string>
+    <string-array name="region_names">
+        <item>中东</item>
+        <item>非洲</item>
+        <item>欧洲</item>
+        <item>亚洲</item>
+        <item>美洲</item>
+        <item>大洋洲</item>
+    </string-array>
+    <string name="update_auto">自动检查</string>
+    <string name="update_auto_hint">在线版每天向 GitHub 查询一次最新版本号。未经您同意不会下载任何内容。</string>
+    <string name="update_notice">新更新 %1$s</string>
+    <string name="update_dismiss">忽略</string>
+    <string name="update_permission">要更新，请允许本应用安装未知应用，然后返回此处。</string>
+    <string name="update_permission_button">打开权限设置</string>
+    <string name="update_permission_missing">此电视没有该权限的设置页面。请用 adb 安装更新。</string>
+    <string name="update_downloading">正在下载… %1$d%%</string>
+    <string name="update_installing">等待您确认…</string>
+    <string name="update_retry">重试</string>
+    <string name="update_cancelled">更新已取消。</string>
+    <string name="update_err_download">下载失败，请检查网络后重试。</string>
+    <string name="update_err_size">下载的文件比预期大。</string>
+    <string name="update_err_space">电视存储空间不足。</string>
+    <string name="update_err_file">下载的文件不是有效的更新。</string>
+    <string name="update_err_older">下载的文件不比当前版本新。</string>
+    <string name="update_err_signer">下载的文件使用了另一个密钥签名，未予安装。</string>
+    <string name="update_err_install">Android 无法安装此更新。</string>
+    <string name="hijri_era">回历</string>
+    <string name="settings_section_saver">屏保</string>
+    <string name="settings_section_saver_hint">电视屏保的样式和颜色。请先将 tvhome 设为电视屏保（见安装指南）。</string>
+    <string name="saver_face_label">样式</string>
+    <string name="saver_face_hint">经典为缓慢移动的时钟。按 OK 打开列表。</string>
+    <string name="saver_face_classic">经典</string>
+    <string name="saver_face_digital">大号数字</string>
+    <string name="saver_face_analog">圆形指针</string>
+    <string name="saver_face_makkah">禁寺之夜 · 麦加</string>
+    <string name="saver_face_madinah">圣寺之夜 · 麦地那</string>
+    <string name="saver_face_lanterns">斋月灯笼</string>
+    <string name="saver_palette_label">颜色</string>
+    <string name="saver_palette_hint">用于大号数字和圆形指针样式。</string>
+    <string name="saver_palette_night">夜色与金</string>
+    <string name="saver_palette_emerald">祖母绿</string>
+    <string name="saver_palette_cream">暖米色</string>
+    <string name="saver_rotate_label">轮换样式</string>
+    <string name="saver_rotate_hint">每 10 分钟更换样式。经典样式不参与轮换。</string>
+    <string name="saver_preview">立即预览</string>
+    <string name="saver_preview_hint">全屏显示屏保。按返回键关闭。</string>
+    <string name="ramadan_days_title">距离斋月</string>
+    <string name="ramadan_expected_on">预计 %1$s</string>
+    <string name="eid_greeting">开斋节快乐</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="other">天</item>
+    </plurals>
+    <string name="licenses">许可证</string>
+    <string name="licenses_hint">开源许可证与致谢</string>
 </resources>

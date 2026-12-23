@@ -62,8 +62,7 @@ If the TV loops on boot, stop and use the [rescue](INSTALL.md#rescue) first.
 5. **Turn Wireless debugging off** on the TV (Settings > System > Developer options). It stays on after a reboot until
    you turn it off.
 
-Going back to an older tvhome release instead of removing it is a different path: see "Going back to 3.0.1, 3.0.0,
-2.9.0 or older" in INSTALL.md.
+Going back to an older tvhome release instead of removing it is a different path: see "Going back to an older release" in INSTALL.md.
 
 ## What we leave on, and why
 

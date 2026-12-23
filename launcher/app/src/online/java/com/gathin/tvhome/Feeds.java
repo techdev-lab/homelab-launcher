@@ -189,6 +189,7 @@ final class Feeds {
             String state = Interests.tsdbState(e.optString("strStatus", ""));
             String hs = e.isNull("intHomeScore") ? "" : e.optString("intHomeScore", "");
             String as = e.isNull("intAwayScore") ? "" : e.optString("intAwayScore", "");
+            if (ContentFilter.blocked(e.optString("strLeague", ""), home, away)) continue;
             // Team ids get a "t" so they never collide with ESPN ids in names_ar.json or the favourite clubs.
             out.add(new Interests.Match(e.optString("strLeague", code), code, "t" + homeId, "t" + awayId, home, away,
                     hs, as, state, "", start));
@@ -232,13 +233,15 @@ final class Feeds {
                 ? ev.optJSONArray("competitions").optJSONObject(0) : null;
         JSONArray sides = comp != null ? comp.optJSONArray("competitors") : null;
         if (sides == null || sides.length() != 2) return null;
-        String home = "", away = "", hs = "", as = "", homeId = "", awayId = "";
+        String home = "", away = "", full = "", hs = "", as = "", homeId = "", awayId = "";
         for (int i = 0; i < 2; i++) {
             JSONObject c = sides.optJSONObject(i);
             if (c == null) return null;
             JSONObject team = c.optJSONObject("team");
             String name = team != null ? team.optString("shortDisplayName", team.optString("displayName", "")) : "";
             String id = team != null ? team.optString("id", "") : "";
+            // The short name can hide the city ("M. ..."), so the full one is checked too.
+            if (team != null) full += " | " + team.optString("displayName", "");
             if ("home".equals(c.optString("homeAway"))) {
                 home = name;
                 homeId = id;
@@ -264,7 +267,7 @@ final class Feeds {
         } catch (Exception e) {
             return null;
         }
-        if (home.isEmpty() || away.isEmpty()) return null;
+        if (home.isEmpty() || away.isEmpty() || ContentFilter.blocked(league, home, away, full)) return null;
         return new Interests.Match(league, code, homeId, awayId, home, away, hs, as, state, clock, start);
     }
 
@@ -278,7 +281,7 @@ final class Feeds {
     static List<Interests.Headline> headlines(List<String> feeds) {
         List<Interests.Headline> out = new ArrayList<>();
         for (String url : feeds) {
-            if (!Interests.validFeed(url)) continue;
+            if (!Interests.validFeed(url) || ContentFilter.blockedHost(host(url))) continue;
             try {
                 out.addAll(rss(get(url), host(url)));
             } catch (Exception e) {
@@ -322,7 +325,7 @@ final class Feeds {
                 if ("item".equals(n) || "entry".equals(n)) inItem = true;
                 else if (inItem && "title".equals(n)) {
                     String t = p.nextText().replaceAll("\\s+", " ").trim();
-                    if (!t.isEmpty()) out.add(new Interests.Headline(t, source));
+                    if (!t.isEmpty() && !ContentFilter.blocked(t)) out.add(new Interests.Headline(t, source));
                     inItem = false;
                 }
             }

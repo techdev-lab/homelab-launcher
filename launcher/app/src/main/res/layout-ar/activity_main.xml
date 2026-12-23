@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Arabic header: the Hebrew right-to-left header (layout-iw) copied as is. Keep the three in step. -->
+<!-- Right-to-left header. layout-ur is a byte copy of layout-ar (tested). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
     android:layout_width="match_parent"
@@ -248,7 +248,7 @@
     </LinearLayout>
 
     <!-- The dock as a column on the right edge (dock_position "right"; hidden otherwise). Placed under the top-bar
-         buttons in code (MainActivity.placeSideDock). Keep in step across layout, layout-ar and layout-iw. -->
+         buttons in code (MainActivity.placeSideDock). Keep in step across layout, layout-ar and layout-ur. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/dockList"
         android:layout_width="156dp"

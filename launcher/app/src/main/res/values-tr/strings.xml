@@ -17,6 +17,9 @@
     <string name="offline">Çevrimdışı</string>
     <string name="not_available">Bu TV’de kullanılamıyor</string>
     <string name="cant_open">%1$s açılamıyor</string>
+    <string name="tile_menu_open">Aç</string>
+    <string name="tile_menu_uninstall">Kaldır</string>
+    <string name="tile_menu_uninstall_failed">%1$s kaldırılamıyor</string>
     <string name="date_format">d MMMM EEEE</string>
     <string name="dream_name">Saat</string>
     <string name="vpn">VPN</string>
@@ -35,7 +38,291 @@
     <string name="follow_theme">Temayı izle (TV seçimlerini sıfırla)</string>
     <string name="follow_theme_hint">Geçerli temanın veya yerleşik ayarların düzenini ve hareketini kullanır. Tema uygulamak ya da sıfırlamak TV seçimlerini de temizler.</string>
     <string name="tv_settings">TV sistem ayarları</string>
+    <string name="quick_picture">Ekran</string>
+    <string name="quick_network">Ağ</string>
+    <string name="quick_apps">Uygulamalar</string>
+    <string name="quick_apps_hint">Yeniden etkinleştir</string>
     <string name="on">Açık</string>
     <string name="off">Kapalı</string>
     <string name="enable">Etkinleştir</string>
+    <string name="weather">Hava durumu</string>
+    <string name="last_updated">son güncelleme %1$s</string>
+    <string name="weather_clear">Açık</string>
+    <string name="weather_partly_cloudy">Parçalı bulutlu</string>
+    <string name="weather_cloudy">Bulutlu</string>
+    <string name="weather_fog">Sis</string>
+    <string name="weather_drizzle">Çiseleme</string>
+    <string name="weather_rain">Yağmur</string>
+    <string name="weather_snow">Kar</string>
+    <string name="weather_storm">Fırtınalı</string>
+    <string name="prayer_times">Namaz vakitleri</string>
+    <string name="prayer_in">%1$s vaktine kalan</string>
+    <string name="prayer_next">%1$s: %2$s kaldı</string>
+    <string name="prayer_now">%1$s vakti</string>
+    <string name="prayer_now_big">Şimdi</string>
+    <string name="ramadan">Ramazan</string>
+    <string name="ramadan_day">Ramazan · %1$d. gün</string>
+    <string name="iftar_in">İftara kalan</string>
+    <string name="suhoor_ends_in">Sahura kalan</string>
+    <string name="ramadan_times">Sahur bitişi %1$s\nİftar %2$s</string>
+    <string-array name="prayer_names">
+        <item>İmsak</item>
+        <item>Güneş</item>
+        <item>Öğle</item>
+        <item>İkindi</item>
+        <item>Akşam</item>
+        <item>Yatsı</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharrem</item>
+        <item>Safer</item>
+        <item>Rebiülevvel</item>
+        <item>Rebiülahir</item>
+        <item>Cemaziyelevvel</item>
+        <item>Cemaziyelahir</item>
+        <item>Recep</item>
+        <item>Şaban</item>
+        <item>Ramazan</item>
+        <item>Şevval</item>
+        <item>Zilkade</item>
+        <item>Zilhicce</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>Paz</item>
+        <item>Pzt</item>
+        <item>Sal</item>
+        <item>Çar</item>
+        <item>Per</item>
+        <item>Cum</item>
+        <item>Cmt</item>
+    </string-array>
+    <string name="match_live">● CANLI</string>
+    <string name="news">Haberler</string>
+    <string name="favorite_clubs_state">Favori kulüpler (%1$d / %2$d)</string>
+    <string name="favorite_clubs_hint">En fazla %1$d kulüp seçin. Ana ekran her kulübün lig, kupa ve kıta maçlarından sonraki iki maçını, seçtiğiniz sırayla, her %2$d saniyede bir altın yıldızla gösterir.</string>
+    <string name="clubs_clear">Temizle (temanın kulüplerini kullan)</string>
+    <string name="clubs_limit">En fazla %d kulüp. Önce birini kaldırın.</string>
+    <string name="hidden_apps_state">Gizli uygulamalar (%1$d)</string>
+    <string name="hidden_apps_hint">Bir uygulamada Tamam, onu gizler ya da yeniden gösterir. Gizli uygulama yüklü kalır ve her yerden açılmaya devam eder.</string>
+    <string name="hidden_apps_reset">Temanın listesini kullan</string>
+    <string name="hidden_apps_row_hidden">%1$s · gizli</string>
+    <string name="wallpapers_label">Duvar kağıtları</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">Sakin</string>
+    <string name="wallpapers_mine">Resimlerim</string>
+    <string name="wallpapers_plain">Düz</string>
+    <string name="wallpapers_hint">HomeLab: raflar, terminaller ve devreler. Sakin: her ev için dingin sahneler. Çocuk: roketler, deniz, kaleler ve dinozorlar. Birkaç dakikada bir değişir. Ya da düz bir renk seçin. İslami: Kutsal Camiler, Ramazan geceleri ve desenler.</string>
+    <string name="wallpapers_kids">Çocuk</string>
+    <string name="wallpapers_islamic">İslami</string>
+    <string name="language_label">Dil</string>
+    <string name="language_system">TV dili</string>
+    <string name="cards_hint">Her kartı açın veya kapatın.</string>
+    <string name="card_prayer">Namaz vakitleri</string>
+    <string name="card_weather">Hava durumu</string>
+    <string name="card_football">Futbol</string>
+    <string name="card_clubs">Kulüplerim</string>
+    <string name="card_ramadan">Ramazan</string>
+    <string name="motion_label">Hareket</string>
+    <string name="motion_calm">Sakin</string>
+    <string name="motion_lively">Canlı</string>
+    <string name="motion_off">Kapalı</string>
+    <string name="memory_line">Bellek: %1$s</string>
+    <string name="motion_hint">Sakin: yumuşak geçişler. Canlı: kutucuklar yükselir, simgeler büyür; daha fazla bellek kullanır. Kapalı: animasyon yok, yavaş TV’lerde en iyisi.</string>
+    <string name="key_filter_label">Kumanda tuşları</string>
+    <string name="key_filter_on">Açık</string>
+    <string name="key_filter_home">Yalnızca ana ekran</string>
+    <string name="key_filter_off">Kapalı</string>
+    <string name="key_filter_hint">Açık: YouTube tuşu, uygulama tuşları ve Ayarlar tuşu çalışır. Yalnızca ana ekran: ana ekranda çalışır, diğer uygulamalarda çalışmaz; orada Ses tuşuna basılı tutmak tekrarlanır. Kapalı: her yerde durur; TV’nizde Ses tuşunu basılı tutmak yalnızca bir kez değiştiriyorsa Yalnızca ana ekran ya da Kapalı seçin.</string>
+    <string name="text_size_label">Yazı boyutu</string>
+    <string name="text_size_small">Küçük</string>
+    <string name="text_size_medium">Orta</string>
+    <string name="text_size_large">Büyük</string>
+    <string name="text_size_hint">Ana ekrandaki kartlar: küçük 5, orta 4, büyük 3 gösterir. Daha fazlası varsa son yer sırayla kalanları gösterir.</string>
+    <string name="dock_position_label">Dock konumu</string>
+    <string name="dock_position_bottom">Alt</string>
+    <string name="dock_position_side">Yan</string>
+    <string name="dock_position_hint">Favori uygulamalarınız: alta sıra halinde ya da yanda sütun halinde, diğer uygulamalar yanında. İngilizce ekranda sağda, Arapça ekranda solda. Sütun dört beş uygulama alır, fazlası için kayar; yukarıdaki kartların bir yeri azalır.</string>
+    <string name="dock_style_label">Dock stili</string>
+    <string name="dock_style_band">Şerit</string>
+    <string name="dock_style_floating">Yüzen cam</string>
+    <string name="dock_style_hint">Favori uygulamaların arkasındaki levha. Şerit 2.9’un düz görünümüdür; yüzen cam daha hafif olup odaktaki uygulamanın rengini alır.</string>
+    <string name="tile_corners_label">Kutucuk köşeleri</string>
+    <string name="tile_corners_normal">Normal</string>
+    <string name="tile_corners_soft">Yumuşak</string>
+    <string name="tile_corners_hint">Uygulama kutucuklarının, vurgunun ve dock levhasının ne kadar yuvarlak olduğu.</string>
+    <string name="clock_style_label">Saat stili</string>
+    <string name="clock_style_plain">Düz</string>
+    <string name="clock_style_glass">Cam</string>
+    <string name="clock_style_hint">Cam, saati küçük bir cam kapsülde gösterir.</string>
+    <string name="home_look_label">Ana ekran görünümü</string>
+    <string name="home_look_classic">Klasik</string>
+    <string name="home_look_scenes">Sahneler</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">Klasik, ana ekranın eski hali. Sahneler, kutucukların arkasında büyük saatli tam ekran bir sahne çizer. OLED düz siyahtır.</string>
+    <string name="scenes_credit">Sahneler, Seagey’in couch-tv projesinden esinlenmiştir (MIT).</string>
+    <string name="scenes_label">Sahneler</string>
+    <string name="scenes_hint">Sahneler görünümünde hangi sahnelerin gösterileceği. En az biri açık kalır.</string>
+    <string name="scene_night">Gece</string>
+    <string name="scene_fog">Sis</string>
+    <string name="scene_golden">Altın</string>
+    <string name="scene_dawn">Şafak</string>
+    <string name="scene_water">Su hattı</string>
+    <string name="scene_seconds_label">Sahne başına saniye</string>
+    <string name="scene_seconds_value">%1$d sn</string>
+    <string name="scene_seconds_hint">Her sahnenin bir sonrakine geçmeden ne kadar kaldığı. Sahneler görünümü kullanır.</string>
+    <string name="scene_sun_label">Güneşi takip et</string>
+    <string name="scene_sun_hint">Sahneyi günün saatine göre seçer; namaz vakitleri için ayarlanan yeri kullanır, yer yoksa saati kullanır. Bu açıkken döngü durur.</string>
+    <string name="scene_scrim_label">Üst gölge</string>
+    <string name="scrim_off">Kapalı</string>
+    <string name="scrim_auto">Otomatik</string>
+    <string name="scrim_on">Açık</string>
+    <string name="scene_scrim_hint">Parlak bir sahnede tarihin okunabilmesi için başlığın arkasında yumuşak bir gölge. Otomatik yalnızca parlak sahnelere ekler.</string>
+    <string name="digits_label">Rakamlar</string>
+    <string name="digits_latin">Latin (0 1 2)</string>
+    <string name="digits_arabic">Doğu Arap rakamları</string>
+    <string name="digits_hint">Ana ekran ve ekran koruyucudaki sayılar: saat, tarihler, namaz vakitleri, skorlar ve sıcaklıklar. İngilizce ekranda saat Outfit yazı tipiyle çizilir; Outfit Doğu Arap rakamlarını içermediğinden bu rakamları TV’nin yazı tipi sağlar.</string>
+    <string name="wallpaper_dim_label">Duvar kağıdı karartma</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">Duvar kağıdı resminin üzerindeki perdenin ne kadar koyu olduğu. Varsayılan %35’tir. Düşük değer resmi daha çok gösterir; yüksek değer daha sakindir. Düz renkte etkisi yoktur.</string>
+    <string name="prayer_method_unknown">Bilinmeyen namaz vakti yöntemi: %1$s</string>
+    <string name="prayer_method_label">Namaz vakitleri</string>
+    <string name="asr_hanafi">Hanefi</string>
+    <string name="asr_maliki">Maliki</string>
+    <string name="asr_shafii">Şafii</string>
+    <string name="asr_hanbali">Hanbeli</string>
+    <string name="prayer_method_auto">Otomatik (şehre göre)</string>
+    <string name="prayer_method_auto_value">Otomatik: %1$s</string>
+    <string name="prayer_method_hint">TV’de seçtiğiniz yöntemle hesaplanır. Her yöntem kendi vaktini verir; basılı takvimden birkaç dakika farklı olabilir. config.json içindeki prayer_adjust her vakti dakika olarak kaydırır.</string>
+    <string name="hijri_shift_label">Hicri tarih</string>
+    <string name="hijri_shift_hint">Hicri tarihe eklenen gün sayısı; hilal gözlemini izleyen bir ülke için. Ramazan başlangıcını da kaydırır. Ana ekranda ve ekran koruyucuda gösterilir.</string>
+    <string name="prayer_alert_label">Namaz uyarısı</string>
+    <string name="prayer_alert_off">Kapalı</string>
+    <string name="prayer_alert_minutes">%1$d dk</string>
+    <string name="prayer_alert_hint">Bir namaz vaktinden sonraki birkaç dakika boyunca namaz kartı o namazın vaktinin geldiğini belirtir. Ses yok.</string>
+    <string-array name="prayer_method_names">
+        <item>Umm al-Qura (Mekke)</item>
+        <item>Mısır Genel Harita Kurumu</item>
+        <item>Körfez Bölgesi</item>
+        <item>Dubai</item>
+        <item>Katar</item>
+        <item>Kuveyt</item>
+        <item>Ürdün</item>
+        <item>Fas</item>
+        <item>Cezayir</item>
+        <item>Tunus</item>
+        <item>Türkiye (Diyanet)</item>
+        <item>Dünya Müslüman Birliği</item>
+        <item>Kuzey Amerika (ISNA)</item>
+        <item>Karaçi</item>
+        <item>Fransa (12°)</item>
+        <item>Rusya</item>
+        <item>Singapur</item>
+        <item>Malezya (JAKIM)</item>
+        <item>Endonezya (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">Görünüm</string>
+    <string name="settings_section_dock">Dock ve kartlar</string>
+    <string name="settings_section_prayer">Namaz ve Ramazan</string>
+    <string name="settings_section_motion">Hareket</string>
+    <string name="settings_section_look_hint">Başlatıcının görünümü: dil, duvar kağıdı, renkler, rakamlar ve saat.</string>
+    <string name="settings_section_dock_hint">Uygulamalarınız ve kartlarınız nerede ve ne kadar büyük.</string>
+    <string name="settings_section_prayer_hint">Namaz vakitlerinin nasıl hesaplanıp gösterileceği ve hicri tarih.</string>
+    <string name="settings_section_motion_hint">Başlatıcının ne kadar hareket ettiği.</string>
+    <string name="language_hint">Başlatıcının dili. Sistem TV’yi izler.</string>
+    <string name="columns_hint">Uygulama ızgarasının bir satırında kaç uygulama olacağı.</string>
+    <string name="plain_colour_label">Düz renk</string>
+    <string name="plain_colour_hint">Duvar kağıdı resmi yerine koyu düz bir renk.</string>
+    <string name="asr_label">İkindi</string>
+    <string name="tv_settings_hint">TV’nin kendi ayarlarını açar.</string>
+    <string name="check_updates">Güncellemeleri denetle</string>
+    <string name="check_updates_hint">Çevrimiçi sürüm GitHub’dan daha yeni bir sürüm ister ve onayınızdan sonra kurabilir; çevrimdışı sürüm tarayıcıda sürüm sayfasını açar.</string>
+    <string name="update_checking">Denetleniyor…</string>
+    <string name="update_found">%1$s güncellemesi var</string>
+    <string name="update_current">Bu en yeni sürüm</string>
+    <string name="update_none">GitHub’a ulaşılamadı. Daha sonra tekrar deneyin.</string>
+    <string name="update_timeout">Denetim çok uzun sürdü. Daha sonra tekrar deneyin.</string>
+    <string name="update_offline_info">Bu sürümün ağ bağlantısı yok. Tarayıcı sürüm sayfasını açar: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">Ramazanınız mübarek olsun</string>
+    <string name="ramadan_last_ten">Son on gece · %1$d. gün</string>
+    <string name="ramadan_start_label">Ramazan başlangıcı</string>
+    <string name="ramadan_start_hint">Ülkeniz başka bir gün açıklarsa buradan seçin: Sol ve Sağ seçer, Tamam kaydeder. Yalnızca bu Ramazan için geçerlidir.</string>
+    <string name="ramadan_start_auto">Otomatik · %1$s</string>
+    <string name="ramadan_start_picked">Seçilen · %1$s</string>
+    <string name="makkah_live">Mekke canlı</string>
+    <string name="makkah_live_channel">Suudi Kuran TV</string>
+    <string name="makkah_live_no_app">Bu TV’deki hiçbir uygulama canlı yayını açamıyor.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">Ramazan’a %1$d gün (tahmini)</item>
+        <item quantity="other">Ramazan’a %1$d gün (tahmini)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">Ramazan Bayramı’na %1$d gün (tahmini)</item>
+        <item quantity="other">Ramazan Bayramı’na %1$d gün (tahmini)</item>
+    </plurals>
+    <string name="card_live">Mekke ve Medine canlı</string>
+    <string name="madinah_live">Medine canlı</string>
+    <string name="madinah_live_channel">Suudi Sünnet TV</string>
+    <string name="settings_section_system">Sistem</string>
+    <string name="settings_section_system_hint">Kumanda tuşları, tema, ana ekran uygulaması, TV ayarları ve güncellemeler.</string>
+    <string name="settings_choosing">Sol ve Sağ seçer, Tamam kaydeder, Geri iptal eder.</string>
+    <string name="city_label">Şehir</string>
+    <string name="city_hint">Namaz vakitleri için ve çevrimiçi sürümde Open-Meteo’dan hava durumu için. Vakitler şehrin yerel saatiyle gösterilir.</string>
+    <string name="city_from_config">Kayıtlı konum</string>
+    <string name="city_none">Ayarlanmadı</string>
+    <string name="city_use_config">Varsayılan konum</string>
+    <string-array name="region_names">
+        <item>Orta Doğu</item>
+        <item>Afrika</item>
+        <item>Avrupa</item>
+        <item>Asya</item>
+        <item>Amerika</item>
+        <item>Okyanusya</item>
+    </string-array>
+    <string name="update_auto">Otomatik denetle</string>
+    <string name="update_auto_hint">Çevrimiçi sürüm günde bir kez GitHub’dan en yeni sürüm numarasını ister. Siz istemedikçe hiçbir şey indirilmez.</string>
+    <string name="update_notice">Yeni güncelleme %1$s</string>
+    <string name="update_dismiss">Kapat</string>
+    <string name="update_permission">Güncellemek için bu uygulamaya bilinmeyen uygulama kurma izni verin, sonra buraya dönün.</string>
+    <string name="update_permission_button">İzni aç</string>
+    <string name="update_permission_missing">Bu TV’de bu izin için ekran yok. Güncellemeyi adb ile kurun.</string>
+    <string name="update_downloading">İndiriliyor… %1$d%%</string>
+    <string name="update_installing">Onayınız bekleniyor…</string>
+    <string name="update_retry">Yeniden dene</string>
+    <string name="update_cancelled">Güncelleme iptal edildi.</string>
+    <string name="update_err_download">İndirme başarısız oldu. Ağı kontrol edip tekrar deneyin.</string>
+    <string name="update_err_size">İndirilen dosya beklenenden büyük.</string>
+    <string name="update_err_space">Bu TV’de yeterli boş alan yok.</string>
+    <string name="update_err_file">İndirilen dosya geçerli bir güncelleme değil.</string>
+    <string name="update_err_older">İndirilen dosya bu sürümden daha yeni değil.</string>
+    <string name="update_err_signer">İndirilen dosya başka bir anahtarla imzalanmış; kurulmadı.</string>
+    <string name="update_err_install">Android güncellemeyi kuramadı.</string>
+    <string name="hijri_era">H</string>
+    <string name="settings_section_saver">Ekran koruyucu</string>
+    <string name="settings_section_saver_hint">TV ekran koruyucusu: görünümü ve renkleri. Önce TV ekran koruyucusu olarak tvhome seçin (kurulum kılavuzuna bakın).</string>
+    <string name="saver_face_label">Görünüm</string>
+    <string name="saver_face_hint">Klasik, kayan saattir. OK listeyi açar.</string>
+    <string name="saver_face_classic">Klasik</string>
+    <string name="saver_face_digital">Büyük dijital</string>
+    <string name="saver_face_analog">Yuvarlak analog</string>
+    <string name="saver_face_makkah">Harem gecesi · Mekke</string>
+    <string name="saver_face_madinah">Harem gecesi · Medine</string>
+    <string name="saver_face_lanterns">Ramazan fenerleri</string>
+    <string name="saver_palette_label">Renkler</string>
+    <string name="saver_palette_hint">Büyük dijital ve yuvarlak analog için.</string>
+    <string name="saver_palette_night">Gece ve altın</string>
+    <string name="saver_palette_emerald">Zümrüt</string>
+    <string name="saver_palette_cream">Sıcak krem</string>
+    <string name="saver_rotate_label">Görünümleri değiştir</string>
+    <string name="saver_rotate_hint">Her 10 dakikada görünüm değişir. Klasik buna dahil değildir.</string>
+    <string name="saver_preview">Önizle</string>
+    <string name="saver_preview_hint">Ekran koruyucuyu tam ekran gösterir. Geri tuşu kapatır.</string>
+    <string name="ramadan_days_title">Ramazan\'a kalan</string>
+    <string name="ramadan_expected_on">Beklenen: %1$s</string>
+    <string name="eid_greeting">Ramazan Bayramınız mübarek olsun</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="one">gün</item>
+        <item quantity="other">gün</item>
+    </plurals>
+    <string name="licenses">Lisanslar</string>
+    <string name="licenses_hint">Açık kaynak lisansları ve katkılar</string>
 </resources>

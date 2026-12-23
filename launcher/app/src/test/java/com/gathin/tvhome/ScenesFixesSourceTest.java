@@ -31,7 +31,7 @@ public class ScenesFixesSourceTest {
     @Test
     public void theHeaderDividerIsHiddenInScenesAndExistsInEveryLayout() throws IOException {
         assertTrue(read("src/main/java/com/gathin/tvhome/MainActivity.java").contains("R.id.headerDivider"));
-        for (String dir : new String[]{"layout", "layout-ar", "layout-iw"}) {
+        for (String dir : new String[]{"layout", "layout-ar", "layout-ur"}) {
             String xml = read("src/main/res/" + dir + "/activity_main.xml");
             assertEquals(dir + " must name the divider once", 1, count(xml, "@+id/headerDivider"));
         }

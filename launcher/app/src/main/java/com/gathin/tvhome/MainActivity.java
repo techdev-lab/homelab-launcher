@@ -3,6 +3,7 @@ package com.gathin.tvhome;
 import android.animation.ArgbEvaluator;
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.SharedPreferences;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
@@ -87,6 +88,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private static final int LAUNCHER_SETTINGS_REQUEST = 42;
     /** Sent by QuickSettingsActivity: open Launcher settings from here so Home rebuilds when they close. */
     static final String ACTION_LAUNCHER_SETTINGS = "com.gathin.tvhome.action.LAUNCHER_SETTINGS";
+    /**
+     * MainActivity is exported (it is Home), so any app can send it the action above. Only an intent carrying this
+     * per-process token, which nothing outside the launcher can read, opens the settings.
+     */
+    static final String EXTRA_SETTINGS_TOKEN = "com.gathin.tvhome.extra.SETTINGS_TOKEN";
+    static final String SETTINGS_TOKEN = java.util.UUID.randomUUID().toString();
     /** Tiles per row and dock slots (res/values/config.xml, columns). Set in onCreate. */
     static int COLUMNS = 4;
     private boolean rtlAppGrid;
@@ -133,6 +140,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** Language, Hijri date and the interests strip from config.json (see Interests). */
     private Interests.Settings interestsCfg = Interests.Settings.NONE;
     private LinearLayout interestsStrip;
+    /** The "new update" notice, made the first time it is needed. */
+    private LinearLayout updateBar;
     /**
      * Latest online data, replaced whole by the feed thread and read on the main thread. Static: a settings change
      * rebuilds Home (recreate()), and a new Home must show the last data at once instead of empty cards until the
@@ -145,6 +154,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private static volatile Interests.Weather weather;
     /** When each of the three was last fetched with data (FeedKeep keeps it through one empty fetch, for an hour). */
     private static volatile long matchesAtMs, headlinesAtMs, weatherAtMs;
+    /** What each part was fetched for (FeedCache's keys), and whether it came from disk rather than this process. */
+    private static volatile String matchesKey = "", weatherKey = "", clubsKey = "";
+    private static volatile boolean matchesRestored, weatherRestored, clubsRestored;
+    private static volatile long clubsAtMs;
+    /** Held while the data above changes and while it is copied for the stored file, so a save never mixes two fetches. */
+    private static final Object FEED_LOCK = new Object();
+    /** The stored copy is read once per process. */
+    private static boolean feedCacheRead;
     /** The language the static data above was fetched in; null before the first Home. */
     private static Boolean cachedArabic;
     private int headlineIndex;
@@ -259,7 +276,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** Hides the glass when focus leaves the tiles; a field so onDestroy can remove it (see onCreate). */
     private final ViewTreeObserver.OnGlobalFocusChangeListener focusListener = (oldF, newF) -> {
         boolean onTile = newF != null && newF.getId() == R.id.card;
-        if (!onTile) hideGlass();
+        if (!onTile) {
+            hideGlass();
+            // Beside the side column the name belongs to one tile, so it leaves with the focus.
+            if (sideDock) hideHero();
+        }
     };
     private final IntentFilter packageFilter = new IntentFilter();
     private final BroadcastReceiver packageReceiver = new BroadcastReceiver() {
@@ -401,9 +422,18 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         interestsCfg = cfg.interests;
         hijriDate = findViewById(R.id.hijriDate);
-        if (interestsCfg.hijriDate) hijriDate.setVisibility(View.VISIBLE);
+        if (interestsCfg.hijriDate) {
+            hijriDate.setVisibility(View.VISIBLE);
+            // setFormat below prints at once, with the process locale: that has to be the screen's.
+            Locale.setDefault(getResources().getConfiguration().getLocales().get(0));
+            android.widget.TextClock day = findViewById(R.id.date);
+            day.setFormat12Hour(Hijri.withoutWeekday(day.getFormat12Hour()));
+            day.setFormat24Hour(Hijri.withoutWeekday(day.getFormat24Hour()));
+            refreshClocks(); // the other clocks too, now that the locale is set
+        }
         interestsStrip = findViewById(R.id.interests);
         dropFeedDataIfLanguageChanged();
+        syncFeedCache();
         appKeys = cfg.appKeys;
         vpnApp = cfg.vpnApp;
         textSize = cfg.textSize;
@@ -545,6 +575,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
             if (keyCode == KeyEvent.KEYCODE_DPAD_UP) return true;
             if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                if (focusNotice(v)) return true;
                 // The strip cards under the bar, else back to the dock tile Up came from.
                 if (sideDock) {
                     runAction(SideNav.fromTopDown(aboveDockColumn(v), stripShown(), adapter.getItemCount(), COLUMNS), v, keyCode);
@@ -609,6 +640,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private boolean openLauncherSettingsIfAsked(Intent intent) {
         if (intent == null || !ACTION_LAUNCHER_SETTINGS.equals(intent.getAction())) return false;
         setIntent(new Intent(Intent.ACTION_MAIN));
+        if (!SETTINGS_TOKEN.equals(intent.getStringExtra(EXTRA_SETTINGS_TOKEN))) return false;
         startActivityForResult(new Intent(this, LauncherSettingsActivity.class), LAUNCHER_SETTINGS_REQUEST);
         return true;
     }
@@ -711,10 +743,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
 
     /** Follow the sun: the prayer place from config.json when it is valid, else the clock (SceneSun). */
     private String sunScene(long now) {
-        Calendar c = Calendar.getInstance();
-        c.setTimeInMillis(now);
-        double hours = c.get(Calendar.HOUR_OF_DAY) + c.get(Calendar.MINUTE) / 60.0 + c.get(Calendar.SECOND) / 3600.0;
-        double tz = TimeZone.getDefault().getOffset(now) / 3_600_000.0;
+        Calendar c = interestsCfg.calendar(now);
+        double hours = interestsCfg.clockHours(c);
+        double tz = interestsCfg.offsetHours(c);
         return SceneSun.pick(interestsCfg.prayerLat, interestsCfg.prayerLng, c.get(Calendar.YEAR),
                 c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH), tz, hours, sceneIds);
     }
@@ -774,6 +805,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (rebuildOnResume) reloadApps(true);
         rebuildOnResume = false;
         keepLanguage();
+        checkForUpdate();
+        updateNotice();
         updateGreeting();
         updateWifiLabel();
         updateInputsButton();
@@ -782,6 +815,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         updateScene();
         handler.postDelayed(minuteTick, MINUTE_MS);
         startClockPush();
+        updateInterests();
         feedActive = true;
         if (Feeds.AVAILABLE && (interestsCfg.wantsMatches() || interestsCfg.wantsNews()
                 || interestsCfg.wantsWeather() || interestsCfg.wantsClubs())) handler.post(feedTick);
@@ -795,6 +829,100 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 handler.postDelayed(this::playPetalShower, 450);
             }
         }
+    }
+
+    /** The automatic check: at most once a day, the tag only. Nothing is downloaded. */
+    private void checkForUpdate() {
+        if (!ReleaseCheck.available()) return;
+        SharedPreferences prefs = UpdatePrefs.of(this);
+        long now = System.currentTimeMillis();
+        if (!prefs.getBoolean(UpdatePrefs.AUTO, true)
+                || !UpdateRules.checkDue(prefs.getLong(UpdatePrefs.LAST_CHECK, 0), now)) return;
+        prefs.edit().putLong(UpdatePrefs.LAST_CHECK, now).apply();
+        new Thread(() -> {
+            String tag = ReleaseCheck.latestTag();
+            if (tag == null) return;
+            prefs.edit().putString(UpdatePrefs.SEEN, tag).apply();
+            handler.post(() -> {
+                if (!isDestroyed()) updateNotice();
+            });
+        }, "TvHome.Release").start();
+    }
+
+    /** "New update X" above the strip: OK opens the update screen, the second chip hides it for that version. */
+    private void updateNotice() {
+        if (!ReleaseCheck.available() || interestsStrip == null) return;
+        SharedPreferences prefs = UpdatePrefs.of(this);
+        if (!prefs.getBoolean(UpdatePrefs.AUTO, true)) {
+            if (updateBar != null) updateBar.setVisibility(View.GONE);
+            return;
+        }
+        String tag = prefs.getString(UpdatePrefs.SEEN, null);
+        boolean show = UpdateRules.showNotice(tag, prefs.getString(UpdatePrefs.DISMISSED, null),
+                UpdatePrefs.installedName(this));
+        if (!show) {
+            if (updateBar != null) updateBar.setVisibility(View.GONE);
+            return;
+        }
+        if (updateBar == null) {
+            updateBar = new LinearLayout(this);
+            ViewGroup parent = (ViewGroup) interestsStrip.getParent();
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = (int) (8 * density);
+            parent.addView(updateBar, parent.indexOfChild(interestsStrip), lp);
+        }
+        int had = updateBar.indexOfChild(updateBar.getFocusedChild());
+        updateBar.removeAllViews();
+        TextView open = noticeChip(getString(R.string.update_notice, tag));
+        open.setOnClickListener(v -> Updater.open(this));
+        boolean mirrored = getResources().getBoolean(R.bool.rtl_app_grid);
+        open.setCompoundDrawablesWithIntrinsicBounds(mirrored ? 0 : R.drawable.notice_icon, 0,
+                mirrored ? R.drawable.notice_icon : 0, 0);
+        TextView dismiss = noticeChip(getString(R.string.update_dismiss));
+        dismiss.setOnClickListener(v -> {
+            prefs.edit().putString(UpdatePrefs.DISMISSED, tag).apply();
+            updateBar.setVisibility(View.GONE);
+            focusTile(lastFocused);
+        });
+        View.OnKeyListener noticeKeys = (v, keyCode, event) -> {
+            if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
+            if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
+                focusNearestButton(v);
+                return true;
+            }
+            if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
+                if (!focusNearestCard(v, false)) focusContentEntry();
+                return true;
+            }
+            // No wrap and no jump away at the row's ends; the two chips swap sides on a mirrored screen.
+            View other = v == open ? dismiss : open;
+            boolean toOther = other.getLeft() > v.getLeft()
+                    ? keyCode == KeyEvent.KEYCODE_DPAD_RIGHT : keyCode == KeyEvent.KEYCODE_DPAD_LEFT;
+            if (toOther) return other.requestFocus();
+            return keyCode == KeyEvent.KEYCODE_DPAD_LEFT || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT;
+        };
+        open.setOnKeyListener(noticeKeys);
+        dismiss.setOnKeyListener(noticeKeys);
+        updateBar.addView(open);
+        updateBar.addView(dismiss);
+        updateBar.setVisibility(View.VISIBLE);
+        if (had >= 0) updateBar.getChildAt(had).requestFocus();
+    }
+
+    private boolean focusNotice(View from) {
+        return updateBar != null && updateBar.getVisibility() == View.VISIBLE && focusNearestIn(updateBar, from);
+    }
+
+    private TextView noticeChip(String words) {
+        TextView chip = new TextView(this, null, 0, R.style.NoticeChip);
+        chip.setText(words);
+        chip.setTypeface(getResources().getFont(R.font.outfit_medium));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.rightMargin = (int) (10 * density);
+        chip.setLayoutParams(lp);
+        return chip;
     }
 
     @Override
@@ -1275,7 +1403,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
             if (position < COLUMNS) {
                 // Dock row: the strip cards first, the top bar when the strip shows nothing.
-                if (!focusNearestCard(getCurrentFocus(), true)) focusNearestButton(getCurrentFocus());
+                if (!focusNearestCard(getCurrentFocus(), true) && !focusNotice(getCurrentFocus())) focusNearestButton(getCurrentFocus());
                 return true;
             }
             target = position - COLUMNS;
@@ -1419,6 +1547,18 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         heroName.bringToFront();
         // Under the top-bar buttons, wherever this layout puts them.
         root.getViewTreeObserver().addOnGlobalLayoutListener(this::placeSideDock);
+        // The column can move after a tile already took focus (placeSideDock); the highlight and the name pill
+        // were measured at the old place, so measure them again.
+        dockList.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (t == ot && l == ol) return;
+            v.post(() -> {
+                View card = dockList.findFocus();
+                if (card == null) return;
+                RecyclerView.ViewHolder h = dockList.findContainingViewHolder(card);
+                if (h != null && h.getBindingAdapterPosition() != RecyclerView.NO_POSITION)
+                    onTileFocused(h.getBindingAdapterPosition(), card);
+            });
+        });
     }
 
     private void placeSideDock() {
@@ -1505,7 +1645,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                         : SoundEffectConstants.NAVIGATION_RIGHT);
                 break;
             case SideNav.STRIP_OR_TOP:
-                if (!focusNearestCard(from, true)) focusNearestButton(from);
+                if (!focusNearestCard(from, true) && !focusNotice(from)) focusNearestButton(from);
                 break;
             case SideNav.TOP_BUTTONS:
                 focusNearestButton(from);
@@ -1568,7 +1708,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             greeting.setTextColor(greetingColor);
         }
         if (shamsi) shamsiDate.setText(Shamsi.today());
-        if (interestsCfg.hijriDate) hijriDate.setText(Hijri.format(this, Hijri.today(interestsCfg.hijriShift), arabic()));
+        if (interestsCfg.hijriDate) hijriDate.setText(Hijri.format(this, RamadanNow.hijri(interestsCfg), arabic()));
         updateInterests();
     }
 
@@ -1581,7 +1721,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** The static feed data is in one language (team names, headlines); a language change drops it and starts fresh. */
     private void dropFeedDataIfLanguageChanged() {
         boolean ar = arabic();
-        if (cachedArabic != null && cachedArabic != ar) {
+        if (cachedArabic != null && cachedArabic != ar) synchronized (FEED_LOCK) {
             matches = Collections.emptyList();
             headlines = Collections.emptyList();
             weather = null;
@@ -1589,8 +1729,96 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             clubMatches = Collections.emptyList();
             clubScheduleMs = 0;
             clubScheduleIds = Collections.emptyList();
+            matchesRestored = weatherRestored = clubsRestored = false;
+            clubsAtMs = 0;
+            feedCacheFile().delete();
         }
         cachedArabic = ar;
+    }
+
+    private File feedCacheFile() {
+        return new File(getFilesDir(), "feeds.bin");
+    }
+
+    /**
+     * On each resume: reads the stored copy once per process, drops the data of a card that is switched off, and
+     * writes the result back so the file never holds more than memory does.
+     */
+    private void syncFeedCache() {
+        synchronized (FEED_LOCK) {
+            syncFeedCacheLocked();
+        }
+    }
+
+    private void syncFeedCacheLocked() {
+        if (!Feeds.AVAILABLE) return;
+        Interests.Settings s = interestsCfg;
+        boolean ar = arabic();
+        boolean changed = false;
+        if (!feedCacheRead) {
+            feedCacheRead = true;
+            FeedCache.Snapshot c = FeedCache.decode(FeedCache.load(feedCacheFile()),
+                    s.wantsWeather() ? FeedCache.weatherKey(s, ar) : null,
+                    s.wantsMatches() ? FeedCache.matchesKey(s, ar) : null,
+                    s.wantsClubs() ? FeedCache.clubsKey(s, ar) : null, System.currentTimeMillis());
+            if (c.weather != null) {
+                weather = c.weather;
+                weatherKey = c.weatherKey;
+                weatherAtMs = c.weatherAtMs;
+                weatherRestored = true;
+            }
+            if (!c.matches.isEmpty()) {
+                matches = c.matches;
+                matchesKey = c.matchesKey;
+                matchesAtMs = c.matchesAtMs;
+                matchesRestored = true;
+            }
+            if (!c.clubs.isEmpty()) {
+                clubMatches = c.clubs;
+                clubsKey = c.clubsKey;
+                clubsAtMs = c.clubsAtMs;
+                clubsRestored = true;
+            }
+            changed = true;
+        }
+        if (!s.wantsWeather()) {
+            weather = null;
+            changed = true;
+        }
+        if (!s.wantsMatches()) {
+            matches = Collections.emptyList();
+            changed = true;
+        }
+        if (!s.wantsClubs()) {
+            clubMatches = Collections.emptyList();
+            clubScheduleMs = 0;
+            changed = true;
+        }
+        if (changed) saveFeedCache(feedCacheFile());
+    }
+
+    private static void saveFeedCache(File file) {
+        FeedCache.Snapshot c = new FeedCache.Snapshot();
+        c.weather = weather;
+        c.weatherKey = weatherKey;
+        c.weatherAtMs = weatherAtMs;
+        c.matches = matches;
+        c.matchesKey = matchesKey;
+        c.matchesAtMs = matchesAtMs;
+        c.clubs = clubMatches;
+        c.clubsKey = clubsKey;
+        c.clubsAtMs = clubsAtMs;
+        FeedCache.save(file, c);
+    }
+
+    /** A small "last updated" line, only on a card drawn from the stored copy. */
+    private View stamped(View card, boolean restored, long atMs) {
+        if (restored) {
+            String time = android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(atMs));
+            ((LinearLayout) card).addView(cardText(
+                    getString(R.string.last_updated, Interests.LRI + time + Interests.PDI), 11, R.color.theme_dim, true));
+        }
+        return card;
     }
 
     /** Online build: fetch off the main thread, then redraw. One fetch at a time; a failure hides that card. */
@@ -1598,6 +1826,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (feedThread == null) feedThread = Executors.newSingleThreadExecutor();
         final Interests.Settings s = interestsCfg;
         final List<String> feeds = s.feeds(arabic());
+        final boolean ar = arabic();
+        final File cacheFile = feedCacheFile();
         feedThread.execute(() -> {
             List<Interests.Match> m = s.wantsMatches() ? Feeds.matches(s) : Collections.emptyList();
             List<Interests.Headline> h = feeds.isEmpty() ? Collections.emptyList() : Feeds.headlines(feeds);
@@ -1605,38 +1835,61 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (s.wantsClubs()) {
                 long now = System.currentTimeMillis();
                 List<Interests.Match> c = clubMatches;
+                boolean fresh = false;
                 if (c.isEmpty() || now - clubScheduleMs >= CLUB_SCHEDULE_MS || !clubScheduleIds.equals(s.favoriteTeams)) {
-                    c = Feeds.clubSchedules(s.favoriteTeams);
-                    clubScheduleMs = now;
-                    clubScheduleIds = s.favoriteTeams;
+                    List<Interests.Match> got = Feeds.clubSchedules(s.favoriteTeams);
+                    // A failed fetch keeps the earlier fixtures for up to an hour and is tried again next time.
+                    if (!FeedKeep.keepPrevious(clubsKey, FeedCache.clubsKey(s, ar),
+                            true, got.isEmpty(), !c.isEmpty(), clubsAtMs, now)) {
+                        c = got;
+                        fresh = true;
+                    }
                 }
-                clubMatches = Feeds.refreshLive(c, now);
+                List<Interests.Match> live = Feeds.refreshLive(c, now);
+                synchronized (FEED_LOCK) {
+                    if (fresh) {
+                        clubsAtMs = now;
+                        clubsKey = FeedCache.clubsKey(s, ar);
+                        clubsRestored = false;
+                        clubScheduleMs = now;
+                        clubScheduleIds = s.favoriteTeams;
+                    }
+                    clubMatches = live;
+                }
             }
             // Did any card get data? If not (no network yet at boot), the next fetch comes sooner (FeedRetry). Judged on
             // what this fetch returned, before FeedKeep puts the earlier data back for the cards.
-            boolean have = !m.isEmpty() || !h.isEmpty() || w != null || !clubMatches.isEmpty();
+            boolean have = !m.isEmpty() || !h.isEmpty() || w != null || (!clubMatches.isEmpty() && !clubsRestored);
             feedFailures = have ? 0 : Math.min(feedFailures + 1, 100);
             feedHadData = have;
             // One failed call must not wipe a card: an empty result keeps the earlier data for up to an hour.
-            long fetchedAt = System.currentTimeMillis();
-            if (FeedKeep.keepPrevious(s.wantsMatches(), m.isEmpty(), !matches.isEmpty(), matchesAtMs, fetchedAt)) {
-                m = matches;
-            } else if (!m.isEmpty()) {
-                matchesAtMs = fetchedAt;
+            synchronized (FEED_LOCK) {
+                long fetchedAt = System.currentTimeMillis();
+                if (FeedKeep.keepPrevious(matchesKey, FeedCache.matchesKey(s, ar),
+                        s.wantsMatches(), m.isEmpty(), !matches.isEmpty(), matchesAtMs, fetchedAt)) {
+                    m = matches;
+                } else if (!m.isEmpty()) {
+                    matchesAtMs = fetchedAt;
+                    matchesKey = FeedCache.matchesKey(s, ar);
+                    matchesRestored = false;
+                }
+                if (FeedKeep.keepPrevious(!feeds.isEmpty(), h.isEmpty(), !headlines.isEmpty(), headlinesAtMs, fetchedAt)) {
+                    h = headlines;
+                } else if (!h.isEmpty()) {
+                    headlinesAtMs = fetchedAt;
+                }
+                if (FeedKeep.keepPrevious(s.wantsWeather(), w == null, weather != null, weatherAtMs, fetchedAt)) {
+                    w = weather;
+                } else if (w != null) {
+                    weatherAtMs = fetchedAt;
+                    weatherKey = FeedCache.weatherKey(s, ar);
+                    weatherRestored = false;
+                }
+                matches = m;
+                headlines = h;
+                weather = w;
+                saveFeedCache(cacheFile);
             }
-            if (FeedKeep.keepPrevious(!feeds.isEmpty(), h.isEmpty(), !headlines.isEmpty(), headlinesAtMs, fetchedAt)) {
-                h = headlines;
-            } else if (!h.isEmpty()) {
-                headlinesAtMs = fetchedAt;
-            }
-            if (FeedKeep.keepPrevious(s.wantsWeather(), w == null, weather != null, weatherAtMs, fetchedAt)) {
-                w = weather;
-            } else if (w != null) {
-                weatherAtMs = fetchedAt;
-            }
-            matches = m;
-            headlines = h;
-            weather = w;
             handler.post(this::updateInterests);
             handler.post(this::scheduleNextFeed);
         });
@@ -1680,6 +1933,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (interestsCfg.prayer()) cards.add(onCardClick(prayerCard(ar), this::openLauncherSettings));
         View ramadan = interestsCfg.wantsRamadan() ? ramadanCard() : null;
         if (ramadan != null) cards.add(onCardClick(ramadan, this::openLauncherSettings));
+        if (interestsCfg.showLive) {
+            cards.add(onCardClick(pictureCard(R.drawable.card_makkah, getString(R.string.makkah_live),
+                    getString(R.string.makkah_live_channel)), () -> openLive(MAKKAH_LIVE_URL)));
+            cards.add(onCardClick(pictureCard(R.drawable.card_madinah, getString(R.string.madinah_live),
+                    getString(R.string.madinah_live_channel)), () -> openLive(MADINAH_LIVE_URL)));
+        }
         clubCard = null;
         if (interestsCfg.wantsClubs()) {
             List<Interests.Match> clubs = Interests.pickClubs(clubMatches, interestsCfg.favoriteTeams, now);
@@ -1692,16 +1951,19 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         } else if (!interestsCfg.sportsCards.isEmpty()) {
             // sports_cards: one card per league group, side by side (e.g. the Saudi league and the big foreign ones).
             for (Interests.Match m : Interests.pickCards(matches, interestsCfg.sportsCards, interestsCfg.sportsTeams, now)) {
-                cards.add(onCardClick(matchCard(m, ar, ""), this::openLauncherSettings));
+                cards.add(onCardClick(stamped(matchCard(m, ar, ""), matchesRestored, matchesAtMs),
+                        this::openLauncherSettings));
             }
         } else {
             List<Interests.Match> picks = Interests.pickMatches(matches, interestsCfg.sportsTeams, now);
             // OK on the rotating card shows the next league at once.
-            if (!picks.isEmpty()) cards.add(onCardClick(matchCard(picks.get(matchIndex++ % picks.size()), ar, ""),
+            if (!picks.isEmpty()) cards.add(onCardClick(stamped(
+                    matchCard(picks.get(matchIndex++ % picks.size()), ar, ""), matchesRestored, matchesAtMs),
                     this::updateInterests));
         }
         Interests.Weather w = weather;
-        if (w != null && interestsCfg.wantsWeather()) cards.add(onCardClick(weatherCard(w, ar), this::openLauncherSettings));
+        if (w != null && interestsCfg.wantsWeather()) cards.add(onCardClick(
+                stamped(weatherCard(w, ar), weatherRestored, weatherAtMs), this::openLauncherSettings));
         List<Interests.Headline> h = headlines;
         if (!h.isEmpty()) cards.add(onCardClick(newsCard(h.get(headlineIndex++ % h.size()), ar), this::updateInterests));
 
@@ -1713,8 +1975,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (stripShared) {
             // The shared last place: the same width whichever card has its turn, and OK shows the next one.
             View last = cards.get(cards.size() - 1);
+            stripLast = last;
             ((LinearLayout.LayoutParams) last.getLayoutParams()).weight = 1f;
-            if (last != clubCard) last.setOnClickListener(v -> nextStripTurn());
+            // A live card keeps its own click: OK must open the broadcast.
+            if (last != clubCard && last.getTag() != LIVE_CARD) last.setOnClickListener(v -> nextStripTurn());
         }
         List<List<View>> rows = Collections.singletonList(cards);
         tintGlass(ambientColor);
@@ -1761,10 +2025,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private int stripTurn;
     /** True while some cards share the last place (more cards than the text size has places). */
     private boolean stripShared;
+    /** The card now in the shared last place. */
+    private View stripLast;
     private final Runnable stripTick = new Runnable() {
         @Override
         public void run() {
-            if (stripShared) nextStripTurn();
+            // Not under the focus: OK must do what the card in front of the viewer says.
+            if (stripShared && !(stripLast != null && stripLast.hasFocus())) nextStripTurn();
             handler.postDelayed(this, STRIP_TURN_MS);
         }
     };
@@ -1862,7 +2129,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             int r = interestsStrip.indexOfChild(row);
             if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
                 if (r > 0) focusNearestIn((ViewGroup) interestsStrip.getChildAt(r - 1), v);
-                else focusNearestButton(v);
+                else if (!focusNotice(v)) focusNearestButton(v);
                 return true;
             }
             if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
@@ -1889,9 +2156,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     }
 
     private View prayerCard(boolean ar) {
-        Calendar now = Calendar.getInstance();
-        boolean ramadan = Hijri.isRamadan(Hijri.today(interestsCfg.hijriShift));
-        double tz = TimeZone.getDefault().getOffset(now.getTimeInMillis()) / 3_600_000.0;
+        Calendar now = interestsCfg.calendar(System.currentTimeMillis());
+        boolean ramadan = Hijri.isRamadan(RamadanNow.hijri(interestsCfg));
+        double tz = interestsCfg.offsetHours(now);
         double[] t = interestsCfg.prayerTimes(now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1,
                 now.get(Calendar.DAY_OF_MONTH), tz, ramadan);
         String city = interestsCfg.city(ar);
@@ -1900,8 +2167,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // A method name the launcher does not know: say so instead of quietly using another method.
             return card(meta, false, getString(R.string.prayer_method_unknown, interestsCfg.prayerMethodKey), null, 1.4f);
         }
-        double nowH = now.get(Calendar.HOUR_OF_DAY) + now.get(Calendar.MINUTE) / 60.0
-                + now.get(Calendar.SECOND) / 3600.0;
+        double nowH = interestsCfg.clockHours(now);
         String[] names = getResources().getStringArray(R.array.prayer_names);
         boolean twelve = !android.text.format.DateFormat.is24HourFormat(this);
         int next = Prayer.next(t, nowH);
@@ -1919,7 +2185,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // at midnight, as in Egypt or Morocco, must not move it by an hour).
             Calendar tm = (Calendar) now.clone();
             tm.add(Calendar.DAY_OF_MONTH, 1);
-            double tzTomorrow = TimeZone.getDefault().getOffset(tm.getTimeInMillis()) / 3_600_000.0;
+            double tzTomorrow = interestsCfg.offsetHours(tm);
             double fajr = Prayer.onTodaysClock(interestsCfg.prayerTimes(tm.get(Calendar.YEAR), tm.get(Calendar.MONTH) + 1,
                     tm.get(Calendar.DAY_OF_MONTH), tzTomorrow, ramadan)[Prayer.FAJR], tz, tzTomorrow);
             title = getString(R.string.prayer_in, names[Prayer.FAJR]);
@@ -1943,40 +2209,98 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         return c;
     }
 
+    /** The only two channels of the live cards: the Grand Mosque in Makkah and the Prophet's Mosque in Madinah. */
+    private static final String MAKKAH_LIVE_URL = "https://www.youtube.com/@SaudiQuranTv/live",
+            MADINAH_LIVE_URL = "https://www.youtube.com/@SaudiSunnahTv/live";
+
+    /** Hands the link to whatever app opens it: no player and no permission here. */
+    private void openLive(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)));
+        } catch (android.content.ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(this, R.string.makkah_live_no_app, Toast.LENGTH_LONG).show();
+        }
+    }
+
     /**
-     * Ramadan only (docs/RAMADAN_PRAYER.md): the time left to the iftar, or to the end of suhoor, with the day's two
-     * times under it. Null outside Ramadan, when the times are unknown, or after Maghrib on the last day.
+     * Ramadan (docs/RAMADAN_PRAYER.md), all year: the days left (expected), the day, or Eid. With a prayer place it
+     * adds the time left to the iftar or to the end of suhoor and the day's two times. Silent.
      */
     private View ramadanCard() {
-        int shift = interestsCfg.hijriShift;
-        int[] hijri = Hijri.today(shift);
-        boolean today = Hijri.isRamadan(hijri), tomorrow = Hijri.isRamadan(Hijri.today(shift + 1));
-        if (!today && !tomorrow) return null;
-        Calendar now = Calendar.getInstance();
-        double tz = TimeZone.getDefault().getOffset(now.getTimeInMillis()) / 3_600_000.0;
-        double[] t = interestsCfg.prayerTimes(now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1,
-                now.get(Calendar.DAY_OF_MONTH), tz, today);
-        if (t == null) return null;
-        Calendar tm = (Calendar) now.clone();
-        tm.add(Calendar.DAY_OF_MONTH, 1);
-        double tzTomorrow = TimeZone.getDefault().getOffset(tm.getTimeInMillis()) / 3_600_000.0;
-        double[] tt = interestsCfg.prayerTimes(tm.get(Calendar.YEAR), tm.get(Calendar.MONTH) + 1,
-                tm.get(Calendar.DAY_OF_MONTH), tzTomorrow, tomorrow);
-        double fajrNext = Prayer.onTodaysClock(tt[Prayer.FAJR], tz, tzTomorrow) + 24;
-        double nowH = now.get(Calendar.HOUR_OF_DAY) + now.get(Calendar.MINUTE) / 60.0
-                + now.get(Calendar.SECOND) / 3600.0;
-        RamadanCountdown.Result r = RamadanCountdown.of(today, tomorrow, nowH, t[Prayer.FAJR], t[Prayer.MAGHRIB], fajrNext);
-        if (r.kind == RamadanCountdown.NONE) return null;
-        boolean twelve = !android.text.format.DateFormat.is24HourFormat(this);
-        String meta = today ? getString(R.string.ramadan_day, hijri[2]) : getString(R.string.ramadan);
-        String title = getString(r.kind == RamadanCountdown.IFTAR ? R.string.iftar_in : R.string.suhoor_ends_in);
-        LinearLayout c = card(meta, false, title, Prayer.countdown(nowH, r.target), 1f);
-        TextView times = cardText(getString(R.string.ramadan_times, Prayer.clock(t[Prayer.FAJR], twelve),
-                Prayer.clock(t[Prayer.MAGHRIB], twelve)), 13, R.color.theme_dim, false);
-        times.setMaxLines(2);
-        times.setEllipsize(TextUtils.TruncateAt.END);
-        c.addView(times);
-        return c;
+        RamadanSeason season = RamadanNow.season(interestsCfg);
+        LocalDate date = interestsCfg.today(System.currentTimeMillis());
+        RamadanStatus status = RamadanNow.status(interestsCfg, date);
+        boolean today = status.kind == RamadanStatus.Kind.DAY, tomorrow = season.day(date.plusDays(1)) > 0;
+        Calendar now = interestsCfg.calendar(System.currentTimeMillis());
+        double tz = interestsCfg.offsetHours(now);
+        double nowH = interestsCfg.clockHours(now);
+        double[] t = interestsCfg.prayer() ? interestsCfg.prayerTimes(now.get(Calendar.YEAR),
+                now.get(Calendar.MONTH) + 1, now.get(Calendar.DAY_OF_MONTH), tz, today) : null;
+        RamadanCountdown.Result r = null;
+        if (t != null && (today || tomorrow)) {
+            Calendar tm = (Calendar) now.clone();
+            tm.add(Calendar.DAY_OF_MONTH, 1);
+            double tzTomorrow = interestsCfg.offsetHours(tm);
+            double[] tt = interestsCfg.prayerTimes(tm.get(Calendar.YEAR), tm.get(Calendar.MONTH) + 1,
+                    tm.get(Calendar.DAY_OF_MONTH), tzTomorrow, tomorrow);
+            double fajrNext = Prayer.onTodaysClock(tt[Prayer.FAJR], tz, tzTomorrow) + 24;
+            r = RamadanCountdown.of(today, tomorrow, nowH, t[Prayer.FAJR], t[Prayer.MAGHRIB], fajrNext);
+        }
+        boolean counting = r != null && r.kind != RamadanCountdown.NONE;
+        String title = !counting ? null
+                : getString(r.kind == RamadanCountdown.IFTAR ? R.string.iftar_in : R.string.suhoor_ends_in);
+        String big = counting ? Prayer.countdown(nowH, r.target) : null;
+        if (status.kind == RamadanStatus.Kind.EID) {
+            return withMoon(card(getString(R.string.ramadan), false, getString(R.string.eid_greeting), null, 1f));
+        }
+        if (!today) {
+            // The evening before the first day already counts down to the first suhoor.
+            if (counting) return withMoon(card(getString(R.string.ramadan), false, title, big, 1f));
+            LinearLayout c = card(getString(R.string.ramadan), false, getString(R.string.ramadan_days_title), null, 1f);
+            boolean rtl = getResources().getBoolean(R.bool.rtl_menu_bar);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(rtl ? Gravity.RIGHT : Gravity.LEFT);
+            TextView number = cardText(String.valueOf(status.number), 26, R.color.theme_clock, true);
+            TextView unit = cardText(getResources().getQuantityString(R.plurals.ramadan_days_unit, status.number),
+                    14, R.color.theme_sand, true);
+            unit.setPadding((int) (6 * density), 0, (int) (6 * density), 0);
+            row.addView(rtl ? unit : number);
+            row.addView(rtl ? number : unit);
+            c.addView(row);
+            c.addView(cardText(getString(R.string.ramadan_expected_on, Hijri.gregorian(getResources().getConfiguration().getLocales().get(0), "yMMMMd")
+                    .format(status.start)), 13, R.color.theme_dim, true));
+            return withMoon(c);
+        }
+        int day = status.number;
+        boolean lastTen = season.lastTen(date, t != null && nowH >= t[Prayer.MAGHRIB]);
+        String meta = day == 1 ? getString(R.string.ramadan_greeting)
+                : getString(lastTen ? R.string.ramadan_last_ten : R.string.ramadan_day, day);
+        int toEid = season.daysToEid(date);
+        String eid = getResources().getQuantityString(R.plurals.eid_in_days, toEid, toEid);
+        LinearLayout c = card(meta, false, counting ? title : eid, big, 1f);
+        if (lastTen) ((TextView) c.getChildAt(0)).setTextColor(Festival.DEFAULT_ACCENT);
+        if (counting) {
+            boolean twelve = !android.text.format.DateFormat.is24HourFormat(this);
+            TextView times = cardText(getString(R.string.ramadan_times, Prayer.clock(t[Prayer.FAJR], twelve),
+                    Prayer.clock(t[Prayer.MAGHRIB], twelve)), 13, R.color.theme_dim, false);
+            times.setMaxLines(2);
+            times.setEllipsize(TextUtils.TruncateAt.END);
+            c.addView(times);
+            TextView eidLine = cardText(eid, 13, R.color.theme_dim, false);
+            eidLine.setMaxLines(2);
+            eidLine.setEllipsize(TextUtils.TruncateAt.END);
+            c.addView(eidLine);
+        }
+        return withMoon(c);
+    }
+
+    /** The crescent in the card's far corner, on the line of its first words. */
+    private View withMoon(LinearLayout card) {
+        TextView meta = (TextView) card.getChildAt(0);
+        boolean rtl = getResources().getBoolean(R.bool.rtl_menu_bar);
+        meta.setCompoundDrawablesWithIntrinsicBounds(rtl ? R.drawable.ic_card_moon : 0, 0,
+                rtl ? 0 : R.drawable.ic_card_moon, 0);
+        return card;
     }
 
     /**
@@ -2024,7 +2348,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         Interests.Match m = clubs.get(i);
         // The position goes first: a long league name is cut at the end, never the "3/8" a viewer looks for.
         String count = clubs.size() > 1 ? (i + 1) + "/" + clubs.size() + "  ·  " : "";
-        View c = matchCard(m, ar, count);
+        View c = stamped(matchCard(m, ar, count), clubsRestored, clubsAtMs);
         // OK on the club card skips to the next match, and the timer starts again from there.
         c.setOnClickListener(v -> {
             handler.removeCallbacks(clubTick);
@@ -2114,6 +2438,41 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         t.setEllipsize(TextUtils.TruncateAt.END);
         c.addView(t);
         if (big != null) c.addView(cardText(big, 26, R.color.theme_clock, true));
+        return c;
+    }
+
+    /** Marks a live card: the shared last place does not take over its OK. */
+    private static final Object LIVE_CARD = new Object();
+
+    /** Decoded once: the strip is rebuilt every minute. */
+    private final android.util.SparseArray<android.graphics.Bitmap> cardPictures = new android.util.SparseArray<>();
+
+    /** A card with a picture and its two lines at the bottom. The card's own edge still shows the focus. */
+    private LinearLayout pictureCard(int picture, String meta, String title) {
+        LinearLayout c = card(meta, false, title, null, 1f);
+        android.graphics.Bitmap bitmap = cardPictures.get(picture);
+        if (bitmap == null) {
+            bitmap = android.graphics.BitmapFactory.decodeResource(getResources(), picture);
+            cardPictures.put(picture, bitmap);
+        }
+        LinearLayout body = new LinearLayout(this);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setGravity(Gravity.BOTTOM);
+        body.setBackground(new CardPicture(bitmap, 14 * density));
+        int pad = (int) (14 * density);
+        body.setPadding(pad, pad, pad, (int) (10 * density));
+        while (c.getChildCount() > 0) {
+            TextView line = (TextView) c.getChildAt(0);
+            c.removeViewAt(0);
+            line.setTextColor(0xFFFFFFFF);
+            line.setShadowLayer(4 * density, 0, density, 0xCC000000);
+            body.addView(line);
+        }
+        // Room for the focus edge around the picture.
+        int edge = Math.round(2 * density);
+        c.setPadding(edge, edge, edge, edge);
+        c.setTag(LIVE_CARD);
+        c.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         return c;
     }
 

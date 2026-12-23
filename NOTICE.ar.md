@@ -24,6 +24,16 @@
 
 نص رخصة couch-tv كما نُشر موجود في [النسخة الإنجليزية](NOTICE.md#scenes-look-couch-tv)، وحقوقه: `Copyright (c) 2026 Seagey`.
 
+## المكتبات
+
+يحتوي ملف التثبيت على مكتبتي AndroidX `recyclerview` 1.3.2 و`dynamicanimation` 1.1.0 (وما تعتمدان عليه من مكتبات AndroidX)، حقوقها لـ The Android Open Source Project برخصة Apache 2.0 (`launcher/LICENSE-APACHE-2.0.txt`).
+
+## رسوم وبيانات أصلية
+
+صُنعت لهذا المشروع وتشملها رخصة MIT في [LICENSE](LICENSE): صورتا بطاقتي مكة والمدينة (رسمها نموذج ذكاء اصطناعي لهذا المشروع دون صورة مصدر)، وبانر التطبيق، ومجموعات الخلفيات في `wallpapers/` (ترسمها السكربتات المجاورة لها، دون صور فوتوغرافية أو صور من طرف آخر)، وقائمة المدن `assets/cities.tsv` (إحداثيات تقريبية جُمعت لهذا المشروع)، والأسماء العربية في `assets/names_ar.json`. أرقام الفرق والدوريات في `names_ar.json` و`clubs.json` معرّفات من ESPN وTheSportsDB، وأسماؤهما ملك لأصحابها.
+
+نصوص التراخيص موجودة داخل التطبيق وتظهر في: إعدادات المشغّل ← التراخيص.
+
 ## الخطوط
 
 الخطوط غير مشمولة برخصة MIT في [LICENSE](LICENSE). خط Outfit حقوقه لـThe Outfit Project Authors، وخط IBM Plex Sans Arabic حقوقه لشركة IBM Corp.، والاثنان برخصة SIL Open Font License 1.1.
@@ -41,7 +51,7 @@
 - الكورة: واجهة ESPN العامة (`site.api.espn.com`)، بدون مفتاح، للوحات النتائج فقط. غير تابعين لـESPN.
 - الدوريات العربية المحلية: واجهة [TheSportsDB](https://www.thesportsdb.com) المجانية v1 بمفتاحها العام الموثّق، المباريات الجاية فقط. غير تابعين لـTheSportsDB.
 - طرق الصلاة: زوايا كل طريقة وفروق دقائقها تتبع [api.aladhan.com](https://aladhan.com/calculation-methods)؛ والأوقات تنحسب على التلفزيون. غير تابعين لـAladhan.
-- الطقس: واجهة [Open-Meteo](https://open-meteo.com)، مجانية وبدون مفتاح.
+- الطقس: واجهة [Open-Meteo](https://open-meteo.com)، مجانية للاستعمال غير التجاري وبدون مفتاح. بيانات الطقس من Open-Meteo.com برخصة CC BY 4.0.
 - الأخبار (مطفية افتراضياً): أي RSS يضيفه المستخدم.
 
 ## العلامات التجارية

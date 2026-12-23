@@ -59,16 +59,31 @@ final class Interests {
         Prayer.Method prayerMethod = Prayer.UMM_AL_QURA;
         /** {@link Prayer#ASR_STANDARD} or {@link Prayer#ASR_HANAFI} ("asr_method"). */
         int asrFactor = Prayer.ASR_STANDARD;
+        /** The Asr madhhab in force (Prayer.MADHHABS). */
+        String madhhab = "shafii";
+        /** The method comes from the chosen city, not from a choice. */
+        boolean methodAuto = true;
+        /** The chosen city's time zone id; "" for the TV's own. */
+        String zoneId = "";
         /** "prayer_adjust": the viewer's own minutes per time, {FAJR..ISHA}, each at most 30 either way. */
         int[] prayerAdjust = new int[6];
         /** Days added to the Hijri date ({@link HijriShift}), minutes the prayer alert lasts ({@link PrayerAlert}). */
         int hijriShift = 0, prayerAlertMinutes = PrayerAlert.DEFAULT_MINUTES;
-        /** The Ramadan card's switch (Launcher settings); the card also needs the prayer place and Ramadan itself. */
+        /** The Ramadan card's switch (Launcher settings). */
         boolean showRamadan = true;
+        /** The Ramadan start picked on the TV (ISO date, or null) and the Hijri year it was picked for. */
+        String ramadanPick;
+        int ramadanPickYear;
+        /** The "Makkah live" card's switch (Launcher settings); off unless the viewer turns it on. */
+        boolean showLive;
 
         /** A copy of every field; the with* methods change the copy, never this object (NONE is shared). */
         private Settings copy() {
-            Settings s = new Settings(language, hijriDate, prayerCity, prayerCityEn, prayerLat, prayerLng,
+            return copy(prayerCity, prayerCityEn, prayerLat, prayerLng);
+        }
+
+        private Settings copy(String city, String cityEn, double lat, double lng) {
+            Settings s = new Settings(language, hijriDate, city, cityEn, lat, lng,
                     sportsLeagues, sportsTeams, newsFeeds, newsFeedsEn, this.weather, sportsCards, favoriteTeams,
                     clubRotateSeconds);
             s.showPrayer = showPrayer;
@@ -78,11 +93,70 @@ final class Interests {
             s.prayerMethodKey = prayerMethodKey;
             s.prayerMethod = prayerMethod;
             s.asrFactor = asrFactor;
+            s.madhhab = madhhab;
+            s.methodAuto = methodAuto;
+            s.zoneId = zoneId;
             s.prayerAdjust = prayerAdjust.clone();
             s.hijriShift = hijriShift;
             s.prayerAlertMinutes = prayerAlertMinutes;
             s.showRamadan = showRamadan;
+            s.ramadanPick = ramadanPick;
+            s.ramadanPickYear = ramadanPickYear;
+            s.showLive = showLive;
             return s;
+        }
+
+        /** A copy at another prayer place (the city picked on the TV). */
+        Settings withPlace(String city, String cityEn, double lat, double lng) {
+            return copy(city, cityEn, lat, lng);
+        }
+
+        /** A copy at a place with its own time zone (a chosen city); "" keeps the TV's zone. */
+        Settings withZone(String zone) {
+            Settings s = copy();
+            s.zoneId = zone;
+            return s;
+        }
+
+        /** A copy with the madhhab's name and whether the method was chosen by the city. */
+        Settings withChoiceNames(String madhhab, boolean methodAuto) {
+            Settings s = copy();
+            s.madhhab = madhhab;
+            s.methodAuto = methodAuto;
+            return s;
+        }
+
+        /** The time zone of the prayer place: every prayer clock time and countdown is on it. */
+        java.util.TimeZone zone() {
+            return zoneId.isEmpty() ? java.util.TimeZone.getDefault() : java.util.TimeZone.getTimeZone(zoneId);
+        }
+
+        /** {@code millis} as a calendar at the prayer place. */
+        java.util.Calendar calendar(long millis) {
+            java.util.Calendar c = java.util.Calendar.getInstance(zone());
+            c.setTimeInMillis(millis);
+            return c;
+        }
+
+        /** The UTC offset of that day's prayer times: the place's offset at noon, after any clock change. */
+        double offsetHours(java.util.Calendar day) {
+            java.util.Calendar noon = (java.util.Calendar) day.clone();
+            noon.set(java.util.Calendar.HOUR_OF_DAY, 12);
+            return zone().getOffset(noon.getTimeInMillis()) / 3_600_000.0;
+        }
+
+        /** Now, in hours on the clock the day's times are given in (differs from the wall only before a clock change). */
+        double clockHours(java.util.Calendar now) {
+            return now.get(java.util.Calendar.HOUR_OF_DAY) + now.get(java.util.Calendar.MINUTE) / 60.0
+                    + now.get(java.util.Calendar.SECOND) / 3600.0 + offsetHours(now)
+                    - zone().getOffset(now.getTimeInMillis()) / 3_600_000.0;
+        }
+
+        /** The date at the prayer place. */
+        java.time.LocalDate today(long millis) {
+            java.util.Calendar c = calendar(millis);
+            return java.time.LocalDate.of(c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH) + 1,
+                    c.get(java.util.Calendar.DAY_OF_MONTH));
         }
 
         /** A copy with the Hijri date shift, the prayer alert minutes and the Ramadan card switch. */
@@ -91,6 +165,15 @@ final class Interests {
             s.hijriShift = HijriShift.valid(hijriShift) ? hijriShift : 0;
             s.prayerAlertMinutes = PrayerAlert.valid(alertMinutes) ? alertMinutes : PrayerAlert.DEFAULT_MINUTES;
             s.showRamadan = ramadanCard;
+            return s;
+        }
+
+        /** A copy with the TV's own Ramadan start and Makkah live switch. */
+        Settings withTvChoices(String pick, int pickYear, boolean live) {
+            Settings s = copy();
+            s.ramadanPick = pick;
+            s.ramadanPickYear = pickYear;
+            s.showLive = live;
             return s;
         }
 
@@ -176,9 +259,9 @@ final class Interests {
             return showPrayer && validPlace(prayerLat, prayerLng);
         }
 
-        /** The Ramadan card: its own switch, and the prayer card must be available (same place, same times). */
+        /** The Ramadan card: its own switch, all year. The prayer place only adds the iftar and suhoor times. */
         boolean wantsRamadan() {
-            return showRamadan && prayer();
+            return showRamadan;
         }
 
         boolean wantsMatches() {
@@ -247,7 +330,7 @@ final class Interests {
 
     /** An ESPN league code is used in a URL path: letters, digits, dots and underscores only. */
     static boolean validLeague(String code) {
-        return code != null && code.matches("[a-z0-9._]{1,40}");
+        return code != null && code.matches("[a-z0-9._]{1,40}") && !ContentFilter.blockedLeague(code);
     }
 
     /** Feeds must be HTTPS, short and plain; anything else is dropped rather than half-trusted. */

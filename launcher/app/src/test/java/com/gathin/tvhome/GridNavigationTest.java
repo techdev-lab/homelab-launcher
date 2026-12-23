@@ -5,14 +5,14 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 public class GridNavigationTest {
-    @Test public void hebrewDockStartsOnTheRightAndStopsAtTheLeft() {
+    @Test public void rtlDockStartsOnTheRightAndStopsAtTheLeft() {
         assertTrue(GridNavigation.atHorizontalEdge(0, 11, 4, true, false));
         assertFalse(GridNavigation.atHorizontalEdge(0, 11, 4, true, true));
         assertTrue(GridNavigation.atHorizontalEdge(3, 11, 4, true, true));
         assertFalse(GridNavigation.atHorizontalEdge(3, 11, 4, true, false));
     }
 
-    @Test public void incompleteHebrewLastRowDoesNotWrapIntoEmptySpace() {
+    @Test public void incompleteRtlLastRowDoesNotWrapIntoEmptySpace() {
         assertTrue(GridNavigation.atHorizontalEdge(8, 11, 4, true, false));
         assertTrue(GridNavigation.atHorizontalEdge(10, 11, 4, true, true));
         assertFalse(GridNavigation.atHorizontalEdge(9, 11, 4, true, true));

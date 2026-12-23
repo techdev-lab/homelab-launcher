@@ -19,8 +19,8 @@ final class Wallpapers {
 
     /** wallpaper_mode values. HOMELAB and SERENE are the two sets built into the APK (assets/wallpapers/). */
     static final String PLAIN = "plain", FIXED = "fixed", ROTATE = "rotate", HOMELAB = "homelab", SERENE = "serene",
-            KIDS = "kids";
-    static final String[] BUILT_IN = {HOMELAB, SERENE, KIDS};
+            KIDS = "kids", ISLAMIC = "islamic";
+    static final String[] BUILT_IN = {HOMELAB, SERENE, KIDS, ISLAMIC};
     /**
      * The plain colours offered on the TV (Launcher settings > Wallpapers): black, navy, deep teal, forest,
      * burgundy, graphite. Dark on purpose, so the white text and the glass cards keep their contrast.
@@ -31,7 +31,7 @@ final class Wallpapers {
     }
 
     static boolean builtIn(String mode) {
-        return HOMELAB.equals(mode) || SERENE.equals(mode) || KIDS.equals(mode);
+        return HOMELAB.equals(mode) || SERENE.equals(mode) || KIDS.equals(mode) || ISLAMIC.equals(mode);
     }
 
     static boolean known(String mode) {
