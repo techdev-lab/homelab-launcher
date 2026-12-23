@@ -43,4 +43,12 @@ public class VersionAndStartSourceTest {
         assertTrue(source.contains("registerReceiver(storageReceiver, storageFilter"));
         assertTrue(source.contains("unregisterReceiver(storageReceiver)"));
     }
+
+    @Test
+    public void settingsMarkHiddenRowsOnBothSides() throws IOException {
+        String source = new String(Files.readAllBytes(Paths.get(
+                "src/main/java/com/gathin/tvhome/LauncherSettingsActivity.java")), StandardCharsets.UTF_8);
+        assertTrue(source.contains("showMore(moreAbove, scrolls && topRow > 0)"));
+        assertTrue(source.contains("showMore(moreMark, scrolls && last < n - 1)"));
+    }
 }

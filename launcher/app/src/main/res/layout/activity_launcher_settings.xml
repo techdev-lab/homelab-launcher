@@ -47,6 +47,17 @@
             android:textColor="#FFD5D1F2"
             android:textSize="14sp" />
 
+        <ImageView
+            android:id="@+id/moreAbove"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:rotation="180"
+            android:src="@drawable/ic_more"
+            android:visibility="invisible" />
+
         <com.gathin.tvhome.RowScrollView
             android:id="@+id/sectionScroll"
             android:layout_width="match_parent"
@@ -63,8 +74,10 @@
         <ImageView
             android:id="@+id/moreMark"
             android:layout_width="match_parent"
-            android:layout_height="32dp"
+            android:layout_height="24dp"
             android:importantForAccessibility="no"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
             android:src="@drawable/ic_more"
             android:visibility="invisible" />
     </LinearLayout>

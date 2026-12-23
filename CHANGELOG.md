@@ -7,7 +7,7 @@ From 3.0.0 the `versionCode` is 5 (every earlier build had 4) and it rises by on
 ## 4.0.2 (2026-12-23)
 
 - Settings shows the installed version number.
-- Settings pages with more rows below show a larger, clearer arrow.
+- Every Settings section shows a clearer arrow above and below when more rows are hidden on that side.
 - A screen the system refuses to open (Settings, Wi-Fi, an input) now shows a message instead of closing the launcher.
 - Apps on adopted USB storage return to Home when the drive mounts.
 - With Latin digits, the clock keeps a fixed digit width, so the date beside it no longer shifts.
