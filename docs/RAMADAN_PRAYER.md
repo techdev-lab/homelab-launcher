@@ -78,3 +78,7 @@ the alert window (just before, at the time, last minute, after, zero minutes, ea
 the Ramadan card (before Fajr, at Fajr, between, at Maghrib, after Maghrib, last day, not Ramadan), Sunrise never
 alerting, and the config parsing. On the Chromecast 4K: the settings chips, the header with a shift, and a throwaway
 preview build (not published) with a forced Ramadan date and a shifted clock to see the two cards.
+
+## 4.0.0: one start date
+
+`RamadanSeason` is the single source: the date picked on the TV for that Hijri year, else the computed one. This section replaces "only while it is Ramadan" in section 3: the card also counts down during the 60 days before, shows the days to Eid (expected, 29 or 30 days), and marks the last ten nights from Maghrib of day 20. Around the month the Hijri date follows the same start; a start two days late after a 29-day Shaaban shows 30 Shaaban twice. After Eid the count goes on from Eid, months of 29 or 30 days, until a month starts on the calendar's day, so no day repeats or is skipped.

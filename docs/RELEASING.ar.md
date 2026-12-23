@@ -12,6 +12,8 @@
 |---|---|
 | `HomeLab-Launcher-<version>.apk` | `online`: كل شي، مع الطقس والكورة والأندية المفضلة |
 | `HomeLab-Launcher-<version>-offline.apk` | `offline`: بدون صلاحية INTERNET أبداً |
+| `HomeLab-Launcher.apk` | ملف `online` نفسه باسم ثابت: يستعمله محدّث التطبيق ورابط `releases/latest/download/HomeLab-Launcher.apk` |
+| `HomeLab-Launcher-offline.apk` | ملف `offline` باسم ثابت |
 | `SHA256SUMS.txt` | بصمة SHA-256 للملفين |
 
 الاثنان لهما نفس `versionCode` (5 من 3.0.0)، ويرتفع واحد مع كل إصدار لأن المتجر يحتاجه: شوف «قرار الإصدار» في `docs/DISTRIBUTION.ar.md`. قبل الوسم ارفع `versionCode` في `launcher/app/build.gradle` وزد ملفين جديدين `fastlane/metadata/android/*/changelogs/<versionCode>.txt` بالرقم الجديد (إنجليزي وعربي، كل واحد تحت 500 بايت). وخلّ الملفات القديمة: كل `versionCode` له نصه. وفي اختبار وحدة يفشل لو `versionCode` الحالي ما له ملف سجل أو ملفه فوق الحد.
@@ -53,7 +55,26 @@
    ```
 4. تابع *Actions > Release APK*. لما يصير أخضر الإصدار صار علنياً.
 
-لإعادة التشغيل لوسم موجود: *Actions > Release APK > Run workflow*، واكتب الوسم.
+لإعادة التشغيل لوسم موجود: *Actions > Release APK > Run workflow*، واختر الوسم من *Use workflow from*، واكتب الوسم نفسه. التشغيل من فرع يتوقف.
+
+## لو طلع الإصدار فيه خلل
+
+1. علّمه كإصدار تجريبي: `gh release edit v<bad> --prerelease`. التلفزيونات ما تنعرض عليها الإصدارات التجريبية.
+2. تأكد إن `releases/latest` صار يرجّع الوسم السابق.
+3. أصدر إصلاح برقم إصدار (وسم) أعلى **و** `versionCode` أعلى، لأن التطبيق يفحص كل واحد لحاله.
+
+التلفزيون اللي ثبّت النسخة المعيبة يبقى عليها لين يجيه الإصلاح. واللي كان شاف الوسم قبل ممكن يقدر ينزّلها (ما تأكدنا).
+
+## تجربة التحديث الذاتي على الشبكة المحلية
+
+لبنايات debug فقط؛ بنايات الإصدار تتجاهل هذه الخصائص وتقرأ من GitHub دائماً.
+
+```
+./gradlew assembleOnlineDebug -PupdateTestUrl=http://<lan-host>:<port>
+./gradlew assembleOnlineDebug -PupdateTestUrl=http://<lan-host>:<port> -PtestVersionCode=13 -PtestVersionName=4.0.1
+```
+
+انسخ الملف الأول جانباً وثبّته. ثم اعرض مجلداً فيه الملف الثاني باسم `HomeLab-Launcher.apk` وملف `latest.json` محتواه `{"tag_name":"v4.0.1"}`. ولازم تكون البنايتان موقّعتين بنفس مفتاح debug.
 
 ## التحقق من ملف منزَّل
 

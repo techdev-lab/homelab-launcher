@@ -3,7 +3,7 @@
 
 ### Which file?
 
-- **The APK without `-offline` in its name**: the full app (prayer times, Hijri date, weather, football, favourite clubs, all three wallpaper sets and the plain colours). Most people want this one.
+- **The APK without `-offline` in its name**: the full app (prayer times, Hijri date, weather, football, favourite clubs, all four wallpaper sets and the plain colours). Most people want this one.
 - **The APK ending in `-offline.apk`**: the same without network access.
 - **`SHA256SUMS.txt`**: checksums of both.
 

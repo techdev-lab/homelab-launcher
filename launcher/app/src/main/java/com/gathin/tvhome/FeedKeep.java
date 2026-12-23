@@ -27,4 +27,11 @@ final class FeedKeep {
         // A clock that went backwards (age < 0) is not proof of freshness: drop the old data.
         return age >= 0 && age < STALE_MS;
     }
+
+    /** The same, but data fetched for another selection (other clubs or leagues) is never kept, however new. */
+    static boolean keepPrevious(String previousKey, String wantedKey, boolean wanted, boolean freshIsEmpty,
+                                boolean havePrevious, long previousAtMs, long nowMs) {
+        return wantedKey.equals(previousKey)
+                && keepPrevious(wanted, freshIsEmpty, havePrevious, previousAtMs, nowMs);
+    }
 }

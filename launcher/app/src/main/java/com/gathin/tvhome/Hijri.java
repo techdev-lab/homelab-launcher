@@ -19,8 +19,14 @@ final class Hijri {
 
     /** As {@link #today()}, {@code shiftDays} later ({@link HijriShift}: the viewer's moon-sighting adjustment). */
     static int[] today(int shiftDays) {
+        return on(java.time.LocalDate.now(), shiftDays);
+    }
+
+    /** As {@link #today(int)} for a given date: the date at the prayer place (Interests.Settings.today). */
+    static int[] on(java.time.LocalDate date, int shiftDays) {
         IslamicCalendar c = new IslamicCalendar();
         c.setCalculationType(IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);
+        c.setTimeInMillis(date.atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli());
         if (shiftDays != 0) c.add(IslamicCalendar.DAY_OF_MONTH, shiftDays);
         return new int[]{c.get(IslamicCalendar.EXTENDED_YEAR), c.get(IslamicCalendar.MONTH) + 1,
                 c.get(IslamicCalendar.DAY_OF_MONTH), c.get(IslamicCalendar.DAY_OF_WEEK)};
@@ -29,7 +35,13 @@ final class Hijri {
     /** Today in the screen's language, with the month and weekday names from res/values(-ar)/strings.xml. */
     static String format(android.content.Context ctx, int[] ymdw, boolean arabic) {
         android.content.res.Resources r = ctx.getResources();
-        return format(ymdw, r.getStringArray(R.array.hijri_months), r.getStringArray(R.array.hijri_days), arabic);
+        String text = format(ymdw, r.getStringArray(R.array.hijri_months), r.getStringArray(R.array.hijri_days), arabic);
+        return arabic || text.isEmpty() ? text : withEra(text, r.getString(R.string.hijri_era));
+    }
+
+    /** The "AH" of {@link #format(int[], String[], String[], boolean)} in the screen's language ("H" in French). */
+    static String withEra(String text, String era) {
+        return text.endsWith(" AH") ? text.substring(0, text.length() - 2) + era : text;
     }
 
     /**
@@ -42,6 +54,17 @@ final class Hijri {
         if (months == null || months.length != 12 || days == null || days.length != 7) return "";
         if (arabic) return arabicDigits(days[w - 1] + " " + d + " " + months[m - 1] + " " + y);
         return days[w - 1] + ", " + d + " " + months[m - 1] + " " + y + " AH";
+    }
+
+    /** A date pattern without its weekday, for the Gregorian line under a Hijri line that already names the day. */
+    static String withoutWeekday(CharSequence pattern) {
+        return pattern.toString().replaceAll("E+[,\\n]?\\s*", "").trim();
+    }
+
+    /** A Gregorian date in the locale's own order for this skeleton ("yMMMMd"): "2027年2月8日", not "8 二月 2027". */
+    static java.time.format.DateTimeFormatter gregorian(java.util.Locale loc, String skeleton) {
+        return java.time.format.DateTimeFormatter.ofPattern(
+                android.text.format.DateFormat.getBestDateTimePattern(loc, skeleton), loc);
     }
 
     static boolean isRamadan(int[] ymdw) {

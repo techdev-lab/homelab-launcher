@@ -1,3 +1,5 @@
+[English](README.md) · [Arabic](README.ar.md) · [Español](README.es.md) · [Français](README.fr.md)
+
 <div dir="rtl">
 
 # هوم لاب لانشر (HomeLab Launcher)

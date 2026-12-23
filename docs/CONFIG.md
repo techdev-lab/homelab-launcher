@@ -4,6 +4,8 @@
 
 tvhome reads `/sdcard/Android/data/com.gathin.tvhome/files/config.json` when it starts. Every key is optional; a missing or badly typed key keeps the default. After editing, push the file and run `adb shell am force-stop com.gathin.tvhome`, then press HOME.
 
+Values that decide what gets started are checked and ignored when unsafe: `live_tv_package` and `vpn_app` must be package names; `live_tv_action`, `source_panel_action` and `input_action` must be action names, and Android platform actions other than VIEW and MAIN are refused; `source_panel_service` must be `package/class`; `settings_key_keycodes` may not contain Home, Back, the arrows, OK or Power. The file is limited to 64 KB.
+
 Start from `config/config.example.json` or a city in `config/examples/`.
 
 ## Apps
@@ -21,7 +23,7 @@ Start from `config/config.example.json` or a city in `config/examples/`.
 
 | Key | Values | Notes |
 |---|---|---|
-| `language` | `system` (default), `ar`, `en` | `system` follows the TV. Arabic is right to left, with Arabic app, league and team names where known (`launcher/app/src/main/assets/names_ar.json`). The screensaver uses the same language as the home screen: this key first, then the launcher's own Android language (see [INSTALL.md](INSTALL.md), step 4), then the TV's. |
+| `language` | `system` (default), `ar`, `en`, `ca`, `de`, `es`, `fr`, `id`, `pl`, `pt`, `ru`, `sr-Latn`, `th`, `tr`, `ur`, `zh-CN`, `zh-TW` | `system` follows the TV. Arabic is right to left, with Arabic app, league and team names where known (`launcher/app/src/main/assets/names_ar.json`). The screensaver uses the same language as the home screen: this key first, then the launcher's own Android language (see [INSTALL.md](INSTALL.md), step 4), then the TV's. |
 | `hijri_date` | `true` / `false` | Umm al-Qura calendar, computed on the TV. |
 
 ## Prayer times and weather
@@ -31,14 +33,17 @@ Start from `config/config.example.json` or a city in `config/examples/`.
 | `prayer_city` | the city name in Arabic | Name shown on the Arabic screen. The files in `config/` have examples. |
 | `prayer_city_en` | `"Makkah"` | Name shown on the English screen. |
 | `prayer_lat`, `prayer_lng` | `21.4225`, `39.8262` | Decimal degrees. `0, 0` turns the prayer card off. |
-| `prayer_method` | `umm_al_qura` (default), `egypt`, `gulf`, `dubai`, `qatar`, `kuwait`, `jordan`, `morocco`, `algeria`, `tunisia`, `turkey`, `mwl`, `isna`, `karachi` | The calculation method, as api.aladhan.com defines it (angles and its fixed minute offsets); each one is tested against aladhan to within 2 minutes. A name the launcher does not know shows "Unknown prayer method" on the card instead of times. Launcher settings > Prayer times picks it on the TV, and that choice wins. A method gives that method's times: they can differ by a few minutes from a country's printed calendar. |
-| `asr_method` | `standard` (default) or `hanafi` | Asr when the shadow is the object's length (standard) or twice it (Hanafi). Also on the TV. |
+| (on the TV) City | | *Launcher settings > Prayer and Ramadan > City* picks one of about 200 cities from `assets/cities.tsv`, offline. It replaces `prayer_city`, `prayer_lat` and `prayer_lng` (weather follows it) and stays through pushes until `config.json` names other coordinates. Times are in the city's own time zone (manual coordinates in `config.json` use the TV's). |
+| `prayer_method` | `auto`, `umm_al_qura`, `egypt`, `gulf`, `dubai`, `qatar`, `kuwait`, `jordan`, `morocco`, `algeria`, `tunisia`, `turkey`, `mwl`, `isna`, `karachi`, `france`, `russia`, `singapore`, `malaysia`, `indonesia` | The calculation method, as api.aladhan.com defines it (angles and its fixed minute offsets); all but the last five are tested against aladhan to within 2 minutes. A name the launcher does not know shows "Unknown prayer method" on the card instead of times. Without it (or with `auto`) a city picked on the TV uses its country's method, else Umm al-Qura. Launcher settings > Prayer times picks it on the TV, and that choice wins. A method gives that method's times: they can differ by a few minutes from a country's printed calendar. |
+| `asr_method` | `hanafi`, `maliki`, `shafii`, `hanbali` (`standard` still works, as `shafii`) | Asr when the shadow is twice the object's length (Hanafi) or its length (the other three). Default: Hanafi for a city picked in PK, IN, BD, AF or TR, else Shafi'i. Also on the TV. |
 | `prayer_adjust` | `{"fajr": 2, "isha": -1}` | Your own minutes per time (`fajr`, `sunrise`, `dhuhr`, `asr`, `maghrib`, `isha`), at most 30 either way. |
 | `prayer_alert_minutes` | `0` to `30` (default `10`) | For this many minutes after a prayer time (not sunrise) the prayer card says it is time for that prayer, instead of counting down. `0` turns it off. Visual only. The TV's choice (Launcher settings > Prayer alert) wins and a theme push does not clear it. A value outside the range is ignored. |
 | `hijri_offset_days` | `-2` to `2` (default `0`) | Days added to the Hijri date, for a country that follows moon sighting. Moves the header date, the screensaver and the start of Ramadan. The TV's choice (Launcher settings > Hijri date) wins and a theme push does not clear it. A value outside the range is ignored, not clamped. |
 | `weather` | `true` (default in the online build) | Open-Meteo for the same coordinates (sent at 2 decimals, about 1 km). |
 
 The method is **Umm al-Qura** (Fajr 18.5°, Isha 90 minutes after Maghrib, 120 in Ramadan, Asr shadow factor 1). It was checked against an independent source to within 2 minutes. Where your country's official method differs, expect a few minutes of difference.
+
+At high latitudes, where the sun does not reach the Fajr or Isha angle, or reaches it further from sunrise or sunset than angle/60 of the night, that share of the night is used (angle-based rule).
 
 ## Football (online build only)
 
@@ -104,7 +109,7 @@ one card for the four Arab leagues. Still not available (no free source checked 
 
 | Key | Values | Notes |
 |---|---|---|
-| `wallpaper_mode` | `serene`, `homelab`, `kids`, `rotate`, `fixed`, `plain` | `serene`, `homelab` and `kids` rotate the sets built into the APK; `plain` shows `background_color`. `rotate` uses every picture you pushed to `files/wallpapers/`, `fixed` the single `files/wallpaper.jpg`. Without a config.json a fresh install shows `serene`. A choice made on the TV (*Launcher settings > Wallpapers*) wins until the next theme push or *Follow theme*. |
+| `wallpaper_mode` | `serene`, `homelab`, `kids`, `islamic`, `rotate`, `fixed`, `plain` | `serene`, `homelab` and `kids` rotate the sets built into the APK; `plain` shows `background_color`. `rotate` uses every picture you pushed to `files/wallpapers/`, `fixed` the single `files/wallpaper.jpg`. Without a config.json a fresh install shows `serene`. A choice made on the TV (*Launcher settings > Wallpapers*) wins until the theme changes `wallpaper_mode`, a new `theme_revision` arrives, or *Follow theme*. |
 | `wallpaper_interval_min` | `1` to `240` (default 5) | Minutes per picture, for `rotate` and for the built-in sets. |
 | `background_color` | `"#0B0B0C"` | Behind everything. |
 | `animations`, `reduced_motion` | `true` / `false` | Turn effects down on slow TVs. |
@@ -121,13 +126,16 @@ one card for the four Arab leagues. Still not available (no free source checked 
 
 *Launcher settings* (hold OK on the Settings button) saves these on the TV. They win over `config.json`:
 
+If `config.json` is there but broken or larger than 64 KB, the last one that parsed (kept in the app's private storage) stays in force. Deleting the file drops that copy.
+
 | Setting | Overrides | Cleared by |
 |---|---|---|
-| Language (TV language, Arabic, English) | `language` | choosing *TV language* |
-| Apps per row, wallpapers and plain colour, motion | `columns`, `wallpaper_mode`, `background_color`, `animations`, `advanced_effects` | a new theme push, or *Follow theme* |
+| Language (TV language or any translated language) | `language` | choosing *TV language* |
+| Apps per row, wallpapers and plain colour, motion | `columns`, `wallpaper_mode`, `background_color`, `animations`, `advanced_effects` | a theme push that changes that same value (only that choice), a new `theme_revision` token (all of them), or *Follow theme*. Without a `theme_revision` file, only a changed theme value clears its choice |
 | Cards: prayer times, weather, football, my clubs | a card that is off never shows, whatever the config says | switching it on again |
 | Favourite clubs | `favorite_teams` | *Clear* on the clubs screen |
 | Text size, dock position, dock style, tile corners, clock style, digits, wallpaper dim, remote buttons, prayer method and Asr, prayer alert, Hijri date, hidden apps | `text_size`, `dock_position`, `dock_style`, `tile_corners`, `clock_style`, `digits`, `wallpaper_dim`, `key_filter`, `prayer_method`, `asr_method`, `prayer_alert_minutes`, `hijri_offset_days`, `hidden_apps` | **A theme push does not clear them**; change them on the same screen (hidden apps: *Use the theme's list*) |
+| Ramadan start and the *Makkah and Madinah live* cards (TV only, no `config.json` key) | `ramadan_start`, `ramadan_start_year`, `card_live` | **A theme push does not clear them**; the start expires with its Ramadan |
 | Home look, scenes, seconds per scene, follow the sun, top shade | `home_look`, `scenes`, `scene_seconds`, `scene_follow_sun`, `scene_scrim` | **A theme push does not clear them**; change them on the same screen |
 
 ### When a change shows on Home
@@ -145,14 +153,15 @@ trigger. The counter is not a setting and is not in `config.json`; you never nee
 
 ## Wallpapers
 
-Three generated sets, no photos and no third-party images. All three are copied into the APK at build time
-(`syncWallpaperAssets` in `launcher/app/build.gradle`), so `"wallpaper_mode": "homelab"`, `"serene"` or `"kids"` needs no push:
+Four generated sets, no photos and no third-party images. All four are copied into the APK at build time
+(`syncWallpaperAssets` in `launcher/app/build.gradle`), so `"wallpaper_mode": "homelab"`, `"serene"`, `"kids"` or `"islamic"` needs no push:
 
 | Folder | Pictures | Made by | For |
 |---|---|---|---|
-| `wallpapers/homelab/` | 6 | `wallpapers/gen.html` (open in a browser, export) | A home-lab look: racks, terminals, circuits. |
-| `wallpapers/kids/` | 6 | `wallpapers/gen-kids.html` (open in a browser, `?s=1` to `?s=6`, export) | A children's TV: a rocket in space, under the sea, a rainbow castle, dinosaurs, balloons, a night garden. |
-| `wallpapers/serene/` | 10 | `wallpapers/gen-serene.py` (Python, Pillow and numpy) | Any TV: dusk, ridges, still water, dunes, ribbons, circles, night stars, aurora, sea at dawn, a faint geometric lattice. Nothing that points to a household. (Called "general" in 2.6.0.) |
+| `wallpapers/homelab/` | 12 | `wallpapers/gen.html` (open in a browser, export; 07-12: `gen-more.py`) | A home-lab look: racks, terminals, circuits. |
+| `wallpapers/kids/` | 12 | `wallpapers/gen-kids.html` (open in a browser, `?s=1` to `?s=6`, export; 07-12: `gen-more.py`, Pillow) | A children's TV: a rocket in space, under the sea, a rainbow castle, dinosaurs, balloons, a night garden. |
+| `wallpapers/serene/` | 16 | `wallpapers/gen-serene.py` (Python, Pillow and numpy; 11-16: `gen-more.py`) | Any TV: dusk, ridges, still water, dunes, ribbons, circles, night stars, aurora, sea at dawn, a faint geometric lattice. Nothing that points to a household. (Called "general" in 2.6.0.) |
+| `wallpapers/islamic/` | 6 | `wallpapers/gen-more.py` (Python, Pillow) | The Grand Mosque, the Prophet's Mosque, Ramadan lanterns, star tiles, a desert crescent, a lit archway. No people, no lettering. |
 
 The pictures are stored twice in the repository: the `.jpg` files are the masters and the `.webp` files beside them (same name, same pixel size) are what goes into the APK, about a fifth of the size. `python wallpapers/to-webp.py` makes them (quality 80 per folder, set in the script; `--quality serene=90` for one run; `--check` verifies the pairs). After changing a `.jpg`, run it again. If a folder shows banding on a TV, raise its number in the script.
 

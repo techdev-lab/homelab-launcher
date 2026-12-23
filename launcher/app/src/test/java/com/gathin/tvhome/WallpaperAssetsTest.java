@@ -20,7 +20,7 @@ import org.junit.Test;
  * from the JPEG start-of-frame marker and the WebP RIFF header, so the test needs no image library.
  */
 public class WallpaperAssetsTest {
-    private static final String[] SETS = {"homelab", "kids", "serene"};
+    private static final String[] SETS = {"homelab", "islamic", "kids", "serene"};
 
     /** {width, height} of a lossy (VP8) or extended (VP8X) WebP, or null when the bytes are neither. */
     static int[] webpSize(byte[] b) {
@@ -100,7 +100,7 @@ public class WallpaperAssetsTest {
             pictures += jpgs == null ? 0 : jpgs.length;
         }
         if (!all.isEmpty()) fail("run python wallpapers/to-webp.py: " + all);
-        assertEquals("a picture was dropped or added; change this number on purpose", 22, pictures);
+        assertEquals("a picture was dropped or added; change this number on purpose", 46, pictures);
     }
 
     @Test

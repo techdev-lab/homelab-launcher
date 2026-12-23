@@ -17,7 +17,15 @@
     <string name="offline">Sense connexió</string>
     <string name="not_available">No disponible en aquest televisor</string>
     <string name="cant_open">No s\'ha pogut obrir %1$s</string>
+    <string name="tile_menu_open">Obre</string>
+    <string name="tile_menu_uninstall">Desinstal·la</string>
+    <string name="tile_menu_uninstall_failed">No s\'ha pogut desinstal·lar %1$s</string>
+    <string name="date_format">EEEE d MMMM</string>
     <string name="dream_name">Rellotge</string>
+    <string name="vpn">VPN</string>
+    <string name="vpn_off">VPN desactivada</string>
+    <string name="home_settings">Pantalla d\'inici predeterminada</string>
+    <string name="home_settings_help">Selecciona la pantalla d\'inici original per deixar de fer servir CleanYourTV com a inici, o CleanYourTV per tornar-hi. El llançador original ha d\'estar activat i el televisor ha de tenir selector d\'inici; si estava desactivat, executa primer l\'script de restauració.</string>
     <string name="launcher_settings">Configuració del llançador</string>
     <string name="columns_label">Aplicacions per fila</string>
     <string name="animations_state">Animacions: %1$s</string>
@@ -27,7 +35,294 @@
     <string name="follow_theme">Segueix el tema (restableix els ajustos)</string>
     <string name="follow_theme_hint">Utilitza la disposició i els efectes del tema actual o els valors integrats. Aplicar o restablir un tema també esborra aquests ajustos.</string>
     <string name="tv_settings">Configuració del televisor</string>
+    <string name="quick_picture">Pantalla</string>
+    <string name="quick_network">Xarxa</string>
+    <string name="quick_apps">Aplicacions</string>
+    <string name="quick_apps_hint">Torna a activar</string>
     <string name="on">Activat</string>
     <string name="off">Desactivat</string>
     <string name="enable">Activa</string>
+    <string name="input_key_service_description">Obre el selector d\'entrades en prémer el botó Input del comandament.</string>
+    <string name="home_key_name">Botó Inici</string>
+    <string name="home_key_description">Fa que el botó Inici del comandament obri aquest llançador.</string>
+    <string name="weather">Temps</string>
+    <string name="last_updated">actualitzat %1$s</string>
+    <string name="weather_clear">Clar</string>
+    <string name="weather_partly_cloudy">Poc núvol</string>
+    <string name="weather_cloudy">Ennuvolat</string>
+    <string name="weather_fog">Boira</string>
+    <string name="weather_drizzle">Plugim</string>
+    <string name="weather_rain">Pluja</string>
+    <string name="weather_snow">Neu</string>
+    <string name="weather_storm">Tempesta</string>
+    <string name="prayer_times">Hores de pregària</string>
+    <string name="prayer_in">%1$s en</string>
+    <string name="prayer_next">%1$s en %2$s</string>
+    <string name="prayer_now">Hora de %1$s</string>
+    <string name="prayer_now_big">Ara</string>
+    <string name="ramadan">Ramadà</string>
+    <string name="ramadan_day">Ramadà · dia %1$d</string>
+    <string name="iftar_in">Iftar en</string>
+    <string name="suhoor_ends_in">El sahur acaba en</string>
+    <string name="ramadan_times">El sahur acaba a les %1$s\nIftar %2$s</string>
+    <string-array name="prayer_names">
+        <item>Fajr</item>
+        <item>Xuruq</item>
+        <item>Dhuhr</item>
+        <item>Asr</item>
+        <item>Magrib</item>
+        <item>Isha</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Àkhir</item>
+        <item>Jumada al-Ula</item>
+        <item>Jumada al-Àkhira</item>
+        <item>Raŷab</item>
+        <item>Xabà</item>
+        <item>Ramadà</item>
+        <item>Xawwal</item>
+        <item>Dhu al-Qa\'da</item>
+        <item>Dhu al-Hijja</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>dg</item>
+        <item>dl</item>
+        <item>dt</item>
+        <item>dc</item>
+        <item>dj</item>
+        <item>dv</item>
+        <item>ds</item>
+    </string-array>
+    <string name="match_live">● EN DIRECTE</string>
+    <string name="news">Notícies</string>
+    <string name="favorite_clubs_state">Clubs preferits (%1$d de %2$d)</string>
+    <string name="favorite_clubs_hint">Tria fins a %1$d clubs. L\'inici mostra els dos propers partits de cada club, en qualsevol competició (lliga, copa, europea), un cada %2$d segons, en l\'ordre que els triïs, amb una estrella daurada.</string>
+    <string name="clubs_clear">Esborra (usa els clubs del tema)</string>
+    <string name="clubs_limit">Fins a %d clubs. Treu-ne un primer.</string>
+    <string name="hidden_apps_state">Aplicacions ocultes (%1$d)</string>
+    <string name="hidden_apps_hint">D\'acord en una aplicació l\'oculta o la torna a mostrar. Una aplicació oculta continua instal·lada i s\'obre igualment des de qualsevol altre lloc.</string>
+    <string name="hidden_apps_reset">Usa la llista del tema</string>
+    <string name="hidden_apps_row_hidden">%1$s · oculta</string>
+    <string name="wallpapers_label">Fons de pantalla</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">Serena</string>
+    <string name="wallpapers_mine">Les meves imatges</string>
+    <string name="wallpapers_plain">Pla</string>
+    <string name="wallpapers_hint">HomeLab: racks, terminals i circuits. Serena: escenes tranquil·les per a qualsevol casa. Infants: coets, mar, castells i dinosaures per a la TV dels infants. Canvien cada pocs minuts. O tria un color pla. Islàmic: les Mesquites Sagrades, nits de Ramadà i motius geomètrics.</string>
+    <string name="wallpapers_kids">Infants</string>
+    <string name="wallpapers_islamic">Islàmic</string>
+    <string name="language_label">Idioma</string>
+    <string name="language_system">Idioma del televisor</string>
+    <string name="cards_hint">Activa o desactiva cada targeta.</string>
+    <string name="card_prayer">Hores de pregària</string>
+    <string name="card_weather">Temps</string>
+    <string name="card_football">Futbol</string>
+    <string name="card_clubs">Els meus clubs</string>
+    <string name="card_ramadan">Ramadà</string>
+    <string name="motion_label">Moviment</string>
+    <string name="motion_calm">Calma</string>
+    <string name="motion_lively">Animat</string>
+    <string name="motion_off">Desactivat</string>
+    <string name="memory_line">Memòria: %1$s</string>
+    <string name="motion_hint">Calma: fosos suaus. Animat: les fitxes s\'aixequen i les icones creixen, i gasta més memòria. Desactivat: sense animació, millor en televisors lents.</string>
+    <string name="key_filter_label">Botons del comandament</string>
+    <string name="key_filter_on">Activat</string>
+    <string name="key_filter_home">Només pantalla d\'inici</string>
+    <string name="key_filter_off">Desactivat</string>
+    <string name="key_filter_hint">Activat: el botó de YouTube, els botons d\'aplicacions i el de Configuració funcionen. Només pantalla d\'inici: funcionen a la pantalla d\'inici però no dins d\'altres aplicacions, on mantenir Volum repeteix. Desactivat: deixen de funcionar a tot arreu; tria Només pantalla d\'inici o Desactivat si mantenir Volum només fa un pas al teu televisor.</string>
+    <string name="text_size_label">Mida del text</string>
+    <string name="text_size_small">Petita</string>
+    <string name="text_size_medium">Mitjana</string>
+    <string name="text_size_large">Gran</string>
+    <string name="text_size_hint">Les targetes de la pantalla d\'inici: petita en mostra 5, mitjana 4, gran 3. Quan n\'hi ha més, l\'últim lloc mostra la resta per torns.</string>
+    <string name="dock_position_label">Posició del dock</string>
+    <string name="dock_position_bottom">A baix</string>
+    <string name="dock_position_side">Al costat</string>
+    <string name="dock_position_hint">On són les aplicacions preferides: en fila a baix, o en columna al costat amb la resta d\'aplicacions al costat: a la dreta a la pantalla en anglès i a l\'esquerra a la d\'àrab. La columna hi cap unes quatre o cinc aplicacions i es desplaça per més; les targetes de dalt tenen un lloc menys.</string>
+    <string name="dock_style_label">Estil del dock</string>
+    <string name="dock_style_band">Franja</string>
+    <string name="dock_style_floating">Vidre flotant</string>
+    <string name="dock_style_hint">La placa darrere de les aplicacions preferides. Franja és l\'aspecte pla de la 2.9; el vidre flotant és més lleuger i pren el color de l\'aplicació enfocada.</string>
+    <string name="tile_corners_label">Cantons de les fitxes</string>
+    <string name="tile_corners_normal">Normals</string>
+    <string name="tile_corners_soft">Suaus</string>
+    <string name="tile_corners_hint">Com de rodones són les fitxes, el ressalt i la placa del dock.</string>
+    <string name="clock_style_label">Estil del rellotge</string>
+    <string name="clock_style_plain">Pla</string>
+    <string name="clock_style_glass">Vidre</string>
+    <string name="clock_style_hint">Vidre posa l\'hora en una petita càpsula de vidre.</string>
+    <string name="home_look_label">Aspecte de l\'inici</string>
+    <string name="home_look_classic">Clàssic</string>
+    <string name="home_look_scenes">Escenes</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">Clàssic és l\'inici tal com era. Escenes dibuixa una escena a pantalla completa amb un rellotge gran darrere de les fitxes. OLED és negre pla.</string>
+    <string name="scenes_credit">Escenes s\'inspira en couch-tv de Seagey (MIT).</string>
+    <string name="scenes_label">Escenes</string>
+    <string name="scenes_hint">Quines escenes mostra l\'aspecte Escenes. Almenys n\'hi ha d\'estar activada una.</string>
+    <string name="scene_night">Nit</string>
+    <string name="scene_fog">Boira</string>
+    <string name="scene_golden">Daurada</string>
+    <string name="scene_dawn">Albada</string>
+    <string name="scene_water">Línia d\'aigua</string>
+    <string name="scene_seconds_label">Segons per escena</string>
+    <string name="scene_seconds_value">%1$d s</string>
+    <string name="scene_seconds_hint">Quant dura cada escena abans de la següent. L\'usa l\'aspecte Escenes.</string>
+    <string name="scene_sun_label">Segueix el sol</string>
+    <string name="scene_sun_hint">Tria l\'escena segons l\'hora del dia, amb el lloc de les hores de pregària; sense lloc, usa el rellotge. La rotació s\'atura mentre està activat.</string>
+    <string name="scene_scrim_label">Ombra superior</string>
+    <string name="scrim_off">Desactivada</string>
+    <string name="scrim_auto">Automàtica</string>
+    <string name="scrim_on">Activada</string>
+    <string name="scene_scrim_hint">Una ombra suau darrere de la capçalera perquè la data es llegeixi en una escena clara. Automàtica l\'afegeix només a les escenes clares.</string>
+    <string name="digits_label">Xifres</string>
+    <string name="digits_latin">Llatines (0 1 2)</string>
+    <string name="digits_arabic">Aràbigo-indis</string>
+    <string name="digits_hint">Els números de la pantalla d\'inici i del salvapantalles: el rellotge, les dates, les hores de pregària, els marcadors i les temperatures. A la pantalla en anglès el rellotge es dibuixa amb Outfit, que no té xifres aràbigo-indis, així que les posa el tipus de lletra del televisor.</string>
+    <string name="wallpaper_dim_label">Atenuació del fons</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">Com de fosc és el vel sobre la imatge de fons. 35% és el valor per defecte. Més baix mostra més la imatge; més alt és més tranquil. No té efecte amb un color pla.</string>
+    <string name="prayer_method_unknown">Mètode de pregària desconegut: %1$s</string>
+    <string name="prayer_method_label">Hores de pregària</string>
+    <string name="asr_hanafi">Hanafí</string>
+    <string name="asr_maliki">Malikí</string>
+    <string name="asr_shafii">Xafiïta</string>
+    <string name="asr_hanbali">Hanbalí</string>
+    <string name="prayer_method_auto">Automàtic (segons la ciutat)</string>
+    <string name="prayer_method_auto_value">Automàtic: %1$s</string>
+    <string name="prayer_method_hint">Calculades al televisor amb el mètode que triïs. Un mètode dona les hores d\'aquell mètode, que poden diferir uns minuts d\'un calendari imprès; prayer_adjust a config.json desplaça cada hora uns minuts.</string>
+    <string name="hijri_shift_label">Data hijri</string>
+    <string name="hijri_shift_hint">Dies que se sumen a la data hijri, per a un país que segueix la visió de la lluna. També mou l\'inici del Ramadà. Es mostra a la pantalla d\'inici i al salvapantalles.</string>
+    <string name="prayer_alert_label">Avís de pregària</string>
+    <string name="prayer_alert_off">Desactivat</string>
+    <string name="prayer_alert_minutes">%1$d min</string>
+    <string name="prayer_alert_hint">Durant uns minuts després de l\'hora de pregària, la targeta diu que és l\'hora d\'aquella pregària. Sense so.</string>
+    <string-array name="prayer_method_names">
+        <item>Umm al-Qura (La Meca)</item>
+        <item>Autoritat egípcia d\'Estudis Geogràfics</item>
+        <item>Regió del Golf</item>
+        <item>Dubai</item>
+        <item>Qatar</item>
+        <item>Kuwait</item>
+        <item>Jordània</item>
+        <item>Marroc</item>
+        <item>Algèria</item>
+        <item>Tunísia</item>
+        <item>Turquia (Diyanet)</item>
+        <item>Lliga Mundial Musulmana</item>
+        <item>Amèrica del Nord (ISNA)</item>
+        <item>Karachi</item>
+        <item>França (12°)</item>
+        <item>Rússia</item>
+        <item>Singapur</item>
+        <item>Malàisia (JAKIM)</item>
+        <item>Indonèsia (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">Aspecte</string>
+    <string name="settings_section_dock">Dock i targetes</string>
+    <string name="settings_section_prayer">Pregària i Ramadà</string>
+    <string name="settings_section_motion">Moviment</string>
+    <string name="settings_section_look_hint">Com es veu el llançador: idioma, fons, colors, xifres i rellotge.</string>
+    <string name="settings_section_dock_hint">On són les aplicacions i les targetes i quina mida tenen.</string>
+    <string name="settings_section_prayer_hint">Com es calculen i es mostren les hores de pregària, i la data hijri.</string>
+    <string name="settings_section_motion_hint">Quant es mou el llançador.</string>
+    <string name="language_hint">L\'idioma del llançador. Sistema segueix el televisor.</string>
+    <string name="columns_hint">Quantes aplicacions hi ha en una fila de la graella.</string>
+    <string name="plain_colour_label">Color pla</string>
+    <string name="plain_colour_hint">Un color fosc pla en lloc d\'una imatge de fons.</string>
+    <string name="asr_label">Asr</string>
+    <string name="tv_settings_hint">Obre la configuració del mateix televisor.</string>
+    <string name="check_updates">Cerca actualitzacions</string>
+    <string name="check_updates_hint">La versió en línia demana a GitHub una versió més nova i la pot instal·lar quan confirmes; la versió sense xarxa obre la pàgina de versions al navegador.</string>
+    <string name="update_checking">Comprovant…</string>
+    <string name="update_found">Actualització %1$s disponible</string>
+    <string name="update_current">Aquesta és la versió més recent</string>
+    <string name="update_none">No s\'ha pogut connectar amb GitHub. Torna-ho a provar més tard.</string>
+    <string name="update_timeout">La comprovació ha trigat massa. Torna-ho a provar més tard.</string>
+    <string name="update_offline_info">Aquesta versió no té xarxa. El navegador obre la pàgina de versions: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">Ramadà Mubàrak</string>
+    <string name="ramadan_last_ten">Últimes deu nits · dia %1$d</string>
+    <string name="ramadan_start_label">Inici del Ramadà</string>
+    <string name="ramadan_start_hint">Si el teu país anuncia un altre dia, tria\'l aquí: Esquerra i Dreta trien, OK desa. Només val per a aquest Ramadà.</string>
+    <string name="ramadan_start_auto">Automàtic · %1$s</string>
+    <string name="ramadan_start_picked">Triat · %1$s</string>
+    <string name="makkah_live">La Meca en directe</string>
+    <string name="makkah_live_channel">TV del Corà saudita</string>
+    <string name="makkah_live_no_app">Cap aplicació d\'aquest televisor pot obrir la transmissió en directe.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">%1$d dia per al Ramadà (previst)</item>
+        <item quantity="other">%1$d dies per al Ramadà (previst)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">Eid al-Fitr d\'aquí %1$d dia (previst)</item>
+        <item quantity="other">Eid al-Fitr d\'aquí %1$d dies (previst)</item>
+    </plurals>
+    <string name="card_live">La Meca i Medina en directe</string>
+    <string name="madinah_live">Medina en directe</string>
+    <string name="madinah_live_channel">TV de la Sunnah saudita</string>
+    <string name="settings_section_system">Sistema</string>
+    <string name="settings_section_system_hint">Botons del comandament, tema, aplicació d\'inici, configuració del televisor i actualitzacions.</string>
+    <string name="settings_choosing">Esquerra i Dreta trien, OK desa, Enrere cancel·la.</string>
+    <string name="city_label">Ciutat</string>
+    <string name="city_hint">Per a les hores de pregària i, a la versió en línia, el temps d\'Open-Meteo. Les hores es mostren en l\'hora local de la ciutat.</string>
+    <string name="city_from_config">Ubicació desada</string>
+    <string name="city_none">No definida</string>
+    <string name="city_use_config">Ubicació predeterminada</string>
+    <string-array name="region_names">
+        <item>Orient Mitjà</item>
+        <item>Àfrica</item>
+        <item>Europa</item>
+        <item>Àsia</item>
+        <item>Amèriques</item>
+        <item>Oceania</item>
+    </string-array>
+    <string name="update_auto">Comprova automàticament</string>
+    <string name="update_auto_hint">Un cop al dia la versió en línia demana a GitHub el número de la versió més nova. No es descarrega res fins que ho demanis.</string>
+    <string name="update_notice">Nova actualització %1$s</string>
+    <string name="update_dismiss">Descarta</string>
+    <string name="update_permission">Per actualitzar, permet que aquesta aplicació instal·li aplicacions desconegudes, i torna aquí.</string>
+    <string name="update_permission_button">Obre el permís</string>
+    <string name="update_permission_missing">Aquest televisor no té pantalla per a aquest permís. Instal·la l\'actualització amb adb.</string>
+    <string name="update_downloading">Descarregant… %1$d%%</string>
+    <string name="update_installing">Esperant la teva confirmació…</string>
+    <string name="update_retry">Torna-ho a provar</string>
+    <string name="update_cancelled">L\'actualització s\'ha cancel·lat.</string>
+    <string name="update_err_download">La descàrrega ha fallat. Revisa la xarxa i torna-ho a provar.</string>
+    <string name="update_err_size">El fitxer descarregat és més gran del previst.</string>
+    <string name="update_err_space">No hi ha prou espai lliure al televisor.</string>
+    <string name="update_err_file">El fitxer descarregat no és una actualització vàlida.</string>
+    <string name="update_err_older">El fitxer descarregat no és més nou que aquesta versió.</string>
+    <string name="update_err_signer">El fitxer descarregat està signat amb una altra clau i no s\'ha instal·lat.</string>
+    <string name="update_err_install">Android no ha pogut instal·lar l\'actualització.</string>
+    <string name="hijri_era">AH</string>
+    <string name="settings_section_saver">Estalvi de pantalla</string>
+    <string name="settings_section_saver_hint">L\'estalvi de pantalla: aspecte i colors. Primer trieu tvhome com a estalvi de pantalla del televisor (vegeu la guia d\'instal·lació).</string>
+    <string name="saver_face_label">Aspecte</string>
+    <string name="saver_face_hint">El clàssic és el rellotge que llisca. OK obre la llista.</string>
+    <string name="saver_face_classic">Clàssic</string>
+    <string name="saver_face_digital">Digital gran</string>
+    <string name="saver_face_analog">Analògic rodó</string>
+    <string name="saver_face_makkah">Nit al Haram · La Meca</string>
+    <string name="saver_face_madinah">Nit al Haram · Medina</string>
+    <string name="saver_face_lanterns">Fanals de Ramadà</string>
+    <string name="saver_palette_label">Colors</string>
+    <string name="saver_palette_hint">Per al digital gran i l\'analògic rodó.</string>
+    <string name="saver_palette_night">Nit i or</string>
+    <string name="saver_palette_emerald">Maragda</string>
+    <string name="saver_palette_cream">Crema càlid</string>
+    <string name="saver_rotate_label">Alterna els aspectes</string>
+    <string name="saver_rotate_hint">Canvia d\'aspecte cada 10 minuts. El clàssic no hi entra.</string>
+    <string name="saver_preview">Previsualitza</string>
+    <string name="saver_preview_hint">Mostra l\'estalvi de pantalla a pantalla completa. Enrere el tanca.</string>
+    <string name="ramadan_days_title">Dies per al Ramadà</string>
+    <string name="ramadan_expected_on">Previst %1$s</string>
+    <string name="eid_greeting">Bon Eid al-Fitr</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="one">dia</item>
+        <item quantity="other">dies</item>
+    </plurals>
+    <string name="licenses">Llicències</string>
+    <string name="licenses_hint">Llicències de codi obert i crèdits</string>
 </resources>

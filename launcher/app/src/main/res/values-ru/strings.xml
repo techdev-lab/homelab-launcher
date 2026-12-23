@@ -38,4 +38,297 @@
     <string name="on">Вкл.</string>
     <string name="off">Выкл.</string>
     <string name="enable">Включить</string>
+    <string name="tile_menu_open">Открыть</string>
+    <string name="tile_menu_uninstall">Удалить</string>
+    <string name="tile_menu_uninstall_failed">Не удалось удалить %1$s</string>
+    <string name="quick_picture">Изображение</string>
+    <string name="quick_network">Сеть</string>
+    <string name="quick_apps">Приложения</string>
+    <string name="quick_apps_hint">Включить снова</string>
+    <string name="weather">Погода</string>
+    <string name="last_updated">обновлено %1$s</string>
+    <string name="weather_clear">Ясно</string>
+    <string name="weather_partly_cloudy">Переменная облачность</string>
+    <string name="weather_cloudy">Облачно</string>
+    <string name="weather_fog">Туман</string>
+    <string name="weather_drizzle">Морось</string>
+    <string name="weather_rain">Дождь</string>
+    <string name="weather_snow">Снег</string>
+    <string name="weather_storm">Гроза</string>
+    <string name="prayer_times">Время намаза</string>
+    <string name="prayer_in">%1$s через</string>
+    <string name="prayer_next">%1$s через %2$s</string>
+    <string name="prayer_now">Время: %1$s</string>
+    <string name="prayer_now_big">Сейчас</string>
+    <string name="ramadan">Рамадан</string>
+    <string name="ramadan_day">Рамадан · день %1$d</string>
+    <string name="iftar_in">До ифтара</string>
+    <string name="suhoor_ends_in">До окончания сухура</string>
+    <string name="ramadan_times">Сухур до %1$s\nИфтар %2$s</string>
+    <string-array name="prayer_names">
+        <item>Фаджр</item>
+        <item>Восход</item>
+        <item>Зухр</item>
+        <item>Аср</item>
+        <item>Магриб</item>
+        <item>Иша</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Мухаррам</item>
+        <item>Сафар</item>
+        <item>Раби аль-авваль</item>
+        <item>Раби ас-сани</item>
+        <item>Джумада аль-уля</item>
+        <item>Джумада ас-сани</item>
+        <item>Раджаб</item>
+        <item>Шаабан</item>
+        <item>Рамадан</item>
+        <item>Шавваль</item>
+        <item>Зуль-каада</item>
+        <item>Зуль-хиджа</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>Вс</item>
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+    </string-array>
+    <string name="match_live">● LIVE</string>
+    <string name="news">Новости</string>
+    <string name="favorite_clubs_state">Любимые клубы (%1$d из %2$d)</string>
+    <string name="favorite_clubs_hint">Выберите до %1$d клубов. На главном экране для каждого клуба показываются два ближайших матча в любых турнирах (чемпионат, кубок, еврокубки), по одному каждые %2$d с, в порядке выбора, с золотой звездой.</string>
+    <string name="clubs_clear">Очистить (использовать клубы темы)</string>
+    <string name="clubs_limit">Не более %d клубов. Сначала удалите один.</string>
+    <string name="hidden_apps_state">Скрытые приложения (%1$d)</string>
+    <string name="hidden_apps_hint">OK на приложении скрывает его или снова показывает. Скрытое приложение остаётся установленным и открывается из других мест.</string>
+    <string name="hidden_apps_reset">Использовать список темы</string>
+    <string name="hidden_apps_row_hidden">%1$s · скрыто</string>
+    <string name="wallpapers_label">Обои</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">Спокойные</string>
+    <string name="wallpapers_mine">Мои фото</string>
+    <string name="wallpapers_plain">Однотонные</string>
+    <string name="wallpapers_hint">HomeLab: стойки, терминалы и схемы. Спокойные: умиротворяющие сцены для любого дома. Детские: ракеты, море, замки и динозавры для детского телевизора. Они меняются каждые несколько минут. Или выберите однотонный цвет. Исламские: священные мечети, ночи Рамадана и узоры.</string>
+    <string name="wallpapers_kids">Детские</string>
+    <string name="language_label">Язык</string>
+    <string name="language_system">Язык телевизора</string>
+    <string name="cards_hint">Включите или выключите каждую карточку.</string>
+    <string name="card_prayer">Время намаза</string>
+    <string name="card_weather">Погода</string>
+    <string name="card_football">Футбол</string>
+    <string name="card_clubs">Мои клубы</string>
+    <string name="card_ramadan">Рамадан</string>
+    <string name="motion_label">Движение</string>
+    <string name="motion_calm">Спокойное</string>
+    <string name="motion_lively">Живое</string>
+    <string name="motion_off">Выкл.</string>
+    <string name="memory_line">Память: %1$s</string>
+    <string name="motion_hint">Спокойное: плавное появление. Живое: плитки приподнимаются, значки увеличиваются, расход памяти выше. Выкл.: без анимации, лучше для слабых телевизоров.</string>
+    <string name="key_filter_label">Кнопки пульта</string>
+    <string name="key_filter_on">Вкл.</string>
+    <string name="key_filter_home">Только главный экран</string>
+    <string name="key_filter_off">Выкл.</string>
+    <string name="key_filter_hint">Вкл.: работают кнопка YouTube, кнопки приложений и кнопка «Настройки». Только главный экран: работают на главном экране, но не в других приложениях, где удержание громкости повторяется. Выкл.: не работают нигде; выберите «Только главный экран» или «Выкл.», если удержание громкости на вашем ТВ срабатывает только один раз.</string>
+    <string name="text_size_label">Размер текста</string>
+    <string name="text_size_small">Малый</string>
+    <string name="text_size_medium">Средний</string>
+    <string name="text_size_large">Большой</string>
+    <string name="text_size_hint">Карточки на главном экране: малый показывает 5, средний 4, большой 3. Если их больше, последнее место по очереди показывает остальные.</string>
+    <string name="dock_position_label">Положение панели</string>
+    <string name="dock_position_bottom">Снизу</string>
+    <string name="dock_position_side">Сбоку</string>
+    <string name="dock_position_hint">Где находятся избранные приложения: рядом внизу или столбцом сбоку, с остальными приложениями рядом: справа на английском экране и слева на арабском. В столбец помещаются примерно четыре-пять приложений, при большем количестве он прокручивается; карточки выше получают на одно место меньше.</string>
+    <string name="dock_style_label">Стиль панели</string>
+    <string name="dock_style_band">Полоса</string>
+    <string name="dock_style_floating">Плавающее стекло</string>
+    <string name="dock_style_hint">Подложка за избранными приложениями. Полоса — плоский вид версии 2.9; плавающее стекло светлее и принимает цвет выбранного приложения.</string>
+    <string name="tile_corners_label">Углы плиток</string>
+    <string name="tile_corners_normal">Обычные</string>
+    <string name="tile_corners_soft">Мягкие</string>
+    <string name="tile_corners_hint">Насколько скруглены плитки приложений, подсветка и подложка панели.</string>
+    <string name="clock_style_label">Стиль часов</string>
+    <string name="clock_style_plain">Простой</string>
+    <string name="clock_style_glass">Стекло</string>
+    <string name="clock_style_hint">«Стекло» помещает время в небольшую стеклянную капсулу.</string>
+    <string name="home_look_label">Вид главного экрана</string>
+    <string name="home_look_classic">Классический</string>
+    <string name="home_look_scenes">Сцены</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">Классический — главный экран как прежде. Сцены показывает полноэкранную картинку с крупными часами за плитками. OLED — чисто черный.</string>
+    <string name="scenes_credit">«Сцены» вдохновлены couch-tv от Seagey (MIT).</string>
+    <string name="scenes_label">Сцены</string>
+    <string name="scenes_hint">Какие сцены показывает вид «Сцены». Хотя бы одна остаётся включённой.</string>
+    <string name="scene_night">Ночь</string>
+    <string name="scene_fog">Туман</string>
+    <string name="scene_golden">Золотая</string>
+    <string name="scene_dawn">Рассвет</string>
+    <string name="scene_water">Линия воды</string>
+    <string name="scene_seconds_label">Секунд на сцену</string>
+    <string name="scene_seconds_value">%1$d с</string>
+    <string name="scene_seconds_hint">Сколько времени каждая сцена остаётся до следующей. Используется видом «Сцены».</string>
+    <string name="scene_sun_label">Следовать за солнцем</string>
+    <string name="scene_sun_hint">Выбирает сцену по времени суток, используя место из времени намаза; без места — по часам. Смена сцен приостанавливается, пока это включено.</string>
+    <string name="scene_scrim_label">Верхняя затемнённая полоса</string>
+    <string name="scrim_off">Выкл.</string>
+    <string name="scrim_auto">Авто</string>
+    <string name="scrim_on">Вкл.</string>
+    <string name="scene_scrim_hint">Мягкая тень за заголовком, чтобы дата читалась на светлой сцене. «Авто» добавляет её только для светлых сцен.</string>
+    <string name="digits_label">Цифры</string>
+    <string name="digits_latin">Латинские (0 1 2)</string>
+    <string name="digits_arabic">Арабско-индийские</string>
+    <string name="digits_hint">Цифры на главном экране и в заставке: часы, даты, время намаза, счёт и температура. На английском экране часы рисуются шрифтом Outfit, в котором нет арабско-индийских цифр, поэтому их выводит шрифт телевизора.</string>
+    <string name="wallpaper_dim_label">Затемнение обоев</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">Насколько темна вуаль над фото обоев. По умолчанию 35%. Ниже — больше видно фото; выше — спокойнее. Без действия для однотонного цвета.</string>
+    <string name="prayer_method_unknown">Неизвестный метод расчёта: %1$s</string>
+    <string name="prayer_method_label">Время намаза</string>
+    <string name="asr_hanafi">Ханафитский</string>
+    <string name="asr_maliki">Маликитский</string>
+    <string name="asr_shafii">Шафиитский</string>
+    <string name="asr_hanbali">Ханбалитский</string>
+    <string name="prayer_method_auto">Автоматически (по городу)</string>
+    <string name="prayer_method_auto_value">Автоматически: %1$s</string>
+    <string name="prayer_method_hint">Рассчитывается на телевизоре по выбранному методу. Метод даёт свои времена, которые могут отличаться на несколько минут от печатного календаря; prayer_adjust в config.json сдвигает каждое время на минуты.</string>
+    <string name="hijri_shift_label">Дата по хиджре</string>
+    <string name="hijri_shift_hint">Дни, добавляемые к дате по хиджре, для страны, которая ориентируется на наблюдение луны. Также сдвигает начало Рамадана. Показывается на главном экране и в заставке.</string>
+    <string name="prayer_alert_label">Оповещение о намазе</string>
+    <string name="prayer_alert_off">Выкл.</string>
+    <string name="prayer_alert_minutes">%1$d мин</string>
+    <string name="prayer_alert_hint">Несколько минут после времени намаза карточка показывает, что пора на этот намаз. Без звука.</string>
+    <string-array name="prayer_method_names">
+        <item>Умм аль-Кура (Мекка)</item>
+        <item>Египетское управление геодезии</item>
+        <item>Регион Залива</item>
+        <item>Дубай</item>
+        <item>Катар</item>
+        <item>Кувейт</item>
+        <item>Иордания</item>
+        <item>Марокко</item>
+        <item>Алжир</item>
+        <item>Тунис</item>
+        <item>Диянет (Турция)</item>
+        <item>Всемирная исламская лига</item>
+        <item>Северная Америка (ISNA)</item>
+        <item>Карачи</item>
+        <item>Франция (12°)</item>
+        <item>Россия</item>
+        <item>Сингапур</item>
+        <item>Малайзия (JAKIM)</item>
+        <item>Индонезия (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">Внешний вид</string>
+    <string name="settings_section_dock">Панель и карточки</string>
+    <string name="settings_section_prayer">Намаз и Рамадан</string>
+    <string name="settings_section_motion">Движение</string>
+    <string name="settings_section_look_hint">Как выглядит главный экран: язык, обои, цвета, цифры и часы.</string>
+    <string name="settings_section_dock_hint">Где находятся приложения и карточки и какого они размера.</string>
+    <string name="settings_section_prayer_hint">Как вычисляется и показывается время намаза и дата по хиджре.</string>
+    <string name="settings_section_motion_hint">Насколько сильно движется главный экран.</string>
+    <string name="language_hint">Язык главного экрана. «Системный» следует за телевизором.</string>
+    <string name="columns_hint">Сколько приложений помещается в ряду сетки приложений.</string>
+    <string name="plain_colour_label">Однотонный цвет</string>
+    <string name="plain_colour_hint">Тёмный однотонный цвет вместо фото обоев.</string>
+    <string name="asr_label">Аср</string>
+    <string name="tv_settings_hint">Открывает настройки самого телевизора.</string>
+    <string name="check_updates">Проверить обновления</string>
+    <string name="check_updates_hint">Онлайн-версия запрашивает у GitHub новый релиз и может установить его после подтверждения; офлайн-версия открывает страницу релизов в браузере.</string>
+    <string name="update_checking">Проверка…</string>
+    <string name="update_found">Доступно обновление %1$s</string>
+    <string name="update_current">Это самый новый релиз</string>
+    <string name="update_none">Не удалось связаться с GitHub. Попробуйте позже.</string>
+    <string name="update_timeout">Проверка заняла слишком много времени. Попробуйте позже.</string>
+    <string name="update_offline_info">В этой версии нет сети. Браузер откроет страницу релизов: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">Рамадан Мубарак</string>
+    <string name="ramadan_last_ten">Последние десять ночей · день %1$d</string>
+    <string name="ramadan_start_label">Начало Рамадана</string>
+    <string name="ramadan_start_hint">Если ваша страна объявит другой день, выберите его здесь: «Влево» и «Вправо» выбирают, OK сохраняет. Действует только для этого Рамадана.</string>
+    <string name="ramadan_start_auto">Автоматически · %1$s</string>
+    <string name="ramadan_start_picked">Выбрано · %1$s</string>
+    <string name="makkah_live">Мекка в прямом эфире</string>
+    <string name="makkah_live_channel">Saudi Quran TV</string>
+    <string name="makkah_live_no_app">Ни одно приложение на этом телевизоре не может открыть прямую трансляцию.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">До Рамадана %1$d день (ожидается)</item>
+        <item quantity="few">До Рамадана %1$d дня (ожидается)</item>
+        <item quantity="many">До Рамадана %1$d дней (ожидается)</item>
+        <item quantity="other">До Рамадана %1$d дня (ожидается)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">Ураза-байрам через %1$d день (ожидается)</item>
+        <item quantity="few">Ураза-байрам через %1$d дня (ожидается)</item>
+        <item quantity="many">Ураза-байрам через %1$d дней (ожидается)</item>
+        <item quantity="other">Ураза-байрам через %1$d дня (ожидается)</item>
+    </plurals>
+    <string name="card_live">Мекка и Медина в прямом эфире</string>
+    <string name="madinah_live">Медина в прямом эфире</string>
+    <string name="madinah_live_channel">Saudi Sunnah TV</string>
+    <string name="settings_section_system">Система</string>
+    <string name="settings_section_system_hint">Кнопки пульта, тема, приложение главного экрана, настройки ТВ и обновления.</string>
+    <string name="settings_choosing">«Влево» и «Вправо» выбирают, OK сохраняет, «Назад» отменяет.</string>
+    <string name="wallpapers_islamic">Исламские</string>
+    <string name="city_label">Город</string>
+    <string name="city_hint">Для времени намаза и, в онлайн-версии, погоды от Open-Meteo. Время показывается по местному времени города.</string>
+    <string name="city_from_config">Сохранённое место</string>
+    <string name="city_none">Не задано</string>
+    <string name="city_use_config">Место по умолчанию</string>
+    <string-array name="region_names">
+        <item>Ближний Восток</item>
+        <item>Африка</item>
+        <item>Европа</item>
+        <item>Азия</item>
+        <item>Америка</item>
+        <item>Океания</item>
+    </string-array>
+    <string name="update_auto">Проверять автоматически</string>
+    <string name="update_auto_hint">Раз в сутки онлайн-версия запрашивает у GitHub номер новейшей версии. Ничего не загружается, пока вы не попросите.</string>
+    <string name="update_notice">Новое обновление %1$s</string>
+    <string name="update_dismiss">Скрыть</string>
+    <string name="update_permission">Чтобы обновить, разрешите этому приложению установку неизвестных приложений, затем вернитесь сюда.</string>
+    <string name="update_permission_button">Открыть разрешение</string>
+    <string name="update_permission_missing">На этом телевизоре нет экрана для этого разрешения. Установите обновление через adb.</string>
+    <string name="update_downloading">Загрузка… %1$d%%</string>
+    <string name="update_installing">Ожидание вашего подтверждения…</string>
+    <string name="update_retry">Повторить</string>
+    <string name="update_cancelled">Обновление отменено.</string>
+    <string name="update_err_download">Загрузка не удалась. Проверьте сеть и попробуйте снова.</string>
+    <string name="update_err_size">Загруженный файл больше ожидаемого.</string>
+    <string name="update_err_space">Недостаточно свободного места на этом телевизоре.</string>
+    <string name="update_err_file">Загруженный файл не является допустимым обновлением.</string>
+    <string name="update_err_older">Загруженный файл не новее этой версии.</string>
+    <string name="update_err_signer">Загруженный файл подписан другим ключом и не был установлен.</string>
+    <string name="update_err_install">Android не смог установить обновление.</string>
+    <string name="hijri_era">AH</string>
+    <string name="settings_section_saver">Заставка</string>
+    <string name="settings_section_saver_hint">Заставка телевизора: вид и цвета. Сначала выберите tvhome заставкой телевизора (см. руководство по установке).</string>
+    <string name="saver_face_label">Вид</string>
+    <string name="saver_face_hint">Классический — это скользящие часы. OK открывает список.</string>
+    <string name="saver_face_classic">Классический</string>
+    <string name="saver_face_digital">Крупные цифровые</string>
+    <string name="saver_face_analog">Круглые стрелочные</string>
+    <string name="saver_face_makkah">Ночь в Харам · Мекка</string>
+    <string name="saver_face_madinah">Ночь в Харам · Медина</string>
+    <string name="saver_face_lanterns">Фонари Рамадана</string>
+    <string name="saver_palette_label">Цвета</string>
+    <string name="saver_palette_hint">Для крупных цифровых и стрелочных часов.</string>
+    <string name="saver_palette_night">Ночь и золото</string>
+    <string name="saver_palette_emerald">Изумруд</string>
+    <string name="saver_palette_cream">Тёплый кремовый</string>
+    <string name="saver_rotate_label">Чередовать виды</string>
+    <string name="saver_rotate_hint">Меняет вид каждые 10 минут. Классический не участвует.</string>
+    <string name="saver_preview">Предпросмотр</string>
+    <string name="saver_preview_hint">Показывает заставку на весь экран. «Назад» закрывает.</string>
+    <string name="ramadan_days_title">До Рамадана</string>
+    <string name="ramadan_expected_on">Ожидается %1$s</string>
+    <string name="eid_greeting">С праздником Ураза-байрам</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="one">день</item>
+        <item quantity="few">дня</item>
+        <item quantity="many">дней</item>
+        <item quantity="other">дня</item>
+    </plurals>
+    <string name="licenses">Лицензии</string>
+    <string name="licenses_hint">Лицензии открытого ПО и благодарности</string>
 </resources>

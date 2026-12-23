@@ -63,7 +63,7 @@ adb shell am force-stop com.gathin.tvhome
 
 Press HOME, then open tvhome again to see the result.
 
-**Wallpapers need no pushing.** The examples use `"wallpaper_mode": "serene"`, one of three sets built into the APK (`homelab`, `serene`, `kids`). Change the value, or pick a set or a plain colour on the TV (hold OK on the Settings button > Launcher settings > Wallpapers). To use your own pictures instead, set `"wallpaper_mode": "rotate"` and push them:
+**Wallpapers need no pushing.** The examples use `"wallpaper_mode": "serene"`, one of four sets built into the APK (`homelab`, `serene`, `kids`, `islamic`). Change the value, or pick a set or a plain colour on the TV (hold OK on the Settings button > Launcher settings > Wallpapers). To use your own pictures instead, set `"wallpaper_mode": "rotate"` and push them:
 
 ```bash
 adb shell mkdir -p /sdcard/Android/data/com.gathin.tvhome/files/wallpapers
@@ -127,6 +127,8 @@ Order matters: set the accessibility service **after** any `force-stop` (a force
 
 The screensaver uses the same language as the home screen (see step 4). Your old screensaver value can be read first with `adb shell settings get secure screensaver_components` if you want to go back to it.
 
+The face, colours, rotation and a preview are in *Launcher settings > Screensaver*. The preview works on its own; showing it when the TV idles needs tvhome selected as the screensaver (the command above). Unverified on Google TV, whose menu hides other screensavers.
+
 ## 7. Finish
 
 1. Reboot (`adb reboot`) and check that tvhome comes back as Home and Wi-Fi reconnects.
@@ -156,7 +158,7 @@ $env:AL_TV = "<TV-IP>:<PORT>"
 .\Apply-TvhomeKit.ps1 -Alias livingroom -Rollback -ConfirmText "CONFIRM ROLLBACK livingroom"
 ```
 
-The backup goes to `%USERPROFILE%\.homelab-launcher\state\`; the rollback puts back the previous APK, config, screensaver and accessibility setting. The script also sets the screensaver to tvhome's own clock, so note your old value first if you want it back.
+The backup goes to `%USERPROFILE%\.homelab-launcher\state\`; the rollback puts back the config, screensaver and accessibility setting, and the previous APK only if its `versionCode` is not lower than the one on the TV. Otherwise Android refuses it, the script stops and nothing is changed: see [Going back to an older release](#going-back-to-an-older-release). The script also sets the screensaver to tvhome's own clock, so note your old value first if you want it back.
 
 It refuses to run unless `launcherx` and `setupwraith` are both disabled for user 0, because reinstalling the only Home app while the setup wizard can take over is exactly how a boot loop starts.
 
@@ -202,10 +204,17 @@ adb shell pm enable com.google.android.apps.tv.launcherx
 adb shell cmd package set-home-activity --user 0 com.google.android.apps.tv.launcherx/.home.HomeActivity
 ```
 
-## Going back to 3.0.1, 3.0.0, 2.9.0 or older
+## Going back to an older release
 
-3.0.2 has `versionCode` 7, 3.0.1 has 6, 3.0.0 has 5 and every older release has 4. Android installs a newer release over them, but it refuses to install an older
-build over a newer one because the APKs are not debuggable. To go back: copy `config.json` from the TV first
-(`adb pull /sdcard/Android/data/com.gathin.tvhome/files/config.json`), run `adb uninstall com.gathin.tvhome`, install the older
-APK, and push `config.json` back. The uninstall removes the app's own choices made on the TV (language, wallpaper, columns).
+Android installs a newer release over an older one, but refuses a build with a lower `versionCode` because the APKs are not debuggable (4.0.0 has 12, 3.2.0 has 11).
+The only way down is to uninstall. This sequence has **not been tested on a TV**:
+
+1. Copy the config: `adb pull /sdcard/Android/data/com.gathin.tvhome/files/config.json`
+2. If tvhome is the Home app, give Home back first: `.\scripts\Set-TvhomeAsHome.ps1 -Alias livingroom -Rollback -ConfirmText "CONFIRM ROLLBACK livingroom"`
+3. **See the stock Google TV home on the screen.** Uninstalling the only Home app while the setup wizard can take over is how a boot loop starts.
+4. `adb uninstall com.gathin.tvhome`, install the older APK, push `config.json` back, then set tvhome as Home again.
+
+The uninstall removes the app's own choices made on the TV (language, wallpaper, columns).
+
+After any update, check the remote's YouTube button. `adb install -r` turns the button service (HomeKeyService) off; the effect of the in-app update on it has not been tested.
 

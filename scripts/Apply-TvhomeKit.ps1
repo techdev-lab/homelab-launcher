@@ -75,9 +75,26 @@ if ($Rollback) {
     check ((sh "pm list packages --user 0 -e $Launcherx") -notmatch 'launcherx') 'launcherx still disabled (Home stays tvhome)'
     check ((sh "pm list packages --user 0 -e $Setup") -notmatch 'setupwraith') 'setupwraith still disabled'
     if (-not $ok) { throw 'Refused: the safe install -r needs both stock Home packages disabled.' }
-    & $Adb -s $env:AL_TV install -r (Join-Path $last.FullName 'base.apk')
+    $cur = ((sh "pm path $Tvhome") -replace '^package:', '').Trim()
+    if (((sh "sha256sum $cur") -split ' ')[0].ToUpper() -eq $before['apk_sha256']) {
+        say '  the TV already runs the backup APK: no install'
+    } else {
+        # An older versionCode is refused by Android; adb writes that to stderr, so do not let it stop the script here.
+        $ErrorActionPreference = 'Continue'
+        & $Adb -s $env:AL_TV install -r (Join-Path $last.FullName 'base.apk')
+        $code = $LASTEXITCODE
+        $ErrorActionPreference = 'Stop'
+        if ($code -ne 0) {
+            throw 'adb install failed: nothing else was changed. Android refuses a build with a lower versionCode; see "Going back to an older release" in docs/INSTALL.md. Do not uninstall tvhome while the stock Home packages are disabled.'
+        }
+        $p2 = ((sh "pm path $Tvhome") -replace '^package:', '').Trim()
+        if (((sh "sha256sum $p2") -split ' ')[0].ToUpper() -ne $before['apk_sha256']) { throw 'The APK on the TV is not the backup APK after install: stopped before config and settings.' }
+    }
     $oldCfg = Join-Path $last.FullName 'config.json'
-    if (Test-Path $oldCfg) { & $Adb -s $env:AL_TV push $oldCfg "$Files/config.json" | Out-Null }
+    if (Test-Path $oldCfg) {
+        & $Adb -s $env:AL_TV push $oldCfg "$Files/config.json" | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'config.json push failed: the rollback stopped before the settings. Run it again.' }
+    }
     sh "am force-stop $Tvhome" | Out-Null
     sh 'input keyevent KEYCODE_HOME' | Out-Null
     Start-Sleep 4
@@ -169,6 +186,6 @@ check ((setting 'screensaver_components') -eq $Dream) 'screensaver = tvhome Cloc
 if ($ok) {
     say "`nDONE. Next: YouTube button on the real remote, a reboot test, then turn Wireless debugging off."
 } else {
-    say "`nSOME CHECKS FAILED (Home is untouched). Undo: .\Apply-TvhomeKit.ps1 -Alias $Alias -Rollback -ConfirmText 'CONFIRM ROLLBACK $Alias'"
+    say "`nSOME CHECKS FAILED (Home is untouched). Undo (an older APK cannot be put back by install -r, see docs/INSTALL.md): .\Apply-TvhomeKit.ps1 -Alias $Alias -Rollback -ConfirmText 'CONFIRM ROLLBACK $Alias'"
 }
 say "Backup: $bk"

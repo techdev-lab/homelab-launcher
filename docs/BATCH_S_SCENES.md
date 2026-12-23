@@ -20,7 +20,7 @@ section 7 describes.
 | Wallpaper | `MainActivity.java:590-630` (`showWallpaper`) | one `ImageView`, `CENTER_CROP`, decoded once at screen size in RGB_565 (about 4 MB at 1080p), added at root index 0; a dark veil (`WallpaperDim`) at index 1 |
 | Wallpaper wiring | `MainActivity.java:349-353` | `wallpapers` non-empty: rotation by minute slot (`Wallpapers.indexAt`, `:636-643`); else a single file |
 | Cross-fade | `MainActivity.java:626-629` | 700 ms, only with `animations && !reducedMotion` |
-| Header clock | `res/layout/activity_main.xml:80-92`, copies in `layout-ar` and `layout-iw` | `TextClock` `clock` (52 sp, Outfit Light, 12/24 h from the system) and `ampm`; the Arabic and Hebrew layouts are hand-mirrored copies, because the launcher does not use `supportsRtl` |
+| Header clock | `res/layout/activity_main.xml:80-92`, copies in `layout-ar` and `layout-ur` | `TextClock` `clock` (52 sp, Outfit Light, 12/24 h from the system) and `ampm`; the Arabic and Urdu layouts are hand-mirrored copies, because the launcher does not use `supportsRtl` |
 | Clock refresh | `MainActivity.java:818-830`, `ClockRefresh` | only where the system tick is not enough (before Android 12) |
 | Digits | `DigitStyle.java`, `MainActivity.java:385-389` | `latin` or `arabic`; a `DigitsTransformation` on the clock and date texts |
 | Look choices | `ClockStyle`, `DockStyle`, `TileShape` | pure Java; rule "TV choice, then `config.json`, then default"; keys survive a theme push (`Config.java:437`, `syncThemeChoices`) |
@@ -68,7 +68,7 @@ then `DigitStyle.apply`, so Latin and Arabic-Indic digits follow the existing `d
 the clock uses `plex_arabic_light` (already in the APK). Antonio has no Arabic-Indic digits.
 
 **RTL and Arabic.** The scene is a picture, so it is never mirrored. The view draws in absolute canvas coordinates, so
-`layout-ar`, `layout-iw` and `layout` need no new view; the only change in them is none at all, because the view is
+`layout-ar`, `layout-ur` and `layout` need no new view; the only change in them is none at all, because the view is
 added from code and the two hidden clock ids exist in all three files. Clock position is a property of the picture, not
 of the reading direction: Night, Golden, Dawn and Waterline are centred; Fog is start-aligned to the left in both
 directions because its scenery leaves room on the left. A JVM test pins that the geometry does not depend on direction.
@@ -268,7 +268,7 @@ The band is the rows the clock box can touch, from the cut-out's first opaque ro
 
 ## 9. NOT TESTED without a device
 - Any pixel of the Scenes look on a TV: alignment of the glass fill with the scenery, the digits behind the header and
-  the tiles, the 55% waterline, Fog's left position, the Arabic and Hebrew layouts.
+  the tiles, the 55% waterline, Fog's left position, the Arabic and Urdu layouts.
 - Decode time and memory of the cut-out band on the Chromecast, the 32-bit TCL and the 1.9 GB Android 12 TV; the
   20-round-trip test with Scenes on; cold start.
 - Banding of the re-encoded scenes; 12/24 h on each TV; Arabic-Indic digits in the chosen font.

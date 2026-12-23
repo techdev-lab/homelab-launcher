@@ -1,7 +1,7 @@
 """Repository hygiene checks that run in CI and locally: python3 scripts/ci/check_hygiene.py
 
 1. Arabic text is allowed only where it belongs: the parallel *.ar.md docs, the bilingual README.md,
-   localization data (res/values-ar, assets/names_ar.json, assets/clubs.json, the language
+   localization data (res/values-ar, res/values-ur (Urdu uses the Arabic script), assets/names_ar.json, assets/clubs.json, assets/cities.tsv, the language
    names in res/values/language_names.xml), the Arabic store listing (fastlane/metadata/android/ar/),
    the issue and pull request templates (they are shown to the people who write to the project, so
    they carry both languages) and the city names in config/. An English doc may also carry the link to its Arabic twin in its
@@ -17,12 +17,14 @@ import sys
 # file itself contains no Arabic characters).
 ARABIC_RANGES = ((0x0600, 0x06FF), (0x0750, 0x077F), (0xFB50, 0xFDFF), (0xFE70, 0xFEFF))
 
-ARABIC_ALLOWED_PREFIXES = ("launcher/app/src/main/res/values-ar/", "config/", "fastlane/metadata/android/ar/",
+ARABIC_ALLOWED_PREFIXES = ("launcher/app/src/main/res/values-ar/", "launcher/app/src/main/res/values-ur/",
+                           "config/", "fastlane/metadata/android/ar/",
                            ".github/ISSUE_TEMPLATE/")
 # The language switch of an English doc: a link to its Arabic twin within the first lines.
 SWITCH_LINE_LIMIT = 5
 ARABIC_ALLOWED_FILES = {"README.md", ".github/PULL_REQUEST_TEMPLATE.md", "launcher/app/src/main/assets/names_ar.json",
                         "launcher/app/src/main/assets/clubs.json",
+                        "launcher/app/src/main/assets/cities.tsv",
                         "launcher/app/src/main/res/values/language_names.xml"}
 
 FORBIDDEN_NAMES = {"local.properties", "adbkey", "adbkey.pub", ".env"}
@@ -54,6 +56,8 @@ def tracked_files():
 def main():
     problems = []
     for path in tracked_files():
+        if not os.path.exists(path):
+            continue  # deleted but not staged: nothing to scan
         if is_forbidden(path):
             problems.append(f"{path}: this file must not be tracked")
         try:

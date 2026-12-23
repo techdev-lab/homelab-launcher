@@ -76,12 +76,83 @@ final class Prayer {
             angles("mwl", 3, 18, 17),
             angles("isna", 2, 15, 15),
             angles("karachi", 1, 18, 18),
+            angles("france", 12, 12, 12),
+            angles("russia", 14, 16, 15),
+            angles("singapore", 11, 20, 18),
+            angles("malaysia", 17, 20, 18),
+            angles("indonesia", 20, 20, 18),
     };
 
     /** The method with this config.json key, or null when the key names none (the caller says so on screen). */
     static Method method(String key) {
         for (Method m : METHODS) if (m.key.equals(key)) return m;
         return null;
+    }
+
+    /** The method value that asks for the city's country default, whatever config.json says. */
+    static final String AUTO = "auto";
+    /** The four Sunni madhhabs, in the order Launcher settings lists them. Asr: Hanafi x2, the other three x1. */
+    static final String[] MADHHABS = {"hanafi", "maliki", "shafii", "hanbali"};
+
+    /** A stored or config.json value as a madhhab ("standard", the old name, is Shafi'i), or null when it is neither. */
+    static String madhhab(String value) {
+        if ("standard".equals(value)) return "shafii";
+        for (String m : MADHHABS) if (m.equals(value)) return m;
+        return null;
+    }
+
+    /** The TV's choice, else config.json "asr_method", else the country's default ("" for no chosen city). */
+    static String madhhabInForce(String tv, String config, String country) {
+        String m = madhhab(tv);
+        if (m == null) m = madhhab(config);
+        return m != null ? m : defaultMadhhab(country);
+    }
+
+    static String defaultMadhhab(String country) {
+        switch (country) {
+            case "PK": case "IN": case "BD": case "AF": case "TR": return "hanafi";
+            default: return "shafii";
+        }
+    }
+
+    /**
+     * The method of the chosen city's country (cities.tsv country code and region). Without a chosen city (country "")
+     * it is Umm al-Qura, as before.
+     */
+    static String defaultMethod(String country, String region) {
+        switch (country) {
+            case "": case "SA": return UMM_AL_QURA.key;
+            case "EG": case "SY": case "LB": case "SD": case "LY": return "egypt";
+            case "PK": case "IN": case "BD": case "AF": return "karachi";
+            case "US": case "CA": return "isna";
+            case "BH": case "OM": return "gulf";
+            case "KW": return "kuwait";
+            case "QA": return "qatar";
+            case "AE": return "dubai";
+            case "TR": return "turkey";
+            case "SG": return "singapore";
+            case "MY": return "malaysia";
+            case "ID": return "indonesia";
+            case "MA": return "morocco";
+            case "DZ": return "algeria";
+            case "TN": return "tunisia";
+            case "JO": return "jordan";
+            case "FR": return "france";
+            case "RU": return "russia";
+            default: return "africa".equals(region) ? "egypt" : "mwl";
+        }
+    }
+
+    /** True when neither the TV nor config.json names a method, or the TV asks for Automatic. */
+    static boolean methodIsAuto(String tv, String config) {
+        if (method(tv) != null) return false;
+        return AUTO.equals(tv) || config.isEmpty() || AUTO.equals(config);
+    }
+
+    /** The method key in force; an unknown config.json name is kept so the prayer card can say so. */
+    static String methodInForce(String tv, String config, String country, String region) {
+        if (method(tv) != null) return tv;
+        return methodIsAuto(tv, config) ? defaultMethod(country, region) : config;
     }
 
     /** {@link #ASR_HANAFI} for "hanafi", else {@link #ASR_STANDARD}. */
@@ -118,6 +189,15 @@ final class Prayer {
                     asrTime(jd, t[3], lat, asrFactor),
                     sunAngleTime(jd, t[4], RISE_SET_ANGLE, lat, false),
                     ishaByAngle ? sunAngleTime(jd, t[5], method.ishaAngle, lat, false) : 0};
+        }
+        // High latitudes: where the sun does not reach the angle, or reaches it further from sunrise or sunset than the
+        // angle's share of the night (angle / 60), that share is used (the "angle based" rule of praytimes.org).
+        double night = 24 - (t[4] - t[1]);
+        double fajrShare = method.fajrAngle / 60 * night;
+        if (!reached(jd, t[0], method.fajrAngle, lat) || t[1] - t[0] > fajrShare) t[0] = t[1] - fajrShare;
+        if (ishaByAngle) {
+            double ishaShare = method.ishaAngle / 60 * night;
+            if (!reached(jd, t[5], method.ishaAngle, lat) || t[5] - t[4] > ishaShare) t[5] = t[4] + ishaShare;
         }
         double shift = tzHours - lng / 15;
         double sunset = t[4] + shift;
@@ -205,6 +285,12 @@ final class Prayer {
         double x = (-dsin(angle) - dsin(decl) * dsin(lat)) / (dcos(decl) * dcos(lat));
         double span = darccos(Math.max(-1, Math.min(1, x))) / 15;
         return noon + (beforeNoon ? -span : span);
+    }
+
+    /** Whether the sun gets {@code angle} degrees below the horizon that day. */
+    private static boolean reached(double jd, double t, double angle, double lat) {
+        double decl = sunPosition(jd + t / 24)[0];
+        return Math.abs((-dsin(angle) - dsin(decl) * dsin(lat)) / (dcos(decl) * dcos(lat))) <= 1;
     }
 
     private static double asrTime(double jd, double t, double lat, int factor) {

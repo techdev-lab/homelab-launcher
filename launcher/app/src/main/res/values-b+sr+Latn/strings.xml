@@ -38,4 +38,294 @@
     <string name="on">Uklj.</string>
     <string name="off">Isklj.</string>
     <string name="enable">Uključi</string>
+    <string name="tile_menu_open">Otvori</string>
+    <string name="tile_menu_uninstall">Deinstaliraj</string>
+    <string name="tile_menu_uninstall_failed">Nije moguće deinstalirati %1$s</string>
+    <string name="quick_picture">Slika</string>
+    <string name="quick_network">Mreža</string>
+    <string name="quick_apps">Aplikacije</string>
+    <string name="quick_apps_hint">Ponovo omogući</string>
+    <string name="weather">Vremenska prognoza</string>
+    <string name="last_updated">poslednje ažuriranje %1$s</string>
+    <string name="weather_clear">Vedro</string>
+    <string name="weather_partly_cloudy">Delimično oblačno</string>
+    <string name="weather_cloudy">Oblačno</string>
+    <string name="weather_fog">Magla</string>
+    <string name="weather_drizzle">Sitna kiša</string>
+    <string name="weather_rain">Kiša</string>
+    <string name="weather_snow">Sneg</string>
+    <string name="weather_storm">Grmljavina</string>
+    <string name="prayer_times">Vremena molitvi</string>
+    <string name="prayer_in">%1$s za</string>
+    <string name="prayer_next">%1$s za %2$s</string>
+    <string name="prayer_now">Vreme: %1$s</string>
+    <string name="prayer_now_big">Sada</string>
+    <string name="ramadan">Ramazan</string>
+    <string name="ramadan_day">Ramazan · dan %1$d</string>
+    <string name="iftar_in">Iftar za</string>
+    <string name="suhoor_ends_in">Sehur se završava za</string>
+    <string name="ramadan_times">Sehur se završava %1$s\nIftar %2$s</string>
+    <string-array name="prayer_names">
+        <item>Zora</item>
+        <item>Izlazak sunca</item>
+        <item>Podne</item>
+        <item>Ikindija</item>
+        <item>Akšam</item>
+        <item>Jacija</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>Muharem</item>
+        <item>Safer</item>
+        <item>Rebiul-evvel</item>
+        <item>Rebiul-ahir</item>
+        <item>Džumadel-ula</item>
+        <item>Džumadel-ahira</item>
+        <item>Redžeb</item>
+        <item>Šaban</item>
+        <item>Ramazan</item>
+        <item>Ševval</item>
+        <item>Zul-kade</item>
+        <item>Zul-hidže</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>Ned</item>
+        <item>Pon</item>
+        <item>Uto</item>
+        <item>Sre</item>
+        <item>Čet</item>
+        <item>Pet</item>
+        <item>Sub</item>
+    </string-array>
+    <string name="match_live">● LIVE</string>
+    <string name="news">Vesti</string>
+    <string name="favorite_clubs_state">Omiljeni klubovi (%1$d od %2$d)</string>
+    <string name="favorite_clubs_hint">Izaberi do %1$d klubova. Početni ekran prikazuje sledeće dve utakmice svakog kluba iz svakog takmičenja (liga, kup, evropska), po jednu na svakih %2$d s, redom kojim si ih izabrao, sa zlatnom zvezdicom.</string>
+    <string name="clubs_clear">Obriši (koristi klubove teme)</string>
+    <string name="clubs_limit">Najviše %d klubova. Prvo ukloni jedan.</string>
+    <string name="hidden_apps_state">Sakrivene aplikacije (%1$d)</string>
+    <string name="hidden_apps_hint">OK na aplikaciji je sakriva ili ponovo prikazuje. Sakrivena aplikacija ostaje instalirana i dalje se otvara sa drugih mesta.</string>
+    <string name="hidden_apps_reset">Koristi spisak iz teme</string>
+    <string name="hidden_apps_row_hidden">%1$s · sakrivena</string>
+    <string name="wallpapers_label">Pozadine</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">Smirene</string>
+    <string name="wallpapers_mine">Moje slike</string>
+    <string name="wallpapers_plain">Jednobojna</string>
+    <string name="wallpapers_hint">HomeLab: serveri, terminali i kola. Smirene: mirne scene za svaki dom. Deca: rakete, more, dvorci i dinosaurusi za dečji TV. Menjaju se na nekoliko minuta. Ili izaberi jednobojnu boju. Islamske: Sveti hramovi, noći Ramazana i ornamenti.</string>
+    <string name="wallpapers_kids">Deca</string>
+    <string name="language_label">Jezik</string>
+    <string name="language_system">Jezik televizora</string>
+    <string name="cards_hint">Uključi ili isključi svaku karticu.</string>
+    <string name="card_prayer">Vremena molitvi</string>
+    <string name="card_weather">Vremenska prognoza</string>
+    <string name="card_football">Fudbal</string>
+    <string name="card_clubs">Moji klubovi</string>
+    <string name="card_ramadan">Ramazan</string>
+    <string name="motion_label">Kretanje</string>
+    <string name="motion_calm">Mirno</string>
+    <string name="motion_lively">Življe</string>
+    <string name="motion_off">Isklj.</string>
+    <string name="memory_line">Memorija: %1$s</string>
+    <string name="motion_hint">Mirno: blago pojavljivanje. Življe: pločice se podižu, ikone se uvećavaju, što troši više memorije. Isklj.: bez animacije, najbolje za spore televizore.</string>
+    <string name="key_filter_label">Dugmad daljinskog</string>
+    <string name="key_filter_on">Uklj.</string>
+    <string name="key_filter_home">Samo početni ekran</string>
+    <string name="key_filter_off">Isklj.</string>
+    <string name="key_filter_hint">Uklj.: rade dugme YouTube, dugmad aplikacija i dugme Podešavanja. Samo početni ekran: rade na početnom ekranu, ali ne u drugim aplikacijama, gde se držanje tastera za jačinu zvuka ponavlja. Isklj.: ne rade nigde; izaberi Samo početni ekran ili Isklj. ako držanje tastera za jačinu zvuka na tvom TV-u prolazi samo jednom.</string>
+    <string name="text_size_label">Veličina teksta</string>
+    <string name="text_size_small">Mala</string>
+    <string name="text_size_medium">Srednja</string>
+    <string name="text_size_large">Velika</string>
+    <string name="text_size_hint">Kartice na početnom ekranu: mala prikazuje 5, srednja 4, velika 3. Kad ih ima više, poslednje mesto redom prikazuje ostale.</string>
+    <string name="dock_position_label">Položaj doka</string>
+    <string name="dock_position_bottom">Dole</string>
+    <string name="dock_position_side">Sa strane</string>
+    <string name="dock_position_hint">Gde su omiljene aplikacije: u redu pri dnu ili u koloni sa strane, a ostale aplikacije pored: desno na engleskom ekranu i levo na arapskom. Kolona staje oko četiri ili pet aplikacija i skroluje se za više; kartice iznad imaju jedno mesto manje.</string>
+    <string name="dock_style_label">Stil doka</string>
+    <string name="dock_style_band">Traka</string>
+    <string name="dock_style_floating">Plutajuće staklo</string>
+    <string name="dock_style_hint">Podloga iza omiljenih aplikacija. Traka je ravan izgled verzije 2.9; plutajuće staklo je svetlije i preuzima boju aktivne aplikacije.</string>
+    <string name="tile_corners_label">Ivice pločica</string>
+    <string name="tile_corners_normal">Obične</string>
+    <string name="tile_corners_soft">Meke</string>
+    <string name="tile_corners_hint">Koliko su zaobljene pločice aplikacija, istaknuto polje i podloga doka.</string>
+    <string name="clock_style_label">Stil sata</string>
+    <string name="clock_style_plain">Običan</string>
+    <string name="clock_style_glass">Staklo</string>
+    <string name="clock_style_hint">Staklo stavlja vreme na malu staklenu kapsulu.</string>
+    <string name="home_look_label">Izgled početnog ekrana</string>
+    <string name="home_look_classic">Klasičan</string>
+    <string name="home_look_scenes">Scene</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">Klasičan je početni ekran kakav je bio. Scene prikazuje scenu preko celog ekrana sa velikim satom iza pločica. OLED je čista crna.</string>
+    <string name="scenes_credit">Scene su inspirisane couch-tv autora Seagey (MIT).</string>
+    <string name="scenes_label">Scene</string>
+    <string name="scenes_hint">Koje scene prikazuje izgled Scene. Bar jedna ostaje uključena.</string>
+    <string name="scene_night">Noć</string>
+    <string name="scene_fog">Magla</string>
+    <string name="scene_golden">Zlatna</string>
+    <string name="scene_dawn">Zora</string>
+    <string name="scene_water">Linija vode</string>
+    <string name="scene_seconds_label">Sekundi po sceni</string>
+    <string name="scene_seconds_value">%1$d s</string>
+    <string name="scene_seconds_hint">Koliko svaka scena traje pre sledeće. Koristi izgled Scene.</string>
+    <string name="scene_sun_label">Prati sunce</string>
+    <string name="scene_sun_hint">Bira scenu prema dobu dana, koristeći mesto iz vremena molitvi; bez mesta koristi sat. Smena scena je pauzirana dok je ovo uključeno.</string>
+    <string name="scene_scrim_label">Senka na vrhu</string>
+    <string name="scrim_off">Isklj.</string>
+    <string name="scrim_auto">Auto</string>
+    <string name="scrim_on">Uklj.</string>
+    <string name="scene_scrim_hint">Meka senka iza zaglavlja da datum ostane čitljiv na svetloj sceni. Auto je dodaje samo za svetle scene.</string>
+    <string name="digits_label">Cifre</string>
+    <string name="digits_latin">Latinične (0 1 2)</string>
+    <string name="digits_arabic">Arapsko-indijske</string>
+    <string name="digits_hint">Brojevi na početnom ekranu i čuvaru ekrana: sat, datumi, vremena molitvi, rezultati i temperature. Na engleskom ekranu sat se crta fontom Outfit, koji nema arapsko-indijske cifre, pa ih daje font televizora.</string>
+    <string name="wallpaper_dim_label">Zatamnjenje pozadine</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">Koliko je taman veo preko slike pozadine. Podrazumevano 35%. Niže prikazuje više slike; više je mirnije. Nema efekta uz jednobojnu boju.</string>
+    <string name="prayer_method_unknown">Nepoznat metod računanja: %1$s</string>
+    <string name="prayer_method_label">Vremena molitvi</string>
+    <string name="asr_hanafi">Hanefijski</string>
+    <string name="asr_maliki">Malikijski</string>
+    <string name="asr_shafii">Šafijski</string>
+    <string name="asr_hanbali">Hanbelijski</string>
+    <string name="prayer_method_auto">Automatski (po gradu)</string>
+    <string name="prayer_method_auto_value">Automatski: %1$s</string>
+    <string name="prayer_method_hint">Računa se na televizoru prema izabranom metodu. Metod daje svoja vremena, koja se mogu razlikovati za nekoliko minuta od štampanog kalendara; prayer_adjust u config.json pomera svako vreme za minute.</string>
+    <string name="hijri_shift_label">Hidžretski datum</string>
+    <string name="hijri_shift_hint">Dani dodati hidžretskom datumu, za zemlju koja prati viđenje meseca. Pomera i početak Ramazana. Prikazuje se na početnom ekranu i čuvaru ekrana.</string>
+    <string name="prayer_alert_label">Upozorenje za molitvu</string>
+    <string name="prayer_alert_off">Isklj.</string>
+    <string name="prayer_alert_minutes">%1$d min</string>
+    <string name="prayer_alert_hint">Nekoliko minuta posle vremena molitve kartica molitve kaže da je vreme za tu molitvu. Bez zvuka.</string>
+    <string-array name="prayer_method_names">
+        <item>Umm al-Qura (Meka)</item>
+        <item>Egipatska geodetska uprava</item>
+        <item>Zaliv</item>
+        <item>Dubai</item>
+        <item>Katar</item>
+        <item>Kuvajt</item>
+        <item>Jordan</item>
+        <item>Maroko</item>
+        <item>Alžir</item>
+        <item>Tunis</item>
+        <item>Diyanet (Turska)</item>
+        <item>Svetska muslimanska liga</item>
+        <item>Severna Amerika (ISNA)</item>
+        <item>Karači</item>
+        <item>Francuska (12°)</item>
+        <item>Rusija</item>
+        <item>Singapur</item>
+        <item>Malezija (JAKIM)</item>
+        <item>Indonezija (Kemenag)</item>
+    </string-array>
+    <string name="settings_section_look">Izgled</string>
+    <string name="settings_section_dock">Dok i kartice</string>
+    <string name="settings_section_prayer">Molitva i Ramazan</string>
+    <string name="settings_section_motion">Kretanje</string>
+    <string name="settings_section_look_hint">Kako izgleda početni ekran: jezik, pozadina, boje, cifre i sat.</string>
+    <string name="settings_section_dock_hint">Gde su aplikacije i kartice i koliko su velike.</string>
+    <string name="settings_section_prayer_hint">Kako se računaju i prikazuju vremena molitvi i hidžretski datum.</string>
+    <string name="settings_section_motion_hint">Koliko se početni ekran pomera.</string>
+    <string name="language_hint">Jezik početnog ekrana. Sistem prati televizor.</string>
+    <string name="columns_hint">Koliko aplikacija stane u jedan red mreže aplikacija.</string>
+    <string name="plain_colour_label">Jednobojna boja</string>
+    <string name="plain_colour_hint">Tamna jednobojna boja umesto slike pozadine.</string>
+    <string name="asr_label">Ikindija</string>
+    <string name="tv_settings_hint">Otvara podešavanja samog televizora.</string>
+    <string name="check_updates">Proveri ažuriranja</string>
+    <string name="check_updates_hint">Onlajn verzija traži novije izdanje na GitHubu i može ga instalirati posle potvrde; offline verzija otvara stranicu izdanja u pregledaču.</string>
+    <string name="update_checking">Proveravam…</string>
+    <string name="update_found">Dostupno ažuriranje %1$s</string>
+    <string name="update_current">Ovo je najnovije izdanje</string>
+    <string name="update_none">Nije moguće doći do GitHuba. Pokušaj ponovo kasnije.</string>
+    <string name="update_timeout">Provera je trajala predugo. Pokušaj ponovo kasnije.</string>
+    <string name="update_offline_info">Ova verzija nema mrežu. Pregledač otvara stranicu izdanja: github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">Ramazan mubarek</string>
+    <string name="ramadan_last_ten">Poslednjih deset noći · dan %1$d</string>
+    <string name="ramadan_start_label">Početak Ramazana</string>
+    <string name="ramadan_start_hint">Ako tvoja zemlja objavi drugi dan, izaberi ga ovde: Levo i Desno biraju, OK čuva. Važi samo za ovaj Ramazan.</string>
+    <string name="ramadan_start_auto">Automatski · %1$s</string>
+    <string name="ramadan_start_picked">Izabrano · %1$s</string>
+    <string name="makkah_live">Meka uživo</string>
+    <string name="makkah_live_channel">Saudi Quran TV</string>
+    <string name="makkah_live_no_app">Nijedna aplikacija na ovom televizoru ne može da otvori prenos uživo.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">%1$d dan do Ramazana (očekivano)</item>
+        <item quantity="few">%1$d dana do Ramazana (očekivano)</item>
+        <item quantity="other">%1$d dana do Ramazana (očekivano)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">Ramazanski bajram za %1$d dan (očekivano)</item>
+        <item quantity="few">Ramazanski bajram za %1$d dana (očekivano)</item>
+        <item quantity="other">Ramazanski bajram za %1$d dana (očekivano)</item>
+    </plurals>
+    <string name="card_live">Meka i Medina uživo</string>
+    <string name="madinah_live">Medina uživo</string>
+    <string name="madinah_live_channel">Saudi Sunnah TV</string>
+    <string name="settings_section_system">Sistem</string>
+    <string name="settings_section_system_hint">Dugmad daljinskog, tema, aplikacija početnog ekrana, podešavanja TV-a i ažuriranja.</string>
+    <string name="settings_choosing">Levo i Desno biraju, OK čuva, Nazad otkazuje.</string>
+    <string name="wallpapers_islamic">Islamske</string>
+    <string name="city_label">Grad</string>
+    <string name="city_hint">Za vremena molitvi i, u onlajn verziji, vremensku prognozu sa Open-Meteo. Vremena se prikazuju po lokalnom vremenu grada.</string>
+    <string name="city_from_config">Sačuvana lokacija</string>
+    <string name="city_none">Nije podešeno</string>
+    <string name="city_use_config">Podrazumevana lokacija</string>
+    <string-array name="region_names">
+        <item>Bliski istok</item>
+        <item>Afrika</item>
+        <item>Evropa</item>
+        <item>Azija</item>
+        <item>Amerika</item>
+        <item>Okeanija</item>
+    </string-array>
+    <string name="update_auto">Proveri automatski</string>
+    <string name="update_auto_hint">Jednom dnevno onlajn verzija traži od GitHuba najnoviji broj verzije. Ništa se ne preuzima dok ne zatražiš.</string>
+    <string name="update_notice">Novo ažuriranje %1$s</string>
+    <string name="update_dismiss">Odbaci</string>
+    <string name="update_permission">Za ažuriranje dozvoli ovoj aplikaciji instalaciju nepoznatih aplikacija, pa se vrati ovde.</string>
+    <string name="update_permission_button">Otvori dozvolu</string>
+    <string name="update_permission_missing">Ovaj televizor nema ekran za tu dozvolu. Instaliraj ažuriranje preko adb-a.</string>
+    <string name="update_downloading">Preuzimanje… %1$d%%</string>
+    <string name="update_installing">Čeka se tvoja potvrda…</string>
+    <string name="update_retry">Pokušaj ponovo</string>
+    <string name="update_cancelled">Ažuriranje je otkazano.</string>
+    <string name="update_err_download">Preuzimanje nije uspelo. Proveri mrežu i pokušaj ponovo.</string>
+    <string name="update_err_size">Preuzeta datoteka je veća nego što je očekivano.</string>
+    <string name="update_err_space">Nema dovoljno slobodnog prostora na ovom televizoru.</string>
+    <string name="update_err_file">Preuzeta datoteka nije ispravno ažuriranje.</string>
+    <string name="update_err_older">Preuzeta datoteka nije novija od ove verzije.</string>
+    <string name="update_err_signer">Preuzeta datoteka je potpisana drugim ključem i nije instalirana.</string>
+    <string name="update_err_install">Android nije mogao da instalira ažuriranje.</string>
+    <string name="hijri_era">AH</string>
+    <string name="settings_section_saver">Čuvar ekrana</string>
+    <string name="settings_section_saver_hint">Čuvar ekrana: izgled i boje. Prvo izaberite tvhome kao čuvar ekrana televizora (pogledajte uputstvo za instalaciju).</string>
+    <string name="saver_face_label">Izgled</string>
+    <string name="saver_face_hint">Klasični je sat koji klizi. OK otvara listu.</string>
+    <string name="saver_face_classic">Klasični</string>
+    <string name="saver_face_digital">Veliki digitalni</string>
+    <string name="saver_face_analog">Okrugli analogni</string>
+    <string name="saver_face_makkah">Noć u Haremu · Meka</string>
+    <string name="saver_face_madinah">Noć u Haremu · Medina</string>
+    <string name="saver_face_lanterns">Ramazanski fenjeri</string>
+    <string name="saver_palette_label">Boje</string>
+    <string name="saver_palette_hint">Za veliki digitalni i okrugli analogni.</string>
+    <string name="saver_palette_night">Noć i zlato</string>
+    <string name="saver_palette_emerald">Smaragd</string>
+    <string name="saver_palette_cream">Topla krem</string>
+    <string name="saver_rotate_label">Smenjuj izglede</string>
+    <string name="saver_rotate_hint">Menja izgled na 10 minuta. Klasični nije uključen.</string>
+    <string name="saver_preview">Pregled</string>
+    <string name="saver_preview_hint">Prikazuje čuvar ekrana preko celog ekrana. Nazad ga zatvara.</string>
+    <string name="ramadan_days_title">Do Ramazana</string>
+    <string name="ramadan_expected_on">Očekuje se %1$s</string>
+    <string name="eid_greeting">Srećan Bajram</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="one">dan</item>
+        <item quantity="few">dana</item>
+        <item quantity="other">dana</item>
+    </plurals>
+    <string name="licenses">Licence</string>
+    <string name="licenses_hint">Licence otvorenog koda i zahvalnice</string>
 </resources>

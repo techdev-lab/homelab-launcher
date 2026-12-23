@@ -43,7 +43,7 @@ final class Config {
     static final String WALLPAPER_MODE_KEY = "wallpaper_mode";
     /** Plain background colour picked on the TV (an ARGB int); cleared with the other look choices. */
     static final String BACKGROUND_COLOR_KEY = "background_color";
-    /** Launcher language picked on the TV: "system", "ar" or "en"; wins over config.json "language". */
+    /** Launcher language picked on the TV: "system" or one of Language.CODES; wins over config.json "language". */
     static final String LANGUAGE_KEY = "language";
     /** Strip text size picked on the TV (StripSize): kept across theme pushes, like the clubs. */
     static final String TEXT_SIZE_KEY = "text_size";
@@ -51,12 +51,20 @@ final class Config {
     static final String DOCK_STYLE_KEY = "dock_style", TILE_CORNERS_KEY = "tile_corners", CLOCK_STYLE_KEY = "clock_style";
     /** Apps hidden on the TV, a comma list (HiddenApps); wins over the theme's "hidden_apps", kept across theme pushes. */
     static final String HIDDEN_APPS_KEY = "hidden_apps";
-    /** Prayer method and Asr convention picked on the TV (Prayer.METHODS keys, "standard"/"hanafi"); win over config. */
+    /** Method (a Prayer.METHODS key or "auto") and Asr madhhab (Prayer.MADHHABS) picked on the TV; win over config. */
     static final String PRAYER_METHOD_KEY = "prayer_method", ASR_KEY = "asr_method";
+    /** Prayer place picked on the TV (Cities id) and config.json's place at that moment (Cities.configPlace). */
+    static final String PRAYER_PLACE_KEY = "prayer_place", PRAYER_PLACE_CONFIG_KEY = "prayer_place_config";
     /** The six names "prayer_adjust" takes, in Prayer's order. */
     static final String[] PRAYER_TIME_KEYS = {"fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"};
     /** Which strip cards show, picked on the TV: prayer, weather, football leagues, favourite clubs, Ramadan. */
     static final String[] CARD_KEYS = {"card_prayer", "card_weather", "card_football", "card_clubs", "card_ramadan"};
+    /** The "Makkah live" card (off by default) and the picked Ramadan start with its Hijri year. On-TV only: a theme push never clears them. */
+    static final String CARD_LIVE_KEY = "card_live", RAMADAN_START_KEY = "ramadan_start",
+            RAMADAN_START_YEAR_KEY = "ramadan_start_year";
+    /** The screensaver picked on the TV (Saver): face, palette, rotate. On-TV only: a theme push never clears them. */
+    static final String SAVER_FACE_KEY = "saver_face", SAVER_PALETTE_KEY = "saver_palette",
+            SAVER_ROTATE_KEY = "saver_rotate";
     /** Hijri date shift in days and prayer alert minutes picked on the TV (HijriShift, PrayerAlert); win over config.json. */
     static final String HIJRI_SHIFT_KEY = "hijri_offset_days", PRAYER_ALERT_KEY = "prayer_alert_minutes";
     /** Layout options picked on the TV (DigitStyle, WallpaperDim): kept across theme pushes, like the look options. */
@@ -67,7 +75,10 @@ final class Config {
     static final String HOME_LOOK_KEY = "home_look", SCENES_KEY = "scenes", SCENE_SECONDS_KEY = "scene_seconds",
             SCENE_FOLLOW_SUN_KEY = "scene_follow_sun", SCENE_SCRIM_KEY = "scene_scrim";
     private static final String THEME_REVISION_NAME = "theme_revision";
+    /** Written by 3.2.0 and earlier as "length@mtime:token"; read once to migrate, then removed. */
     private static final String THEME_SIGNATURE_KEY = "theme_signature";
+    /** The last theme_revision token and theme values seen (ThemeSync). */
+    private static final String THEME_TOKEN_KEY = "theme_token", THEME_SEEN_PREFIX = "theme_seen_";
 
     final List<String> dockApps;
     /** Grid apps fill the dock slots dock_apps leaves free (config.xml, fill_dock); on by default, false leaves the slots empty. */
@@ -228,34 +239,37 @@ final class Config {
 
         File dir = dir(ctx);
         File file = dir != null ? new File(dir, FILE_NAME) : null;
-        JSONObject json = read(file);
+        ConfigCopy.Result found = text(ctx, dir);
+        JSONObject json = parse(found.text);
         if (json != null) {
             applied = true;
             dock = stringList(json, "dock_apps", dock);
             fillDock = bool(json, "fill_dock", fillDock);
             hidden = stringList(json, "hidden_apps", hidden);
-            liveTv = string(json, "live_tv_package", liveTv);
-            liveTvAction = string(json, "live_tv_action", liveTvAction);
-            panelService = string(json, "source_panel_service", panelService);
-            panelAction = string(json, "source_panel_action", panelAction);
-            inputAction = string(json, "input_action", inputAction);
+            liveTv = ConfigRules.packageValue(string(json, "live_tv_package", liveTv), liveTv);
+            liveTvAction = ConfigRules.action(string(json, "live_tv_action", liveTvAction), liveTvAction);
+            panelService = ConfigRules.component(string(json, "source_panel_service", panelService),
+                    ctx.getPackageName(), panelService);
+            panelAction = ConfigRules.action(string(json, "source_panel_action", panelAction), panelAction);
+            inputAction = ConfigRules.action(string(json, "input_action", inputAction), inputAction);
             columns = integer(json, "columns", columns, 1, 8);
             rowsBelow = integer(json, "rows_below_dock", rowsBelow, 0, 3);
             animations = bool(json, "animations", animations);
             if (json.opt("advanced_effects") instanceof Boolean) advancedFromTheme = json.optBoolean("advanced_effects");
             shamsi = bool(json, "shamsi_date", shamsi);
             reducedMotion = bool(json, "reduced_motion", reducedMotion);
-            vpn = string(json, "vpn_app", vpn);
+            vpn = ConfigRules.packageValue(string(json, "vpn_app", vpn), vpn);
             homeSettings = bool(json, "show_home_settings_shortcut", homeSettings);
             background = color(json, "background_color", background);
             skyIntensity = integer(json, "sky_intensity", skyIntensity, 0, 100);
-            settingsKeycodes = intArray(json, "settings_key_keycodes", settingsKeycodes);
+            settingsKeycodes = ConfigRules.settingsKeys(intArray(json, "settings_key_keycodes", settingsKeycodes), settingsKeycodes);
             settingsKeyPanel = bool(json, "settings_key_panel", settingsKeyPanel);
         }
-        // A theme push or reset invalidates choices made on the TV. On first use, remember the
-        // current theme without clearing choices from an older launcher version.
+        // A new theme_revision, or a changed theme value, invalidates the matching choices made on the TV
+        // (ThemeSync). An edit to any other key keeps them.
         SharedPreferences choices = ctx.getSharedPreferences(SETTINGS_NAME, Context.MODE_PRIVATE);
-        syncThemeChoices(choices, dir, file);
+        // The kept copy is not a push: ThemeSync sees only what is in the file now.
+        syncThemeChoices(choices, dir, found.fromFile ? json : null);
         int chosenColumns = choices.getInt("columns", columns);
         if (chosenColumns >= 4 && chosenColumns <= 7) columns = chosenColumns;
         animations = choices.getBoolean("animations", animations);
@@ -296,7 +310,7 @@ final class Config {
                 Math.max(1, columns), Math.max(0, rowsBelow), animations, advancedEffects, small, totalMem,
                 shamsi, reducedMotion, vpn, homeSettings, background,
                 Math.max(0, Math.min(100, skyIntensity)), settingsKeycodes, settingsKeyPanel, wallpaper, applied,
-                festival, interests(json, choices), appKeys(json), rotation, wallMinutes, wallMode,
+                festival, interests(ctx, json, choices), appKeys(json), rotation, wallMinutes, wallMode,
                 StripSize.pick(choices.getString(TEXT_SIZE_KEY, ""), json == null ? "" : string(json, "text_size", "")),
                 DockStyle.pick(choices.getString(DOCK_STYLE_KEY, ""), json == null ? "" : string(json, "dock_style", "")),
                 TileShape.pick(choices.getString(TILE_CORNERS_KEY, ""), json == null ? "" : string(json, "tile_corners", "")),
@@ -356,7 +370,50 @@ final class Config {
     }
 
     /** The interests keys; absent or bad values switch that part off. Nothing here fetches anything. */
-    private static Interests.Settings interests(JSONObject json, SharedPreferences choices) {
+    private static Interests.Settings interests(Context ctx, JSONObject json, SharedPreferences choices) {
+        Cities.City city = pickedCity(ctx, json, choices);
+        // Without a config.json a picked city still gets the TV's other choices (method, Asr, cards).
+        Interests.Settings theme = themeInterests(city != null && json == null ? new JSONObject() : json, choices, city);
+        if (city != null) theme = theme.withPlace(city.nameAr, city.name, city.lat, city.lng).withZone(city.zone);
+        return theme.withTvChoices(choices.getString(RAMADAN_START_KEY, null),
+                choices.getInt(RAMADAN_START_YEAR_KEY, 0), choices.getBoolean(CARD_LIVE_KEY, false));
+    }
+
+    /** The place picked on the TV while config.json still names the place it named then; a stale choice is removed. */
+    private static Cities.City pickedCity(Context ctx, JSONObject json, SharedPreferences choices) {
+        String id = choices.getString(PRAYER_PLACE_KEY, "");
+        if (id.isEmpty()) return null;
+        String now = configPlace(json);
+        if (!now.equals(choices.getString(PRAYER_PLACE_CONFIG_KEY, ""))) {
+            choices.edit().remove(PRAYER_PLACE_KEY).remove(PRAYER_PLACE_CONFIG_KEY).apply();
+            return null;
+        }
+        return Cities.find(cities(ctx), id);
+    }
+
+    private static String configPlace(JSONObject json) {
+        return json == null ? "none" : Cities.configPlace(number(json, "prayer_lat"), number(json, "prayer_lng"));
+    }
+
+    /** config.json's place now, stored beside a pick so a later change of it can be told apart. */
+    static String configPlace(Context ctx) {
+        return configPlace(parse(text(ctx, dir(ctx)).text));
+    }
+
+    static List<Cities.City> cities(Context ctx) {
+        try (InputStream in = ctx.getAssets().open(Cities.ASSET)) {
+            java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            for (int n; (n = in.read(buf)) > 0; ) bytes.write(buf, 0, n);
+            return Cities.parse(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
+        } catch (java.io.IOException e) {
+            Log.w(TAG, Cities.ASSET + ": " + e);
+            return new ArrayList<>();
+        }
+    }
+
+    private static Interests.Settings themeInterests(JSONObject json, SharedPreferences choices,
+                                                     Cities.City city) {
         // Clubs picked on the TV (LauncherSettings > Favourite clubs) win over the theme's favorite_teams.
         List<String> clubs = choices.contains(FAVORITE_TEAMS_KEY)
                 ? Interests.clubIds(choices.getString(FAVORITE_TEAMS_KEY, ""))
@@ -371,7 +428,10 @@ final class Config {
                     clubs, rotate).withCards(true, true, true, choices.getBoolean(CARD_KEYS[3], true));
         }
         String lang = choices.getString(LANGUAGE_KEY, "");
-        if (!"ar".equals(lang) && !"en".equals(lang) && !"system".equals(lang)) lang = language(json);
+        if (!"system".equals(lang)) lang = Language.supported(lang) ? Language.canonical(lang) : language(json);
+        String country = city == null ? "" : city.countryCode, region = city == null ? "" : city.region;
+        String tvMethod = choices.getString(PRAYER_METHOD_KEY, ""), configMethod = string(json, "prayer_method", "");
+        String madhhab = Prayer.madhhabInForce(choices.getString(ASR_KEY, ""), string(json, "asr_method", ""), country);
         return new Interests.Settings(lang, bool(json, "hijri_date", false),
                 string(json, "prayer_city", ""), string(json, "prayer_city_en", ""),
                 number(json, "prayer_lat"), number(json, "prayer_lng"),
@@ -384,8 +444,9 @@ final class Config {
                 leagueGroups(json, "sports_cards"), clubs, rotate).withCards(
                 choices.getBoolean(CARD_KEYS[0], true), choices.getBoolean(CARD_KEYS[1], true),
                 choices.getBoolean(CARD_KEYS[2], true), choices.getBoolean(CARD_KEYS[3], true))
-                .withPrayer(prayerMethod(json, choices), Prayer.asrFactor(choices.getString(ASR_KEY,
-                        string(json, "asr_method", "standard"))), prayerAdjust(json))
+                .withPrayer(Prayer.methodInForce(tvMethod, configMethod, country, region), Prayer.asrFactor(madhhab),
+                        prayerAdjust(json))
+                .withChoiceNames(madhhab, Prayer.methodIsAuto(tvMethod, configMethod))
                 .withCalendar(HijriShift.pick(tvInt(choices, HIJRI_SHIFT_KEY), wholeNumber(json, HIJRI_SHIFT_KEY)),
                         PrayerAlert.pick(tvInt(choices, PRAYER_ALERT_KEY), wholeNumber(json, PRAYER_ALERT_KEY)),
                         choices.getBoolean(CARD_KEYS[4], true));
@@ -406,17 +467,6 @@ final class Config {
         if (!(v instanceof Integer || v instanceof Long)) return null;
         long l = ((Number) v).longValue();
         return l < Integer.MIN_VALUE || l > Integer.MAX_VALUE ? null : (int) l;
-    }
-
-    /**
-     * The method key in force: the TV's choice when it names a method, else config.json "prayer_method" as written
-     * (an unknown name is kept so the prayer card can say so), else Umm al-Qura.
-     */
-    private static String prayerMethod(JSONObject json, SharedPreferences choices) {
-        String tv = choices.getString(PRAYER_METHOD_KEY, "");
-        if (Prayer.method(tv) != null) return tv;
-        String theme = string(json, "prayer_method", "");
-        return theme.isEmpty() ? Prayer.UMM_AL_QURA.key : theme;
     }
 
     /** "prayer_adjust": {"fajr": 2, "isha": -1, ...}; whole minutes, anything else is ignored (Prayer clamps to 30). */
@@ -460,7 +510,7 @@ final class Config {
 
     private static String language(JSONObject json) {
         String l = string(json, "language", "system");
-        return "ar".equals(l) || "en".equals(l) ? l : "system";
+        return Language.supported(l) ? Language.canonical(l) : "system";
     }
 
     /**
@@ -469,9 +519,10 @@ final class Config {
      */
     static String language(Context ctx) {
         String chosen = ctx.getSharedPreferences(SETTINGS_NAME, Context.MODE_PRIVATE).getString(LANGUAGE_KEY, "");
-        if ("ar".equals(chosen) || "en".equals(chosen) || "system".equals(chosen)) return chosen;
+        if ("system".equals(chosen)) return chosen;
+        if (Language.supported(chosen)) return Language.canonical(chosen);
         File dir = dir(ctx);
-        JSONObject json = read(dir != null ? new File(dir, FILE_NAME) : null);
+        JSONObject json = parse(text(ctx, dir).text);
         return json == null ? "system" : language(json);
     }
 
@@ -480,26 +531,38 @@ final class Config {
         return v instanceof Number ? ((Number) v).doubleValue() : Double.NaN;
     }
 
-    private static void syncThemeChoices(SharedPreferences choices, File dir, File config) {
-        File revision = dir == null ? null : new File(dir, THEME_REVISION_NAME);
-        String token = revisionToken(revision);
-        String signature = fileStamp(config) + ":" + token;
-        String seen = choices.getString(THEME_SIGNATURE_KEY, null);
-        if (seen == null) {
-            // Existing preferences survive an app upgrade, unless the first launch follows an
-            // explicit theme push or reset by the updated tools.
-            SharedPreferences.Editor editor = choices.edit();
-            if (!"absent".equals(token)) editor.remove("columns").remove("animations")
-                    .remove("advanced_effects").remove(WALLPAPER_MODE_KEY).remove(BACKGROUND_COLOR_KEY);
-            editor.putString(THEME_SIGNATURE_KEY, signature).commit();
-        } else if (!seen.equals(signature)) {
-            choices.edit().remove("columns").remove("animations").remove("advanced_effects").remove(WALLPAPER_MODE_KEY).remove(BACKGROUND_COLOR_KEY)
-                    .putString(THEME_SIGNATURE_KEY, signature).commit();
-        }
+    private static void syncThemeChoices(SharedPreferences choices, File dir, JSONObject json) {
+        String token = revisionToken(dir == null ? null : new File(dir, THEME_REVISION_NAME));
+        String seenToken = choices.getString(THEME_TOKEN_KEY, null);
+        String legacy = choices.getString(THEME_SIGNATURE_KEY, null);
+        String[] seen = new String[ThemeSync.KEYS.length];
+        for (int i = 0; i < seen.length; i++) seen[i] = choices.getString(THEME_SEEN_PREFIX + ThemeSync.KEYS[i], null);
+        ThemeSync.Result result = ThemeSync.decide(seenToken, seen[0] == null ? null : seen, legacy,
+                token, themeValues(json));
+        if (result == null) return;
+        SharedPreferences.Editor editor = choices.edit();
+        for (String key : result.clear) editor.remove(key);
+        editor.putString(THEME_TOKEN_KEY, result.token).remove(THEME_SIGNATURE_KEY);
+        for (int i = 0; i < result.values.length; i++) editor.putString(THEME_SEEN_PREFIX + ThemeSync.KEYS[i], result.values[i]);
+        editor.commit();
     }
 
-    private static String fileStamp(File file) {
-        return file != null && file.isFile() ? file.length() + "@" + file.lastModified() : "absent";
+    /**
+     * The theme's values in ThemeSync.KEYS order, as the launcher reads them ("" when missing or not usable);
+     * null when config.json is missing or cannot be parsed.
+     */
+    private static String[] themeValues(JSONObject json) {
+        if (json == null) return null;
+        int columns = integer(json, "columns", 0, 1, 8);
+        Boolean animations = jsonBool(json, "animations");
+        Boolean advanced = jsonBool(json, "advanced_effects");
+        int background = color(json, "background_color", 0);   // a parsed colour is opaque, so never 0
+        return new String[]{
+                columns == 0 ? "" : String.valueOf(columns),
+                animations == null ? "" : animations.toString(),
+                advanced == null ? "" : advanced.toString(),
+                string(json, "wallpaper_mode", ""),
+                background == 0 ? "" : String.valueOf(background)};
     }
 
     private static String revisionToken(File file) {
@@ -514,21 +577,20 @@ final class Config {
     }
 
     /** Reads and parses the overlay; any problem means "no overlay", never a crash on the home screen. */
-    private static JSONObject read(File file) {
-        if (file == null || !file.isFile()) return null;
-        if (file.length() > 64 * 1024) {
-            Log.w(TAG, "ignoring " + file + ": larger than 64 KB");
-            return null;
-        }
-        try (InputStream in = new FileInputStream(file)) {
-            byte[] buf = new byte[(int) file.length()];
-            int n = 0, r;
-            while (n < buf.length && (r = in.read(buf, n, buf.length - n)) > 0) n += r;
-            String text = new String(buf, 0, n, StandardCharsets.UTF_8);
-            if (text.startsWith("\uFEFF")) text = text.substring(1);   // Windows editors add a BOM
+    private static final String KEPT_NAME = "config.last.json";
+
+    /** config.json in force: the pushed file, else the last one that parsed while the file is broken (ConfigCopy). */
+    private static ConfigCopy.Result text(Context ctx, File dir) {
+        return ConfigCopy.choose(dir == null ? null : new File(dir, FILE_NAME), new File(ctx.getFilesDir(), KEPT_NAME),
+                t -> parse(t) != null);
+    }
+
+    private static JSONObject parse(String text) {
+        if (text == null) return null;
+        try {
             return new JSONObject(text);
-        } catch (Exception e) {
-            Log.w(TAG, "ignoring " + file + ": " + e.getMessage());
+        } catch (Exception | StackOverflowError e) {   // thousands of nested brackets overflow the parser
+            Log.w(TAG, "ignoring " + FILE_NAME + ": " + e.getClass().getSimpleName());
             return null;
         }
     }
@@ -556,7 +618,7 @@ final class Config {
         try {
             int c = Color.parseColor(((String) v).trim());
             return c | 0xFF000000;   // always opaque: the window behind is black anyway
-        } catch (IllegalArgumentException e) {
+        } catch (RuntimeException e) {   // parseColor("") throws an index error, not IllegalArgumentException
             return fallback;
         }
     }

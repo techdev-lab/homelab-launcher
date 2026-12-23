@@ -38,4 +38,290 @@
     <string name="input_key_service_description">按下遙控器的輸入鍵時開啟輸入來源選單。</string>
     <string name="home_key_name">主畫面鍵</string>
     <string name="home_key_description">讓遙控器的主畫面鍵開啟這個桌面。</string>
+    <string name="tile_menu_open">開啟</string>
+    <string name="tile_menu_uninstall">解除安裝</string>
+    <string name="tile_menu_uninstall_failed">無法解除安裝 %1$s</string>
+    <string name="quick_picture">顯示</string>
+    <string name="quick_network">網路</string>
+    <string name="quick_apps">應用程式</string>
+    <string name="quick_apps_hint">重新啟用</string>
+    <string name="weather">天氣</string>
+    <string name="last_updated">最後更新 %1$s</string>
+    <string name="weather_clear">晴</string>
+    <string name="weather_partly_cloudy">多雲時晴</string>
+    <string name="weather_cloudy">多雲</string>
+    <string name="weather_fog">霧</string>
+    <string name="weather_drizzle">毛毛雨</string>
+    <string name="weather_rain">雨</string>
+    <string name="weather_snow">雪</string>
+    <string name="weather_storm">雷雨</string>
+    <string name="prayer_times">禮拜時間</string>
+    <string name="prayer_in">距%1$s還有</string>
+    <string name="prayer_next">距%1$s還有 %2$s</string>
+    <string name="prayer_now">%1$s時間到</string>
+    <string name="prayer_now_big">現在</string>
+    <string name="ramadan">齋戒月</string>
+    <string name="ramadan_day">齋戒月 · 第 %1$d 天</string>
+    <string name="iftar_in">距開齋</string>
+    <string name="suhoor_ends_in">距封齋</string>
+    <string name="ramadan_times">封齋 %1$s\n開齋 %2$s</string>
+    <string-array name="prayer_names">
+        <item>晨禮</item>
+        <item>日出</item>
+        <item>晌禮</item>
+        <item>晡禮</item>
+        <item>昏禮</item>
+        <item>宵禮</item>
+    </string-array>
+    <string-array name="hijri_months">
+        <item>穆哈蘭月</item>
+        <item>色法爾月</item>
+        <item>賴比爾·敖外勒月</item>
+        <item>賴比爾·阿希爾月</item>
+        <item>朱瑪達·烏拉月</item>
+        <item>朱瑪達·阿希拉月</item>
+        <item>賴哲卜月</item>
+        <item>舍爾邦月</item>
+        <item>齋戒月</item>
+        <item>閃瓦爾月</item>
+        <item>都爾喀爾德月</item>
+        <item>都爾黑哲月</item>
+    </string-array>
+    <string-array name="hijri_days">
+        <item>週日</item>
+        <item>週一</item>
+        <item>週二</item>
+        <item>週三</item>
+        <item>週四</item>
+        <item>週五</item>
+        <item>週六</item>
+    </string-array>
+    <string name="match_live">● 直播</string>
+    <string name="news">新聞</string>
+    <string name="favorite_clubs_state">喜愛的俱樂部（%1$d / %2$d）</string>
+    <string name="favorite_clubs_hint">最多選擇 %1$d 個俱樂部。主畫面會依您選擇的順序，每 %2$d 秒輪流顯示各俱樂部在任何賽事（聯賽、盃賽、洲際賽）的最近兩場比賽，並附金星標記。</string>
+    <string name="clubs_clear">清除（使用主題的俱樂部）</string>
+    <string name="clubs_limit">最多 %d 個俱樂部。請先移除一個。</string>
+    <string name="hidden_apps_state">已隱藏的應用程式（%1$d）</string>
+    <string name="hidden_apps_hint">在應用程式上按「確定」可隱藏或再次顯示。隱藏的應用程式仍安裝著，從其他地方仍可開啟。</string>
+    <string name="hidden_apps_reset">使用主題的清單</string>
+    <string name="hidden_apps_row_hidden">%1$s · 已隱藏</string>
+    <string name="wallpapers_label">桌布</string>
+    <string name="wallpapers_homelab">HomeLab</string>
+    <string name="wallpapers_serene">寧靜</string>
+    <string name="wallpapers_mine">我的圖片</string>
+    <string name="wallpapers_plain">純色</string>
+    <string name="wallpapers_hint">HomeLab：機櫃、終端機與電路。寧靜：適合任何家庭的平靜場景。兒童：火箭、大海、城堡與恐龍，適合兒童電視。桌布每幾分鐘更換一次。也可以選純色。伊斯蘭：兩大聖寺、齋月夜與圖案。</string>
+    <string name="wallpapers_kids">兒童</string>
+    <string name="wallpapers_islamic">伊斯蘭</string>
+    <string name="language_label">語言</string>
+    <string name="language_system">跟隨電視</string>
+    <string name="cards_hint">逐一開啟或關閉每張卡片。</string>
+    <string name="card_prayer">禮拜時間</string>
+    <string name="card_weather">天氣</string>
+    <string name="card_football">足球</string>
+    <string name="card_clubs">我的俱樂部</string>
+    <string name="card_ramadan">齋戒月</string>
+    <string name="motion_label">動態效果</string>
+    <string name="motion_calm">平穩</string>
+    <string name="motion_lively">活潑</string>
+    <string name="motion_off">關</string>
+    <string name="memory_line">記憶體：%1$s</string>
+    <string name="motion_hint">平穩：柔和淡入淡出。活潑：圖塊浮起、圖示放大，較耗記憶體。關：無動畫，適合較慢的電視。</string>
+    <string name="key_filter_label">遙控器按鍵</string>
+    <string name="key_filter_on">開</string>
+    <string name="key_filter_home">僅主畫面</string>
+    <string name="key_filter_off">關</string>
+    <string name="key_filter_hint">開：YouTube 鍵、應用程式鍵與設定鍵都能使用。僅主畫面：只在主畫面有效，在其他應用程式內無效，長按音量鍵會連續調整。關：所有位置都停用；若長按音量鍵在您的電視上只調一次，請選「僅主畫面」或「關」。</string>
+    <string name="text_size_label">文字大小</string>
+    <string name="text_size_small">小</string>
+    <string name="text_size_medium">中</string>
+    <string name="text_size_large">大</string>
+    <string name="text_size_hint">主畫面的卡片：小顯示 5 個，中 4 個，大 3 個。項目較多時，最後一格會輪流顯示其餘項目。</string>
+    <string name="dock_position_label">快速列位置</string>
+    <string name="dock_position_bottom">底部</string>
+    <string name="dock_position_side">側邊</string>
+    <string name="dock_position_hint">常用應用程式的位置：底部一列，或側邊一欄，其他應用程式並排在旁：英文畫面在右側，阿拉伯文畫面在左側。側欄約容納四到五個應用程式，更多時可捲動；上方卡片少一格。</string>
+    <string name="dock_style_label">快速列樣式</string>
+    <string name="dock_style_band">色帶</string>
+    <string name="dock_style_floating">浮動玻璃</string>
+    <string name="dock_style_hint">常用應用程式後方的底板。色帶是 2.9 的平面樣式；浮動玻璃較輕，並會帶入焦點應用程式的顏色。</string>
+    <string name="tile_corners_label">圖塊圓角</string>
+    <string name="tile_corners_normal">一般</string>
+    <string name="tile_corners_soft">柔和</string>
+    <string name="tile_corners_hint">應用程式圖塊、焦點框與快速列底板的圓角程度。</string>
+    <string name="clock_style_label">時鐘樣式</string>
+    <string name="clock_style_plain">簡約</string>
+    <string name="clock_style_glass">玻璃</string>
+    <string name="clock_style_hint">玻璃樣式會把時間放在小型玻璃膠囊中。</string>
+    <string name="home_look_label">主畫面外觀</string>
+    <string name="home_look_classic">經典</string>
+    <string name="home_look_scenes">場景</string>
+    <string name="home_look_oled">OLED</string>
+    <string name="home_look_hint">經典即原本的主畫面。場景會在圖塊後方繪製全螢幕場景與大型時鐘。OLED 為純黑。</string>
+    <string name="scenes_credit">場景靈感來自 Seagey 的 couch-tv（MIT 授權）。</string>
+    <string name="scenes_label">場景</string>
+    <string name="scenes_hint">「場景」外觀輪播哪些場景。至少保留一個。</string>
+    <string name="scene_night">夜晚</string>
+    <string name="scene_fog">霧</string>
+    <string name="scene_golden">金色</string>
+    <string name="scene_dawn">黎明</string>
+    <string name="scene_water">水線</string>
+    <string name="scene_seconds_label">每個場景的秒數</string>
+    <string name="scene_seconds_value">%1$d 秒</string>
+    <string name="scene_seconds_hint">每個場景停留多久後換下一個。「場景」外觀使用。</string>
+    <string name="scene_sun_label">跟隨太陽</string>
+    <string name="scene_sun_hint">依一天中的時間選場景，使用禮拜時間所設的地點；沒有地點時使用時鐘。開啟時輪播會暫停。</string>
+    <string name="scene_scrim_label">頂部遮罩</string>
+    <string name="scrim_off">關</string>
+    <string name="scrim_auto">自動</string>
+    <string name="scrim_on">開</string>
+    <string name="scene_scrim_hint">在標題列後方加上柔和遮罩，讓明亮場景上的日期仍清楚。自動：只在明亮場景加上。</string>
+    <string name="digits_label">數字</string>
+    <string name="digits_latin">拉丁數字（0 1 2）</string>
+    <string name="digits_arabic">阿拉伯-印度數字</string>
+    <string name="digits_hint">主畫面與螢幕保護程式上的數字：時鐘、日期、禮拜時間、比分與溫度。英文畫面的時鐘使用 Outfit 字型，該字型沒有阿拉伯-印度數字，因此由電視字型提供。</string>
+    <string name="wallpaper_dim_label">桌布變暗</string>
+    <string name="wallpaper_dim_percent">%1$d%%</string>
+    <string name="wallpaper_dim_hint">桌布圖片上的遮罩有多暗。預設 35%。數值越低，圖片越清楚；越高越平靜。使用純色時沒有效果。</string>
+    <string name="prayer_method_unknown">未知的禮拜計算方法：%1$s</string>
+    <string name="prayer_method_label">禮拜時間</string>
+    <string name="asr_hanafi">哈乃斐學派</string>
+    <string name="asr_maliki">馬立克學派</string>
+    <string name="asr_shafii">沙斐儀學派</string>
+    <string name="asr_hanbali">罕百里學派</string>
+    <string name="prayer_method_auto">自動（依城市）</string>
+    <string name="prayer_method_auto_value">自動：%1$s</string>
+    <string name="prayer_method_hint">由電視依您選的方法計算。各方法的時間可能與印刷的日曆相差幾分鐘；config.json 中的 prayer_adjust 可以按分鐘調整每個時間。</string>
+    <string name="hijri_shift_label">伊斯蘭曆日期</string>
+    <string name="hijri_shift_hint">為依月象定日的國家加上伊斯蘭曆日數，也會改變齋戒月的開始日。顯示於主畫面與螢幕保護程式。</string>
+    <string name="prayer_alert_label">禮拜提醒</string>
+    <string name="prayer_alert_off">關</string>
+    <string name="prayer_alert_minutes">%1$d 分鐘</string>
+    <string name="prayer_alert_hint">禮拜時間過後的幾分鐘內，禮拜卡片會提示現在是該禮拜的時間。無聲音。</string>
+    <string-array name="prayer_method_names">
+        <item>麥加烏姆庫拉</item>
+        <item>埃及測量總局</item>
+        <item>海灣地區</item>
+        <item>杜拜</item>
+        <item>卡達</item>
+        <item>科威特</item>
+        <item>約旦</item>
+        <item>摩洛哥</item>
+        <item>阿爾及利亞</item>
+        <item>突尼西亞</item>
+        <item>土耳其（宗教事務局）</item>
+        <item>穆斯林世界聯盟</item>
+        <item>北美（ISNA）</item>
+        <item>喀拉蚩</item>
+        <item>法國（12°）</item>
+        <item>俄羅斯</item>
+        <item>新加坡</item>
+        <item>馬來西亞（JAKIM）</item>
+        <item>印尼（Kemenag）</item>
+    </string-array>
+    <string name="settings_section_look">外觀</string>
+    <string name="settings_section_dock">快速列與卡片</string>
+    <string name="settings_section_prayer">禮拜與齋戒月</string>
+    <string name="settings_section_motion">動態效果</string>
+    <string name="settings_section_look_hint">主畫面的外觀：語言、桌布、顏色、數字與時鐘。</string>
+    <string name="settings_section_dock_hint">應用程式與卡片的位置與大小。</string>
+    <string name="settings_section_prayer_hint">禮拜時間的計算與顯示方式，以及伊斯蘭曆日期。</string>
+    <string name="settings_section_motion_hint">主畫面的動態效果幅度。</string>
+    <string name="language_hint">啟動器的語言。「跟隨電視」即與電視相同。</string>
+    <string name="columns_hint">應用程式格狀區每列放幾個應用程式。</string>
+    <string name="plain_colour_label">純色</string>
+    <string name="plain_colour_hint">以深色純色取代桌布圖片。</string>
+    <string name="asr_label">晡禮</string>
+    <string name="tv_settings_hint">開啟電視本身的設定。</string>
+    <string name="check_updates">檢查更新</string>
+    <string name="check_updates_hint">線上版會向 GitHub 查詢較新的版本，確認後可安裝；離線版會在瀏覽器開啟發行頁面。</string>
+    <string name="update_checking">檢查中…</string>
+    <string name="update_found">有可用更新 %1$s</string>
+    <string name="update_current">已是最新版本</string>
+    <string name="update_none">無法連上 GitHub，請稍後再試。</string>
+    <string name="update_timeout">檢查花太久時間，請稍後再試。</string>
+    <string name="update_offline_info">此版本沒有網路。瀏覽器會開啟發行頁面：github.com/techdev-lab/homelab-launcher/releases</string>
+    <string name="ramadan_greeting">賴買丹·穆巴拉克</string>
+    <string name="ramadan_last_ten">最後十夜 · 第 %1$d 天</string>
+    <string name="ramadan_start_label">齋戒月開始日</string>
+    <string name="ramadan_start_hint">若您的國家宣布另一天，請在此選擇：左右鍵選擇，確定鍵儲存。僅適用於本次齋戒月。</string>
+    <string name="ramadan_start_auto">自動 · %1$s</string>
+    <string name="ramadan_start_picked">已選 · %1$s</string>
+    <string name="makkah_live">麥加直播</string>
+    <string name="makkah_live_channel">沙烏地古蘭經電視</string>
+    <string name="makkah_live_no_app">此電視上沒有任何應用程式能開啟直播。</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">距齋戒月還有 %1$d 天（預計）</item>
+        <item quantity="other">距齋戒月還有 %1$d 天（預計）</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">距開齋節還有 %1$d 天（預計）</item>
+        <item quantity="other">距開齋節還有 %1$d 天（預計）</item>
+    </plurals>
+    <string name="card_live">麥加與麥地那直播</string>
+    <string name="madinah_live">麥地那直播</string>
+    <string name="madinah_live_channel">沙烏地聖訓電視</string>
+    <string name="settings_section_system">系統</string>
+    <string name="settings_section_system_hint">遙控器按鍵、主題、主畫面應用程式、電視設定與更新。</string>
+    <string name="settings_choosing">左右鍵選擇，確定鍵儲存，返回鍵取消。</string>
+    <string name="city_label">城市</string>
+    <string name="city_hint">用於禮拜時間；線上版還用於 Open-Meteo 的天氣。時間以該城市的當地時間顯示。</string>
+    <string name="city_from_config">已儲存的地點</string>
+    <string name="city_none">未設定</string>
+    <string name="city_use_config">預設地點</string>
+    <string-array name="region_names">
+        <item>中東</item>
+        <item>非洲</item>
+        <item>歐洲</item>
+        <item>亞洲</item>
+        <item>美洲</item>
+        <item>大洋洲</item>
+    </string-array>
+    <string name="update_auto">自動檢查</string>
+    <string name="update_auto_hint">線上版每天向 GitHub 查詢一次最新版本號。未經您要求，不會下載任何東西。</string>
+    <string name="update_notice">新更新 %1$s</string>
+    <string name="update_dismiss">略過</string>
+    <string name="update_permission">要更新，請允許此應用程式安裝未知來源應用程式，然後回到這裡。</string>
+    <string name="update_permission_button">開啟權限</string>
+    <string name="update_permission_missing">此電視沒有該權限的畫面。請用 adb 安裝更新。</string>
+    <string name="update_downloading">下載中… %1$d%%</string>
+    <string name="update_installing">等待您確認…</string>
+    <string name="update_retry">重試</string>
+    <string name="update_cancelled">更新已取消。</string>
+    <string name="update_err_download">下載失敗。請檢查網路後重試。</string>
+    <string name="update_err_size">下載的檔案比預期大。</string>
+    <string name="update_err_space">電視的可用儲存空間不足。</string>
+    <string name="update_err_file">下載的檔案不是有效的更新。</string>
+    <string name="update_err_older">下載的檔案不比目前版本新。</string>
+    <string name="update_err_signer">下載的檔案以另一把金鑰簽署，未安裝。</string>
+    <string name="update_err_install">Android 無法安裝此更新。</string>
+    <string name="hijri_era">伊斯蘭曆</string>
+    <string name="settings_section_saver">螢幕保護程式</string>
+    <string name="settings_section_saver_hint">電視螢幕保護程式的樣式與顏色。請先將 tvhome 設為電視螢幕保護程式（見安裝指南）。</string>
+    <string name="saver_face_label">樣式</string>
+    <string name="saver_face_hint">經典為緩慢移動的時鐘。按 OK 開啟清單。</string>
+    <string name="saver_face_classic">經典</string>
+    <string name="saver_face_digital">大型數字</string>
+    <string name="saver_face_analog">圓形指針</string>
+    <string name="saver_face_makkah">禁寺之夜 · 麥加</string>
+    <string name="saver_face_madinah">先知寺之夜 · 麥地那</string>
+    <string name="saver_face_lanterns">齋戒月燈籠</string>
+    <string name="saver_palette_label">顏色</string>
+    <string name="saver_palette_hint">用於大型數字與圓形指針樣式。</string>
+    <string name="saver_palette_night">夜色與金</string>
+    <string name="saver_palette_emerald">祖母綠</string>
+    <string name="saver_palette_cream">暖米色</string>
+    <string name="saver_rotate_label">輪換樣式</string>
+    <string name="saver_rotate_hint">每 10 分鐘更換樣式。經典樣式不參與輪換。</string>
+    <string name="saver_preview">立即預覽</string>
+    <string name="saver_preview_hint">全螢幕顯示螢幕保護程式。按返回鍵關閉。</string>
+    <string name="ramadan_days_title">距離齋戒月</string>
+    <string name="ramadan_expected_on">預計 %1$s</string>
+    <string name="eid_greeting">開齋節快樂</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="other">天</item>
+    </plurals>
+    <string name="licenses">授權條款</string>
+    <string name="licenses_hint">開放原始碼授權與致謝</string>
 </resources>

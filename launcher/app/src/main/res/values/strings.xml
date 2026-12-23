@@ -49,6 +49,7 @@
     <string name="home_key_description">Makes the remote\'s Home button open this launcher.</string>
     <!-- Weather card (online build): title, then the condition from Open-Meteo's WMO code. -->
     <string name="weather">Weather</string>
+    <string name="last_updated">last updated %1$s</string>
     <string name="weather_clear">Clear</string>
     <string name="weather_partly_cloudy">Partly cloudy</string>
     <string name="weather_cloudy">Cloudy</string>
@@ -118,12 +119,11 @@
     <string name="wallpapers_serene">Serene</string>
     <string name="wallpapers_mine">My pictures</string>
     <string name="wallpapers_plain">Plain</string>
-    <string name="wallpapers_hint">HomeLab: racks, terminals and circuits. Serene: calm scenes for any home. Kids: rockets, sea, castles and dinosaurs for a children\'s TV. They change every few minutes. Or pick a plain colour.</string>
+    <string name="wallpapers_hint">HomeLab: racks, terminals and circuits. Serene: calm scenes for any home. Kids: rockets, sea, castles and dinosaurs for a children\'s TV. They change every few minutes. Or pick a plain colour. Islamic: the Holy Mosques, Ramadan nights and patterns.</string>
     <string name="wallpapers_kids">Kids</string>
     <string name="language_label">Language</string>
     <string name="language_system">TV language</string>
-    <string name="cards_label">Cards on the home screen</string>
-    <string name="cards_hint">Turn each card on or off. Green means it shows.</string>
+    <string name="cards_hint">Turn each card on or off.</string>
     <string name="card_prayer">Prayer times</string>
     <string name="card_weather">Weather</string>
     <string name="card_football">Football</string>
@@ -201,9 +201,12 @@
     <string name="wallpaper_dim_hint">How dark the veil over a wallpaper picture is. 35% is the default. Lower shows more of the picture; higher is calmer. It has no effect with a plain colour.</string>
     <string name="prayer_method_unknown">Unknown prayer method: %1$s</string>
     <string name="prayer_method_label">Prayer times</string>
-    <string name="prayer_method_choice">Method: %1$s</string>
-    <string name="asr_standard">Asr: standard</string>
-    <string name="asr_hanafi">Asr: Hanafi</string>
+    <string name="asr_hanafi">Hanafi</string>
+    <string name="asr_maliki">Maliki</string>
+    <string name="asr_shafii">Shafi\'i</string>
+    <string name="asr_hanbali">Hanbali</string>
+    <string name="prayer_method_auto">Automatic (by city)</string>
+    <string name="prayer_method_auto_value">Automatic: %1$s</string>
     <string name="prayer_method_hint">Computed on the TV by the method you pick. A method gives that method\'s times, which can differ by a few minutes from a printed calendar; prayer_adjust in config.json shifts each time by minutes.</string>
     <string name="hijri_shift_label">Hijri date</string>
     <string name="hijri_shift_hint">Days added to the Hijri date, for a country that follows moon sighting. It also moves the start of Ramadan. Shown on the home screen and the screensaver.</string>
@@ -226,6 +229,11 @@
         <item>Muslim World League</item>
         <item>North America (ISNA)</item>
         <item>Karachi</item>
+        <item>France (12°)</item>
+        <item>Russia</item>
+        <item>Singapore</item>
+        <item>Malaysia (JAKIM)</item>
+        <item>Indonesia (Kemenag)</item>
     </string-array>
     <!-- Glass settings (docs/SETTINGS_GLASS.md): section titles, one line per section, and the hints Language, Apps per row, colours and Asr did not have. -->
     <string name="settings_section_look">Look</string>
@@ -235,7 +243,7 @@
     <string name="settings_section_look_hint">How the launcher looks: language, wallpaper, colours, digits and the clock.</string>
     <string name="settings_section_dock_hint">Where your apps and cards are and how big they are.</string>
     <string name="settings_section_prayer_hint">How prayer times are computed and shown, and the Hijri date.</string>
-    <string name="settings_section_motion_hint">How much the launcher moves, and the buttons of the remote.</string>
+    <string name="settings_section_motion_hint">How much the launcher moves.</string>
     <string name="language_hint">The language of the launcher. System follows the TV.</string>
     <string name="columns_hint">How many apps sit in a row of the app grid.</string>
     <string name="plain_colour_label">Plain colour</string>
@@ -243,13 +251,95 @@
     <string name="asr_label">Asr</string>
     <string name="tv_settings_hint">Opens the settings of the TV itself.</string>
     <string name="check_updates">Check for updates</string>
-    <string name="check_updates_hint">The online build asks GitHub for a newer release; the offline one opens the releases page in the browser. Nothing installs by itself.</string>
+    <string name="check_updates_hint">The online build asks GitHub for a newer release and can install it after you confirm; the offline one opens the releases page in the browser.</string>
     <string name="update_checking">Checking…</string>
     <string name="update_found">Update %1$s available</string>
-    <string name="update_found_toast">Version %1$s is out. The browser opens the release page; install it with adb as usual. github.com/techdev-lab/homelab-launcher/releases</string>
     <string name="update_current">This is the newest release</string>
     <string name="update_none">Could not reach GitHub. Try again later.</string>
     <string name="update_timeout">The check took too long. Try again later.</string>
     <string name="update_offline_info">This build has no network. The browser opens the releases page: github.com/techdev-lab/homelab-launcher/releases</string>
-    <string name="settings_press_again">Press again to open %1$s</string>
+    <string name="ramadan_greeting">Ramadan Mubarak</string>
+    <string name="ramadan_last_ten">Last ten nights · day %1$d</string>
+    <string name="ramadan_start_label">Ramadan start</string>
+    <string name="ramadan_start_hint">If your country announces another day, pick it here: Left and Right choose, OK saves. It lasts for this Ramadan only.</string>
+    <string name="ramadan_start_auto">Automatic · %1$s</string>
+    <string name="ramadan_start_picked">Picked · %1$s</string>
+    <string name="makkah_live">Makkah live</string>
+    <string name="makkah_live_channel">Saudi Quran TV</string>
+    <string name="makkah_live_no_app">No app on this TV can open the live stream.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="one">%1$d day to Ramadan (expected)</item>
+        <item quantity="other">%1$d days to Ramadan (expected)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="one">Eid al-Fitr in %1$d day (expected)</item>
+        <item quantity="other">Eid al-Fitr in %1$d days (expected)</item>
+    </plurals>
+    <string name="card_live">Makkah and Madinah live</string>
+    <string name="madinah_live">Madinah live</string>
+    <string name="madinah_live_channel">Saudi Sunnah TV</string>
+    <string name="settings_section_system">System</string>
+    <string name="settings_section_system_hint">Remote buttons, theme, home app, TV settings and updates.</string>
+    <string name="settings_choosing">Left and Right choose, OK saves, Back cancels.</string>
+    <string name="wallpapers_islamic">Islamic</string>
+    <string name="city_label">City</string>
+    <string name="city_hint">For the prayer times and, in the online build, weather from Open-Meteo. Times are shown in the city\'s local time.</string>
+    <string name="city_from_config">Saved location</string>
+    <string name="city_none">Not set</string>
+    <string name="city_use_config">Default location</string>
+    <string-array name="region_names">
+        <item>Middle East</item>
+        <item>Africa</item>
+        <item>Europe</item>
+        <item>Asia</item>
+        <item>Americas</item>
+        <item>Oceania</item>
+    </string-array>
+    <string name="update_auto">Check automatically</string>
+    <string name="update_auto_hint">Once a day the online build asks GitHub for the newest version number. Nothing is downloaded until you ask.</string>
+    <string name="update_notice">New update %1$s</string>
+    <string name="update_dismiss">Dismiss</string>
+    <string name="update_permission">To update, allow this app to install unknown apps, then come back here.</string>
+    <string name="update_permission_button">Open the permission</string>
+    <string name="update_permission_missing">This TV has no screen for that permission. Install the update with adb.</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_installing">Waiting for your confirmation…</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_cancelled">The update was cancelled.</string>
+    <string name="update_err_download">The download failed. Check the network and try again.</string>
+    <string name="update_err_size">The downloaded file is larger than expected.</string>
+    <string name="update_err_space">Not enough free storage on this TV.</string>
+    <string name="update_err_file">The downloaded file is not a valid update.</string>
+    <string name="update_err_older">The downloaded file is not newer than this version.</string>
+    <string name="update_err_signer">The downloaded file is signed with another key and was not installed.</string>
+    <string name="update_err_install">Android could not install the update.</string>
+    <string name="hijri_era">AH</string>
+    <string name="settings_section_saver">Screensaver</string>
+    <string name="settings_section_saver_hint">The TV screensaver: its face and colours. Choose tvhome as the TV screensaver first (see the install guide).</string>
+    <string name="saver_face_label">Face</string>
+    <string name="saver_face_hint">Classic is the sliding clock. OK opens the list.</string>
+    <string name="saver_face_classic">Classic</string>
+    <string name="saver_face_digital">Large digital</string>
+    <string name="saver_face_analog">Round analog</string>
+    <string name="saver_face_makkah">Haram night · Makkah</string>
+    <string name="saver_face_madinah">Haram night · Madinah</string>
+    <string name="saver_face_lanterns">Ramadan lanterns</string>
+    <string name="saver_palette_label">Colours</string>
+    <string name="saver_palette_hint">For the large digital and the round analog faces.</string>
+    <string name="saver_palette_night">Night and gold</string>
+    <string name="saver_palette_emerald">Emerald</string>
+    <string name="saver_palette_cream">Warm cream</string>
+    <string name="saver_rotate_label">Rotate faces</string>
+    <string name="saver_rotate_hint">Changes the face every 10 minutes. Classic is not part of the rotation.</string>
+    <string name="saver_preview">Preview now</string>
+    <string name="saver_preview_hint">Shows the screensaver full screen. Back closes it.</string>
+    <string name="ramadan_days_title">Days to Ramadan</string>
+    <string name="ramadan_expected_on">Expected %1$s</string>
+    <string name="eid_greeting">Eid al-Fitr Mubarak</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <string name="licenses">Licenses</string>
+    <string name="licenses_hint">Open-source licences and credits</string>
 </resources>

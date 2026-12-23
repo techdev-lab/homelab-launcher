@@ -46,6 +46,7 @@
     <string name="off">إيقاف</string>
     <string name="enable">تفعيل</string>
     <string name="weather">الطقس</string>
+    <string name="last_updated">آخر تحديث %1$s</string>
     <string name="weather_clear">صافٍ</string>
     <string name="weather_partly_cloudy">غائم جزئيًا</string>
     <string name="weather_cloudy">غائم</string>
@@ -111,12 +112,11 @@
     <string name="wallpapers_serene">سكينة</string>
     <string name="wallpapers_mine">صوري</string>
     <string name="wallpapers_plain">بدون</string>
-    <string name="wallpapers_hint">هوم لاب: خوادم وشاشات أوامر ودوائر. سكينة: مناظر هادئة تناسب أي بيت. أطفال: صواريخ وبحر وقلاع وديناصورات لتلفزيون الصغار. تتبدّل كل بضع دقائق. أو اختر لوناً سادة.</string>
+    <string name="wallpapers_hint">هوم لاب: خوادم وشاشات أوامر ودوائر. سكينة: مناظر هادئة تناسب أي بيت. أطفال: صواريخ وبحر وقلاع وديناصورات لتلفزيون الصغار. تتبدّل كل بضع دقائق. أو اختر لوناً سادة. إسلامية: الحرمان الشريفان وليالي رمضان والزخارف.</string>
     <string name="wallpapers_kids">أطفال</string>
     <string name="language_label">اللغة</string>
     <string name="language_system">لغة التلفزيون</string>
-    <string name="cards_label">البطاقات في الشاشة الرئيسية</string>
-    <string name="cards_hint">شغّل أو أطفئ كل بطاقة. الأخضر يعني ظاهرة.</string>
+    <string name="cards_hint">شغّل أو أطفئ كل بطاقة.</string>
     <string name="card_prayer">مواقيت الصلاة</string>
     <string name="card_weather">الطقس</string>
     <string name="card_football">الكورة</string>
@@ -194,9 +194,12 @@
     <string name="wallpaper_dim_hint">درجة ظلمة الطبقة فوق صورة الخلفية. 35% هي الافتراضية. الأقل يُظهر الصورة أكثر، والأعلى أهدأ. لا أثر له مع لون سادة.</string>
     <string name="prayer_method_unknown">طريقة حساب الصلاة غير معروفة: %1$s</string>
     <string name="prayer_method_label">مواقيت الصلاة</string>
-    <string name="prayer_method_choice">طريقة الحساب: %1$s</string>
-    <string name="asr_standard">العصر: الجمهور</string>
-    <string name="asr_hanafi">العصر: الحنفي</string>
+    <string name="asr_hanafi">الحنفي</string>
+    <string name="asr_maliki">المالكي</string>
+    <string name="asr_shafii">الشافعي</string>
+    <string name="asr_hanbali">الحنبلي</string>
+    <string name="prayer_method_auto">تلقائي (حسب المدينة)</string>
+    <string name="prayer_method_auto_value">تلقائي: %1$s</string>
     <string name="prayer_method_hint">تُحسب على التلفزيون بالطريقة اللي تختارها. كل طريقة تعطي أوقاتها هي، وقد تفرق دقائق عن التقويم المطبوع؛ وprayer_adjust في config.json يقدّم أو يؤخّر كل وقت بالدقائق.</string>
     <string name="hijri_shift_label">التاريخ الهجري</string>
     <string name="hijri_shift_hint">أيام تُضاف إلى التاريخ الهجري لمن يتبع رؤية الهلال في بلده. تحرّك أيضاً بداية رمضان. يظهر في الشاشة الرئيسية وشاشة التوقف.</string>
@@ -219,6 +222,11 @@
         <item>رابطة العالم الإسلامي</item>
         <item>أمريكا الشمالية (ISNA)</item>
         <item>كراتشي</item>
+        <item>فرنسا (12°)</item>
+        <item>روسيا</item>
+        <item>سنغافورة</item>
+        <item>ماليزيا (JAKIM)</item>
+        <item>إندونيسيا (وزارة الشؤون الدينية)</item>
     </string-array>
     <!-- الإعدادات الزجاجية (docs/SETTINGS_GLASS.ar.md): عناوين الأقسام وسطر لكل قسم والشروح التي كانت ناقصة -->
     <string name="settings_section_look">المظهر</string>
@@ -228,7 +236,7 @@
     <string name="settings_section_look_hint">شكل المشغّل: اللغة والخلفية والألوان والأرقام والساعة.</string>
     <string name="settings_section_dock_hint">مكان تطبيقاتك وبطاقاتك وحجمها.</string>
     <string name="settings_section_prayer_hint">كيف تُحسب أوقات الصلاة وتُعرض، والتاريخ الهجري.</string>
-    <string name="settings_section_motion_hint">مقدار حركة المشغّل، وأزرار الريموت.</string>
+    <string name="settings_section_motion_hint">مقدار حركة المشغّل.</string>
     <string name="language_hint">لغة المشغّل. «النظام» يتبع لغة التلفاز.</string>
     <string name="columns_hint">عدد التطبيقات في كل صف من شبكة التطبيقات.</string>
     <string name="plain_colour_label">لون سادة</string>
@@ -236,13 +244,107 @@
     <string name="asr_label">العصر</string>
     <string name="tv_settings_hint">يفتح إعدادات التلفاز نفسه.</string>
     <string name="check_updates">افحص التحديثات</string>
-    <string name="check_updates_hint">نسخة الإنترنت تسأل GitHub عن إصدار أحدث؛ نسخة بلا إنترنت تفتح صفحة الإصدارات في المتصفح. لا شيء يُثبَّت من تلقاء نفسه.</string>
+    <string name="check_updates_hint">نسخة online تسأل GitHub عن إصدار أحدث وتثبّته بعد تأكيدك؛ ونسخة offline تفتح صفحة الإصدارات في المتصفح.</string>
     <string name="update_checking">جارٍ الفحص…</string>
     <string name="update_found">تحديث %1$s متاح</string>
-    <string name="update_found_toast">صدر الإصدار %1$s. يفتح المتصفح صفحة الإصدار، وثبّته بأداة adb كالمعتاد. github.com/techdev-lab/homelab-launcher/releases</string>
     <string name="update_current">هذا هو أحدث إصدار</string>
     <string name="update_none">تعذّر الوصول إلى GitHub. أعد المحاولة لاحقًا.</string>
     <string name="update_timeout">استغرق الفحص وقتًا طويلًا. أعد المحاولة لاحقًا.</string>
     <string name="update_offline_info">هذه النسخة بلا إنترنت. يفتح المتصفح صفحة الإصدارات: github.com/techdev-lab/homelab-launcher/releases</string>
-    <string name="settings_press_again">اضغط مرة ثانية للانتقال إلى «%1$s»</string>
+    <string name="ramadan_greeting">رمضان مبارك</string>
+    <string name="ramadan_last_ten">العشر الأواخر · اليوم %1$d</string>
+    <string name="ramadan_start_label">بداية رمضان</string>
+    <string name="ramadan_start_hint">إذا أعلن بلدك يوماً غير المحسوب فاختره هنا: يمين ويسار للاختيار وOK للحفظ. يخص رمضان هذا فقط.</string>
+    <string name="ramadan_start_auto">تلقائي · %1$s</string>
+    <string name="ramadan_start_picked">من اختيارك · %1$s</string>
+    <string name="makkah_live">مكة مباشر</string>
+    <string name="makkah_live_channel">قناة القرآن الكريم السعودية</string>
+    <string name="makkah_live_no_app">ما في تطبيق على هذا التلفزيون يفتح البث المباشر.</string>
+    <plurals name="ramadan_in_days">
+        <item quantity="zero">رمضان اليوم (متوقع)</item>
+        <item quantity="one">باقي يوم على رمضان (متوقع)</item>
+        <item quantity="two">باقي يومان على رمضان (متوقع)</item>
+        <item quantity="few">باقي %1$d أيام على رمضان (متوقع)</item>
+        <item quantity="many">باقي %1$d يوماً على رمضان (متوقع)</item>
+        <item quantity="other">باقي %1$d يوم على رمضان (متوقع)</item>
+    </plurals>
+    <plurals name="eid_in_days">
+        <item quantity="zero">عيد الفطر اليوم (متوقع)</item>
+        <item quantity="one">عيد الفطر بعد يوم (متوقع)</item>
+        <item quantity="two">عيد الفطر بعد يومين (متوقع)</item>
+        <item quantity="few">عيد الفطر بعد %1$d أيام (متوقع)</item>
+        <item quantity="many">عيد الفطر بعد %1$d يوماً (متوقع)</item>
+        <item quantity="other">عيد الفطر بعد %1$d يوم (متوقع)</item>
+    </plurals>
+    <string name="card_live">مكة والمدينة مباشر</string>
+    <string name="madinah_live">المدينة مباشر</string>
+    <string name="madinah_live_channel">قناة السنة النبوية السعودية</string>
+    <string name="settings_section_system">النظام</string>
+    <string name="settings_section_system_hint">أزرار الريموت والسمة والشاشة الرئيسية وإعدادات التلفزيون والتحديثات.</string>
+    <string name="settings_choosing">اختر بيمين ويسار، وموافق للحفظ، ورجوع للإلغاء.</string>
+    <string name="wallpapers_islamic">إسلامية</string>
+    <string name="city_label">المدينة</string>
+    <string name="city_hint">لمواقيت الصلاة، وفي نسخة الإنترنت للطقس من Open-Meteo. تُعرض المواقيت بالتوقيت المحلي للمدينة.</string>
+    <string name="city_from_config">الموقع المحفوظ</string>
+    <string name="city_none">غير محددة</string>
+    <string name="city_use_config">الموقع الافتراضي</string>
+    <string-array name="region_names">
+        <item>الشرق الأوسط</item>
+        <item>أفريقيا</item>
+        <item>أوروبا</item>
+        <item>آسيا</item>
+        <item>الأمريكتان</item>
+        <item>أوقيانوسيا</item>
+    </string-array>
+    <string name="update_auto">افحص تلقائياً</string>
+    <string name="update_auto_hint">مرة في اليوم تسأل نسخة online موقع GitHub عن رقم أحدث إصدار. ولا ينزّل شيء إلا إذا طلبت.</string>
+    <string name="update_notice">تحديث جديد %1$s</string>
+    <string name="update_dismiss">إخفاء</string>
+    <string name="update_permission">للتحديث اسمح لهذا التطبيق بتثبيت تطبيقات غير معروفة ثم ارجع هنا.</string>
+    <string name="update_permission_button">افتح الإذن</string>
+    <string name="update_permission_missing">هذا التلفزيون ما فيه شاشة لهذا الإذن. ثبّت التحديث بـ adb.</string>
+    <string name="update_downloading">جارٍ التنزيل… %1$d%%</string>
+    <string name="update_installing">بانتظار تأكيدك…</string>
+    <string name="update_retry">حاول مرة ثانية</string>
+    <string name="update_cancelled">أُلغي التحديث.</string>
+    <string name="update_err_download">فشل التنزيل. تأكد من الشبكة وحاول مرة ثانية.</string>
+    <string name="update_err_size">الملف المنزَّل أكبر من المتوقع.</string>
+    <string name="update_err_space">ما في مساحة كافية على التلفزيون.</string>
+    <string name="update_err_file">الملف المنزَّل ليس تحديثاً صالحاً.</string>
+    <string name="update_err_older">الملف المنزَّل ليس أحدث من هذه النسخة.</string>
+    <string name="update_err_signer">الملف المنزَّل موقَّع بمفتاح آخر ولم يُثبَّت.</string>
+    <string name="update_err_install">ما قدر أندرويد يثبّت التحديث.</string>
+    <string name="hijri_era">هـ</string>
+    <string name="settings_section_saver">شاشة التوقف</string>
+    <string name="settings_section_saver_hint">شكل شاشة التوقف وألوانها. اختر tvhome شاشة توقف للتلفزيون أولاً (انظر دليل التثبيت).</string>
+    <string name="saver_face_label">الشكل</string>
+    <string name="saver_face_hint">الكلاسيكي هو الساعة المنسابة. OK يفتح القائمة.</string>
+    <string name="saver_face_classic">الكلاسيكي</string>
+    <string name="saver_face_digital">رقمي كبير</string>
+    <string name="saver_face_analog">عقارب</string>
+    <string name="saver_face_makkah">ليل الحرم · مكة المكرمة</string>
+    <string name="saver_face_madinah">ليل الحرم · المدينة المنورة</string>
+    <string name="saver_face_lanterns">فوانيس رمضان</string>
+    <string name="saver_palette_label">الألوان</string>
+    <string name="saver_palette_hint">للشكل الرقمي الكبير وشكل العقارب.</string>
+    <string name="saver_palette_night">ليل وذهب</string>
+    <string name="saver_palette_emerald">زمرد</string>
+    <string name="saver_palette_cream">كريمي دافئ</string>
+    <string name="saver_rotate_label">تبديل الأشكال</string>
+    <string name="saver_rotate_hint">يغيّر الشكل كل 10 دقائق. الكلاسيكي ليس ضمن التبديل.</string>
+    <string name="saver_preview">معاينة الآن</string>
+    <string name="saver_preview_hint">تعرض شاشة التوقف بملء الشاشة. زر الرجوع يغلقها.</string>
+    <string name="ramadan_days_title">باقي على رمضان</string>
+    <string name="ramadan_expected_on">المتوقع %1$s</string>
+    <string name="eid_greeting">عيد فطر مبارك</string>
+    <plurals name="ramadan_days_unit">
+        <item quantity="zero">يوم</item>
+        <item quantity="one">يوم</item>
+        <item quantity="two">يوم</item>
+        <item quantity="few">أيام</item>
+        <item quantity="many">يوماً</item>
+        <item quantity="other">يوم</item>
+    </plurals>
+    <string name="licenses">التراخيص</string>
+    <string name="licenses_hint">تراخيص المصادر المفتوحة والشكر</string>
 </resources>

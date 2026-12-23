@@ -40,9 +40,31 @@ public class LanguageTest {
     }
 
     @Test
+    public void frenchAndSpanishCanBeAskedFor() {
+        assertEquals("fr", Language.pick("fr", "ar"));
+        assertEquals("es", Language.pick("es", null));
+        assertEquals("fr", Language.choice("fr-FR"));
+        assertEquals("system", Language.choice("ko"));
+        assertEquals("system", Language.choice(null));
+    }
+
+    @Test
     public void unknownConfigValueIsIgnored() {
-        assertNull(Language.pick("fr", null));
-        assertEquals("ar", Language.pick("fr", "ar"));
+        assertNull(Language.pick("xx", null));
+        assertEquals("ar", Language.pick("xx", "ar"));
         assertNull(Language.pick("AR ", null));
+    }
+
+    @Test
+    public void legacyAndQualifierFormsAreOneLanguage() {
+        assertEquals("id", Language.canonical("in"));
+        assertEquals("id", Language.canonical("in-ID"));
+        assertEquals("zh-CN", Language.canonical("zh-rCN"));
+        assertEquals("zh-TW", Language.canonical("zh-Hant-HK"));
+        assertEquals("zh-CN", Language.canonical("zh-Hans-TW"));
+        assertEquals("sr-Latn", Language.canonical("b+sr+Latn"));
+        assertEquals("sr-Latn", Language.canonical("sr-Latn-RS"));
+        assertNull(Language.canonical("sr"));
+        assertNull(Language.canonical("ko"));
     }
 }

@@ -243,7 +243,7 @@
     </LinearLayout>
 
     <!-- The dock as a column on the right edge (dock_position "right"; hidden otherwise). Placed under the top-bar
-         buttons in code (MainActivity.placeSideDock). Keep in step across layout, layout-ar and layout-iw. -->
+         buttons in code (MainActivity.placeSideDock). Keep in step across layout, layout-ar and layout-ur. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/dockList"
         android:layout_width="156dp"

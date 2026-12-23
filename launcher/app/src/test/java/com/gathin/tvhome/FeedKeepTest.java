@@ -60,4 +60,10 @@ public class FeedKeepTest {
         assertTrue(home.contains("private static volatile Interests.Weather weather"));
         assertTrue("an empty fetch must go through FeedKeep", home.contains("FeedKeep.keepPrevious("));
     }
+
+    @Test
+    public void dataForAnotherSelectionIsNeverKept() {
+        org.junit.Assert.assertTrue(FeedKeep.keepPrevious("a", "a", true, true, true, 1000, 2000));
+        org.junit.Assert.assertFalse(FeedKeep.keepPrevious("a", "b", true, true, true, 1000, 2000));
+    }
 }
